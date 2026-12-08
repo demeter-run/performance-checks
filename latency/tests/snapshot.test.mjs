@@ -28,7 +28,7 @@ test('the snapshot validates against the schema', () => {
   assert.doesNotThrow(() => validate(snapshot()))
 })
 
-test('one run is one stretch of repeated values', () => {
+test("one run is one change of the run's start; its rewrites are not runs", () => {
   assert.equal(runs(SERIES).filter((r) => r.labels.probe === 'Ohio' && r.labels.name === '/txs/{hash}').length, 192)
 })
 
@@ -106,13 +106,15 @@ test('it writes latest.json and the hour file', () => {
   }
 })
 
-test('it reads 7 days, one query a day, through the data source proxy with the token', async () => {
+test('it reads 7 days, one query a day, and two check periods before them, through the data source proxy with the token', async () => {
   const asked = []
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://stub')
     asked.push({ path: url.pathname, query: url.searchParams.get('query'), time: Number(url.searchParams.get('time')), auth: req.headers.authorization })
     const end = Number(url.searchParams.get('time'))
-    const result = SERIES.map((s) => ({ metric: s.metric, values: s.values.filter(([t]) => t > end - 86400 && t <= end) })).filter((s) => s.values.length)
+    const [, n, unit] = /\[(\d+)([ds])\]$/.exec(url.searchParams.get('query'))
+    const range = Number(n) * (unit === 'd' ? 86400 : 1)
+    const result = SERIES.map((s) => ({ metric: s.metric, values: s.values.filter(([t]) => t > end - range && t <= end) })).filter((s) => s.values.length)
     res.setHeader('content-type', 'application/json')
     res.end(JSON.stringify({ status: 'success', data: { resultType: 'matrix', result } }))
   })
@@ -122,61 +124,93 @@ test('it reads 7 days, one query a day, through the data source proxy with the t
     const grafanaUrl = `http://127.0.0.1:${server.address().port}`
     await assert.rejects(fetchSeries({ grafanaUrl, token: 't', now: NOW }), /GRAFANA_URL must be https/)
     const got = await fetchSeries({ grafanaUrl, token: 'secret-token', now: NOW, insecure: true })
-    assert.equal(asked.length, 7)
+    assert.equal(asked.length, 8)
+    const selector = '{__name__=~"probe_latency_request_ms|probe_latency_wallet_total_ms|probe_latency_not_sent|probe_latency_run_start_ms",target="demeter"}'
     for (const [day, a] of asked.entries()) {
       assert.equal(a.path, '/api/datasources/proxy/uid/grafanacloud-prom/api/v1/query')
-      assert.equal(a.query, '{__name__=~"probe_latency_request_ms|probe_latency_wallet_total_ms|probe_latency_not_sent",target="demeter"}[1d]')
-      assert.equal(a.time, NOW - day * 86400)
+      assert.equal(a.query, selector + (day < 7 ? '[1d]' : '[1800s]'))
+      assert.equal(a.time, NOW - Math.min(day, 7) * 86400)
       assert.equal(a.auth, 'Bearer secret-token')
     }
-    // Merged across days, the runs are the recorded ones within the week.
-    const week = runs(SERIES).filter((r) => r.t > NOW - 7 * 86400)
-    assert.equal(runs(got).length, week.length)
+    // Merged across days, the runs are the recorded ones within the week and the lead-in.
+    const read = runs(SERIES).filter((r) => r.t > NOW - 7 * 86400 - 1800)
+    assert.equal(runs(got).length, read.length)
   } finally {
     await new Promise((ok) => server.close(ok))
   }
 })
 
-// Series shaped as Synthetic Monitoring writes them: a run every 15 minutes
-// from `start`, its value repeated on the 2-minute grid until the next run.
-function scheduled(metric, labels, start, values) {
+// Series shaped as Synthetic Monitoring writes them: each run stamped with
+// its time, then rewritten, restamped, every 2 minutes until 10 s before the
+// next run; with the probe's run-start gauge, written the same way.
+const COMMON = { probe: 'Ohio', job: 'Latency endpoints', instance: 'https://api.example', table: 'cardano-mainnet/1', script: 'latency-v1.0.0', target: 'demeter' }
+const REQUEST = { scenario: 'endpoints', name: '/pools/{pool_id}', connection: 'new' }
+function written(times, valueOf) {
   const out = []
-  values.forEach((v, k) => {
-    const t = start + k * 900
-    for (let i = 0; i < 8; i++) if (i * 120 < 900) out.push([t + i * 120, String(v)])
+  times.forEach((t, k) => {
+    const next = k + 1 < times.length ? times[k + 1] : t + 900
+    for (let at = t; at === t || at < next - 10; at += 120) out.push([at, String(valueOf(t, k))])
   })
-  const common = { probe: 'Ohio', scenario: 'endpoints', name: '/pools/{pool_id}', connection: 'new', table: 'cardano-mainnet/1', script: 'latency-v1.0.0', target: 'demeter' }
-  return { metric: { __name__: metric, ...common, ...labels }, values: out }
+  return out
 }
+function sm(times, values, labels = {}, metric = 'probe_latency_request_ms') {
+  return [
+    { metric: { __name__: metric, ...COMMON, ...REQUEST, ...labels }, values: written(times, (_, k) => values[k]) },
+    { metric: { __name__: 'probe_latency_run_start_ms', ...COMMON }, values: written(times, (t) => t * 1000 + 1500) },
+  ]
+}
+const every = (start, n) => Array.from({ length: n }, (_, k) => start + k * 900)
+function scheduled(metric, labels, start, values) {
+  return sm(every(start, values.length), values, labels, metric)[0]
+}
+const gauge = (...lists) => sm([...new Set(lists.flat())].sort((a, b) => a - b), [])[1]
 const row = (series, keys) => find(build(runs(series), { now: NOW }).rows, { location: 'Ohio', scenario: 'endpoints', connection: 'new', ...keys })[0]
 
-test('repeated equal values are as many runs as the schedule says: failures before connect all count', () => {
-  const failed = scheduled('probe_latency_request_ms', { status: '0' }, NOW - 3 * 3600, Array(8).fill(0))
-  assert.equal(runs([failed]).length, 8)
-  assert.deepEqual(row([failed], { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: null, runs: 8, failures: 8, not_sent: 0 })
-  // An equal value that comes back off the schedule is still the same run.
-  const late = { ...failed, values: [[NOW - 3600, '5'], [NOW - 3600 + 400, '5']] }
-  assert.equal(runs([late]).length, 1)
+test('repeated equal values are as many runs as there were: failures before connect all count', () => {
+  const failed = sm(every(NOW - 3 * 3600, 8), Array(8).fill(0), { status: '0' })
+  assert.equal(runs(failed).length, 8)
+  assert.deepEqual(row(failed, { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: null, runs: 8, failures: 8, not_sent: 0 })
+})
+
+test("equal values keep counting when the check's schedule changes phase", () => {
+  // A first run that took 60 s pushes the ticker back; an agent restart
+  // picks a new offset mid-streak.
+  const t0 = NOW - 4 * 3600
+  const times = [t0, t0 + 960, t0 + 1860, t0 + 1860 + 433, t0 + 1860 + 433 + 900, t0 + 1860 + 433 + 1800]
+  const failed = sm(times, Array(times.length).fill(10000.5), { status: '0' })
+  assert.deepEqual(runs(failed).map((r) => r.t), times)
+  assert.deepEqual(row(failed, { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: null, runs: 6, failures: 6, not_sent: 0 })
+})
+
+test('without its run-start gauge, a series counts no runs', () => {
+  assert.equal(runs([sm(every(NOW - 3600, 3), [5, 5, 5])[0]]).length, 0)
+})
+
+test('a run that began before the week is not counted from its rewrites inside it', () => {
+  const series = sm([NOW - 7 * 86400 - 100, NOW - 3600], [700, 100], { status: '200' })
+  assert.deepEqual(runs(series).map((r) => r.v), [700, 100])
+  assert.deepEqual(row(series, { endpoint: '/pools/{pool_id}' }).p95_7d, { value_ms: 100, runs: 1, failures: 0, not_sent: 0 })
 })
 
 test('requests the run budget left unsent count in their figure, apart from the runs', () => {
   const sent = scheduled('probe_latency_request_ms', { status: '200' }, NOW - 2 * 3600, [120, 130, 140, 150])
   const unsent = scheduled('probe_latency_not_sent', {}, NOW - 3600, [1, 1, 1])
-  assert.deepEqual(row([sent, unsent], { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: 135, runs: 4, failures: 0, not_sent: 3 })
+  const both = gauge(every(NOW - 2 * 3600, 4), every(NOW - 3600, 3))
+  assert.deepEqual(row([sent, unsent, both], { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: 135, runs: 4, failures: 0, not_sent: 3 })
   // A row only ever left unsent is not empty: it says so.
-  const only = row([unsent], { endpoint: '/pools/{pool_id}' })
+  const only = row([unsent, both], { endpoint: '/pools/{pool_id}' })
   assert.equal(only.empty, false)
   assert.deepEqual(only.p95_7d, { value_ms: null, runs: 0, failures: 0, not_sent: 3 })
-  const [pooled] = find(build(runs([sent, unsent]), { now: NOW }).pooled, { location: 'Ohio', scenario: 'endpoints', connection: 'new' })
+  const [pooled] = find(build(runs([sent, unsent, both]), { now: NOW }).pooled, { location: 'Ohio', scenario: 'endpoints', connection: 'new' })
   assert.equal(pooled.p95_24h.not_sent, 3)
-  assert.doesNotThrow(() => validate(build(runs([sent, unsent]), { now: NOW })))
+  assert.doesNotThrow(() => validate(build(runs([sent, unsent, both]), { now: NOW })))
 })
 
 test("a row's figures come from its newest run's script and table only", () => {
   const old = scheduled('probe_latency_request_ms', { status: '200' }, NOW - 6 * 86400, [500, 500, 600, 700])
   const v2 = { script: 'latency-v1.1.0', table: 'cardano-mainnet/2', status: '200' }
   const fresh = scheduled('probe_latency_request_ms', v2, NOW - 3600, [100, 110, 120])
-  const r = row([old, fresh], { endpoint: '/pools/{pool_id}' })
+  const r = row([old, fresh, gauge(every(NOW - 6 * 86400, 4), every(NOW - 3600, 3))], { endpoint: '/pools/{pool_id}' })
   assert.equal(r.script, 'latency-v1.1.0')
   assert.equal(r.table, 'cardano-mainnet/2')
   assert.deepEqual(r.p95_7d, { value_ms: 119, runs: 3, failures: 0, not_sent: 0 })

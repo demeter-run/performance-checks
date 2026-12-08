@@ -1,16 +1,21 @@
 // Writes series.json: series shaped as the hosted Prometheus returns the
 // check's metrics from Synthetic Monitoring, each run's value repeated every
-// 2 minutes until the next run. Ends at NOW. Rerun after changing it:
+// 2 minutes until the next run, and each probe's run-start gauge. Ends at
+// NOW. Rerun after changing it:
 //   node latency/tests/fixtures/make-series.mjs
 import { writeFileSync } from 'node:fs'
 
 export const NOW = Date.parse('2026-12-08T13:00:00Z') / 1000
 const common = { job: 'Latency endpoints', instance: 'https://api.example', config_version: '1', table: 'cardano-mainnet/1', script: 'latency-v1.0.0', target: 'demeter' }
 const series = []
+const starts = new Map()
 
 function run(metric, labels, t, value, repeats = 3) {
   const values = Array.from({ length: repeats }, (_, i) => [t + 120 * i, String(value)])
   series.push({ metric: { __name__: metric, ...common, ...labels }, values })
+  const probe = starts.get(labels.probe) || starts.set(labels.probe, new Map()).get(labels.probe)
+  // The run's start in ms, a little after the time it is stamped with.
+  probe.set(t, values.map(([at]) => [at, String(t * 1000 + 1500)]))
 }
 
 // Ohio, /txs/{hash} on new connections: one run an hour for 8 days, run k
@@ -30,6 +35,11 @@ for (const [k, v] of [[1, 40], [2, 50], [3, 60]]) {
 }
 // A location the configuration does not list.
 run('probe_latency_request_ms', { probe: 'Tokyo', scenario: 'endpoints', name: '/txs/{hash}', connection: 'new', status: '200', weight: 'light' }, NOW - 3600, 150)
+
+for (const [probe, byRun] of starts) {
+  const values = [...byRun.values()].flat().sort((a, b) => a[0] - b[0])
+  series.push({ metric: { __name__: 'probe_latency_run_start_ms', ...common, probe }, values })
+}
 
 if (process.argv[1] && process.argv[1].endsWith('make-series.mjs')) {
   writeFileSync(new URL('./series.json', import.meta.url), JSON.stringify(series) + '\n')

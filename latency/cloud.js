@@ -1,6 +1,6 @@
 // check.js as a Grafana Cloud k6 test: one run in each of the five load
-// zones, with the warm pass on. Its runner name, unless RUNNER is set, keeps
-// its draws apart from the 15-minute checks' in the same slot.
+// zones, with the warm pass on. It asks every id of the table each run, so
+// schedule it away from the 15-minute checks (README, "Two runners").
 //   k6 cloud run -e BASE_URL=… -e API_KEY=… latency/cloud.js
 import { measure, options as checkOptions } from './check.js'
 

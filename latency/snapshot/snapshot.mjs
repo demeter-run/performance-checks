@@ -24,21 +24,23 @@ const DAY = 24 * HOUR
 const REQUEST = 'probe_latency_request_ms'
 const SEQUENCE = 'probe_latency_wallet_total_ms'
 const NOT_SENT = 'probe_latency_not_sent'
+const RUN_START = 'probe_latency_run_start_ms'
 const CONNECTIONS = ['new', 'warm']
-// How far a run may start from its schedule, in seconds.
-const SLACK = 30
 
-// The series of the last 7 days, one query per day, merged per series.
-// `insecure` lets a test reach a local stub over http.
+// The series of the last 7 days, one query per day, merged per series, and
+// of two check periods before them, so a run begun before the week is seen
+// at its start. `insecure` lets a test reach a local stub over http.
 export async function fetchSeries({ grafanaUrl, token, now, config = CONFIG, insecure = false }) {
   const scheme = insecure ? /^https?:\/\/[A-Za-z0-9.:-]+$/ : /^https:\/\/[A-Za-z0-9.-]+$/
   if (!scheme.test(grafanaUrl || '')) throw new Error('GRAFANA_URL must be https://<host>, without a path')
   if (!token) throw new Error('GRAFANA_READ_TOKEN is not set')
   if (!/^[A-Za-z0-9_.-]+$/.test(config.target) || !/^[A-Za-z0-9_-]+$/.test(config.datasource)) throw new Error('config.json: target or datasource holds an unexpected character')
-  const selector = `{__name__=~"${REQUEST}|${SEQUENCE}|${NOT_SENT}",target="${config.target}"}`
+  if (!Number.isInteger(config.frequency_s) || config.frequency_s <= 0) throw new Error('config.json: frequency_s must be a whole number of seconds')
+  const selector = `{__name__=~"${REQUEST}|${SEQUENCE}|${NOT_SENT}|${RUN_START}",target="${config.target}"}`
+  const ranges = [...Array.from({ length: 7 }, (_, day) => ['1d', now - day * DAY]), [`${2 * config.frequency_s}s`, now - 7 * DAY]]
   const merged = new Map()
-  for (let day = 0; day < 7; day++) {
-    const params = new URLSearchParams({ query: `${selector}[1d]`, time: String(now - day * DAY) })
+  for (const [day, [range, time]] of ranges.entries()) {
+    const params = new URLSearchParams({ query: `${selector}[${range}]`, time: String(time) })
     const url = `${grafanaUrl}/api/datasources/proxy/uid/${config.datasource}/api/v1/query?${params}`
     const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(60_000) })
     if (!res.ok) throw new Error(`the query for day ${day} answered HTTP ${res.status}`)
@@ -54,24 +56,23 @@ export async function fetchSeries({ grafanaUrl, token, now, config = CONFIG, ins
   return [...merged.values()]
 }
 
-// Synthetic Monitoring repeats a run's value until the next run, which
-// starts `frequency` seconds after it. A run starts where the value changes,
-// or where it stays equal but a whole number of periods has passed since
-// the last run started: repeated failures are as many runs as they were.
-export function runs(series, { frequency = CONFIG.frequency_s } = {}) {
-  const out = []
-  for (const s of series) {
+// Synthetic Monitoring stamps every series of a run with the run's time and
+// rewrites them, restamped, until the next run. The run's start is unique
+// per run: a time where it changes is a run of that check on that probe, and
+// the samples stamped then are that run's; the rewrites are left out.
+export function runs(series) {
+  const at = (m, t) => JSON.stringify([m.probe, m.job, m.instance, t])
+  const started = new Set()
+  for (const s of series.filter((s) => s.metric.__name__ === RUN_START)) {
     let last
-    let start
-    for (const [t, v] of s.values.map(([t, v]) => [Number(t), v]).sort((a, b) => a[0] - b[0])) {
-      const off = (t - start) % frequency
-      const due = t - start >= frequency - SLACK && Math.min(off, frequency - off) <= SLACK
-      if (v !== last || due) {
-        out.push({ labels: s.metric, t, v: Number(v) })
-        start = t
-      }
+    for (const [t, v] of s.values.map(([t, v]) => [Number(t), Number(v)]).sort((a, b) => a[0] - b[0])) {
+      if (v !== last) started.add(at(s.metric, t))
       last = v
     }
+  }
+  const out = []
+  for (const s of series.filter((s) => s.metric.__name__ !== RUN_START)) {
+    for (const [t, v] of s.values) if (started.has(at(s.metric, Number(t)))) out.push({ labels: s.metric, t: Number(t), v: Number(v) })
   }
   return out
 }

@@ -5,7 +5,7 @@
 // one-file form a runner without local files needs.
 import http from 'k6/http'
 import { check } from 'k6'
-import { Counter, Trend } from 'k6/metrics'
+import { Counter, Gauge, Trend } from 'k6/metrics'
 
 const VERSION = '1.0.0'
 const SCRIPT = 'latency-v' + VERSION
@@ -54,6 +54,9 @@ http.setResponseCallback(http.expectedStatuses(200))
 const REQUEST_MS = new Trend('latency_request_ms', true)
 const SEQUENCE_MS = new Trend('latency_wallet_total_ms', true)
 const NOT_SENT = new Counter('latency_not_sent')
+// The run's start in ms: unique per run, so a reader of the series can tell
+// a run from a runner rewriting the previous run's values.
+const RUN_START = new Gauge('latency_run_start_ms')
 
 function hash(text) {
   let h = 0x811c9dc5
@@ -259,9 +262,11 @@ function wallet(run) {
 }
 
 // One run of the check. `runner` names the runner when RUNNER is not set:
-// it is added to the slot seed, so two runners in the same slot draw apart.
+// it is added to the slot seed, which changes the order of the draws, not
+// which ids a run asks (README, "Two runners").
 export function measure(runner) {
   const started = Date.now()
+  RUN_START.add(started, { table: TABLE_VERSION, script: SCRIPT, target: TARGET })
   const place = locate()
   const name = ENV.RUNNER || runner || ''
   const run = {

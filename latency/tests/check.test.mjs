@@ -292,7 +292,7 @@ export default function () {
   }
 })
 
-test("cloud.js names its runner, so its draws differ from the 15-minute checks' in the same slot", async () => {
+test('cloud.js names its runner in the seed, and RUNNER overrides it', async () => {
   const s = await stub()
   try {
     const cloud = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0' }, join(LATENCY, 'cloud.js'))
@@ -302,6 +302,26 @@ test("cloud.js names its runner, so its draws differ from the 15-minute checks' 
     assert.match(plain.output, /seed=\d+ place=Ohio/)
     const given = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0', RUNNER: 'mine' }, join(LATENCY, 'cloud.js'))
     assert.match(given.output, /seed=\d+\/mine place=Ohio/)
+  } finally {
+    await s.close()
+  }
+})
+
+test("each run records its start once, a value no other run has", async () => {
+  const s = await stub()
+  try {
+    const before = Date.now()
+    const one = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0', TARGET: 'demeter' })
+    const two = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0', TARGET: 'demeter' })
+    const [a] = of(one.points, 'latency_run_start_ms')
+    const [b] = of(two.points, 'latency_run_start_ms')
+    assert.equal(of(one.points, 'latency_run_start_ms').length, 1)
+    assert.ok(a.value >= before && b.value > a.value, `${before} ${a.value} ${b.value}`)
+    assert.deepEqual([a.target, a.table], ['demeter', 'cardano-mainnet/1'])
+    assert.match(a.script, /^latency-v\d+\.\d+\.\d+$/)
+    // The start comes before the run's first request.
+    const [first] = one.points.filter((p) => p.metric === 'latency_request_ms')
+    assert.ok(Date.parse(first.data.time) >= a.value)
   } finally {
     await s.close()
   }

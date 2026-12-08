@@ -172,6 +172,18 @@ per minute of run) and 500 virtual-user hours of k6 tests.
   Grafana Cloud; each run costs the 1 virtual-user hour minimum, so hourly
   is about 730 a month and every two hours fits in the free 500.
 
+  **Two runners.** The test asks every id in the table: with 8 to 10 ids a
+  kind and five places, its two draws of a kind cover the whole table,
+  whatever the seed (`RUNNER` changes their order only). A 15-minute check
+  that runs within the API's cache window (about 5 minutes) of the test
+  would read answers the test just cached, and the other way round. So
+  start the test at least 6 minutes (the cache window and a run's length)
+  from every run of the 15-minute checks, in the middle of their period:
+  with checks at :03, :18, :33 and :48, start it at about :10. Synthetic
+  Monitoring chooses each check's phase and can move it when its agent
+  restarts: read it from the checks' run times, and check the spacing again
+  after a change.
+
 ### 3. A single-request cross-check with another service
 
 [Globalping](https://globalping.io) sends one GET from community probes in
@@ -205,7 +217,7 @@ check, use its key, and delete the project afterwards.
 | `SCENARIOS` | `endpoints,wallet` | Which scenarios run |
 | `LOCATION` | from the runner | The place's name, for the draw |
 | `SEED` | the 15-minute slot | The draw's seed, to replay a run |
-| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners at the same moment draw apart |
+| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed: it changes the order of the draws, not which ids a run asks; schedule runners apart instead (section 2, "Two runners") |
 | `TARGET` | `custom` | A name for the API measured, tagged on every figure |
 | `TIMEOUT_S` | `10` | Each request's timeout |
 | `RUN_BUDGET_S` | `50` | When the run stops sending |
@@ -222,6 +234,8 @@ check, use its key, and delete the project afterwards.
 - `latency_not_sent`: requests the run budget left out, tagged as the
   request would have been, with the `connection` it would have used: on a
   runner with the warm pass off, `new`.
+- `latency_run_start_ms`: the run's start, in milliseconds since 1970,
+  tagged `table`, `script` and `target`. It tells one run from the next.
 
 k6's own `http_req_*` metrics carry the same tags but `connection` and
 `status`, which are only known after the request; no metric carries the
@@ -238,10 +252,15 @@ the file. The warm figures come from the hourly k6 test, whose results that
 store does not hold yet: their rows stay empty, and the file's `not_read`
 says so.
 
-Synthetic Monitoring writes a run's value again every 2 minutes until the
-next run. The snapshot counts a run where the value changes, and where it
-stays the same on the check's 15-minute schedule (`snapshot/config.json`,
-`frequency_s`): failures that repeat the same value each count.
+Synthetic Monitoring stamps every series of a run with the run's time, and
+writes them again every 2 minutes, restamped, until the next run. Each run
+records its start time in `latency_run_start_ms`, a value no other run
+has: the snapshot counts a run at each time where that value changes, and
+takes the samples stamped then as the run's. Failures that repeat the same
+value each count, however the check's schedule shifts. It also reads the
+two check periods before the week (`frequency_s` in
+`snapshot/config.json`), so a run that began before the week is not counted
+from a later rewrite.
 
 ## Versions
 
