@@ -262,8 +262,8 @@ function wallet(run) {
 }
 
 // One run of the check. `runner` names the runner when RUNNER is not set:
-// it is added to the slot seed, so runners draw differently, but a run with
-// the warm pass on asks every id whatever the seed (README, "Two runners").
+// it is added to the slot seed, so runners draw differently, but runs close
+// in time can still ask the same ids (README, "Two runners").
 export function measure(runner) {
   const started = Date.now()
   RUN_START.add(started, { table: TABLE_VERSION, script: SCRIPT, target: TARGET })

@@ -172,19 +172,23 @@ per minute of run) and 500 virtual-user hours of k6 tests.
   Grafana Cloud; each run costs the 1 virtual-user hour minimum, so hourly
   is about 730 a month and every two hours fits in the free 500.
 
-  **Two runners.** The test asks every id in the table: with 8 to 10 ids a
-  kind and five places, its two draws of a kind cover the whole table,
-  whatever the seed, and `RUNNER` does not change that. The API caches
-  some answers for up to 5 minutes, so a check run that asks an id within
-  5 minutes after the test asked it reads the test's cached answer and
-  comes out low, and the other way round. Keep them apart:
+  **Two runners.** The test asks every id of the endpoints' kinds: with 8
+  to 10 ids a kind and five places, its two draws of a kind cover the whole
+  kind, whatever the seed. Its wallet asks 5 of the table's 8 rows, chosen
+  by the seed, so it shares at least 2 with the wallet check's 5. `RUNNER`
+  changes which ids a run draws, not that overlap. The API caches some
+  answers for up to 5 minutes, so a check run that asks an id within 5
+  minutes after the test asked it reads the test's cached answer and comes
+  out low, and the other way round. The same goes for any other run against
+  the same API, one from your machine included. Keep them apart:
 
   - *Where the checks run.* Synthetic Monitoring gives each check its own
     phase on each probe: a probe runs a check for the first time within 2
     minutes of taking it up, then every 15 minutes. That phase moves, on
     that probe alone, whenever its agent restarts or the check is edited.
-    Read the phases from the checks' `latency_run_start_ms`, one value per
-    probe and run; with two checks and five probes there are ten.
+    Read the phases from the checks' `latency_run_start_ms` (stored as
+    `probe_latency_run_start_ms` in Synthetic Monitoring's series), one
+    value per probe and run; with two checks and five probes there are ten.
   - *The spacing.* A run of either kind sends for at most 50 s, and the
     cache keeps an answer for 5 minutes after that, so about 6 minutes
     must separate the start of the test's run (its own
@@ -198,8 +202,10 @@ per minute of run) and 500 virtual-user hours of k6 tests.
     15-minute period, less the variation of the test's start-up delay, for
     every check run on every probe. To bring the runs back together, edit
     both checks at once (any saved change will do): each probe starts both
-    again within 2 minutes, which usually fits. Check the spacing after
-    every edit and every time a probe's run times shift.
+    again within 2 minutes of the edit, so make it about 8 minutes before
+    the test's run starts, or move the test into the middle of the new gap.
+    Check the spacing after every edit and every time a probe's run times
+    shift.
   - *When it does not fit.* Until the checks are realigned, the check runs
     inside the test's window, and the test's runs inside theirs, read low.
     Pause the hourly test until the spacing holds again (the warm figures
@@ -240,7 +246,7 @@ check, use its key, and delete the project afterwards.
 | `SCENARIOS` | `endpoints,wallet` | Which scenarios run |
 | `LOCATION` | from the runner | The place's name, for the draw |
 | `SEED` | the 15-minute slot | The draw's seed, to replay a run |
-| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners draw differently; it cannot keep a run with the warm pass on apart from another, since that run asks every id: schedule runners apart instead (section 2, "Two runners") |
+| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners draw differently. It does not keep runs apart: two runs close in time can still ask the same ids, and the hourly test asks every id of the endpoints' kinds. Schedule runners apart instead (section 2, "Two runners") |
 | `TARGET` | `custom` | A name for the API measured, tagged on every figure |
 | `TIMEOUT_S` | `10` | Each request's timeout |
 | `RUN_BUDGET_S` | `50` | When the run stops sending |
