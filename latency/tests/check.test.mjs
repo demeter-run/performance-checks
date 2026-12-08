@@ -195,9 +195,10 @@ export default function () {
     const asked = []
     for (const place of places) {
       const from = s.seen.length
-      await k6({ BASE_URL: s.url, SEED: seed, LOCATION: place, SCENARIOS: 'wallet' })
+      const run = await k6({ BASE_URL: s.url, SEED: seed, LOCATION: place, SCENARIOS: 'wallet' })
+      assert.equal(run.code, 0, run.output)
       const rows = s.seen.slice(from).map((r) => /^\/addresses\/([^/?]+)\/utxos$/.exec(r.path)).filter(Boolean).map((m) => m[1])
-      assert.equal(rows.length, 1, place)
+      assert.equal(rows.length, 1, `${place}: ${run.output}`)
       asked.push(rows[0])
     }
     assert.deepEqual(asked, expected, 'the run asks for the rows draws() replays')
