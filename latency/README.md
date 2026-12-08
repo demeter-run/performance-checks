@@ -83,7 +83,12 @@ empty, never as zero.
 
 `lookup-table.mainnet.json` holds 8 to 10 public mainnet ids for each kind
 of value a path needs (stake address, address, asset, pool, epoch and pool,
-transaction) and 8 coherent wallet rows. Each entry says its `weight`
+transaction) for the `endpoints` scenario, and 8 wallet rows for the
+`wallet` scenario. A row keeps one wallet's ids together: its address, stake
+address, delegated pool, two tokens it holds, its latest transaction and
+that transaction's block. No id of a row is in another kind or another row,
+so the two scenarios never ask for the same id, in one run or in two checks
+run close together. Each entry says its `weight`
 (`light`, `medium`, `heavy`) and `why`. About a quarter of each kind is
 heavy on purpose: with random ids the p95 reads the heavy ids, and with a
 quarter of them it does so steadily rather than jumping from one day to the
@@ -97,11 +102,11 @@ shuffles each kind's ids, and each place takes the id at its own position,
 so the five places never ask for the same id in the same pass. An API
 may cache answers for a few minutes, and a place asking for an id another
 place just asked for would read that cache. A second draw of a kind in the
-same run (the warm pass, the wallet's second token) takes the ids no place
-drew first; with 8 ids for 5 places only 3 are left, so 2 places take
-another place's first id, never their own. Which 2 changes with the seed,
-so over a day every place shares about as often. The wallet's row and
-first token come from a shuffle of their own. The run logs its seed, table
+same run (the warm pass) takes the ids no place drew first; with 8 ids for
+5 places only 3 are left, so 2 places take another place's first id, never
+their own. Which 2 changes with the seed, so over a day every place shares
+about as often. The wallet's row comes from a shuffle of its own, so each
+place asks for a different wallet's ids. The run logs its seed, table
 version and place, so its requests can be replayed (`draws(seed, place)` in
 `check.js` lists them). Each request is tagged with its id's weight, never
 with the id.
@@ -174,13 +179,15 @@ per minute of run) and 500 virtual-user hours of k6 tests.
 
   **Two runners.** The test asks every id of the endpoints' kinds: with 8
   to 10 ids a kind and five places, its two draws of a kind cover the whole
-  kind, whatever the seed. The wallet's addresses and tokens are ids of
-  those kinds, so every wallet check run asks ids the test asked too.
-  `RUNNER` changes which ids a run draws, not that overlap. The API caches some
-  answers for up to 5 minutes, so a check run that asks an id within 5
-  minutes after the test asked it reads the test's cached answer and comes
-  out low, and the other way round. The same goes for any other run against
-  the same API, one from your machine included. Keep them apart:
+  kind, whatever the seed. Its wallet scenario asks for 5 of the 8 wallet
+  rows, as every wallet check run does, so the two always share at least
+  2 rows. `RUNNER` changes which ids a run draws, not that overlap. The two
+  checks share no id (see "The ids it asks for"), so they need no spacing
+  between them. The API caches some answers for up to 5 minutes, so a
+  check run that asks an id within 5 minutes after the test asked it reads
+  the test's cached answer and comes out low, and the other way round. The
+  same goes for any other run against the same API, one from your machine
+  included. Keep them apart:
 
   - *Where the checks run.* Synthetic Monitoring gives each check its own
     phase on each probe: a probe runs a check for the first time within 2
@@ -256,7 +263,8 @@ check, use its key, and delete the project afterwards.
 
 - `latency_request_ms`: each request's time, tagged `scenario`, `name` (the
   endpoint's pattern, never the filled path), `step` (wallet calls),
-  `weight`, `table`, `script`, `target`, `connection` and `status`.
+  `weight` (the id's; on a wallet call, its row's), `table`, `script`,
+  `target`, `connection` and `status`.
 - `latency_wallet_total_ms`: the sequence's total, tagged `connection`,
   `status` (`ok` when all 14 answered 200) and the row's `weight`, when all
   14 calls were sent.

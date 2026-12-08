@@ -2,7 +2,7 @@
   "version": 1,
   "network": "cardano-mainnet",
   "chosen": "2026-12-07",
-  "about": "Public mainnet ids for the latency method. Each kind mixes light ids with a quarter or so of heavy ones; weight says which, why says what makes it so. Ids are drawn from a kind's list; a wallet row keeps one wallet's ids together for the wallet scenario.",
+  "about": "Public mainnet ids for the latency method. Each kind mixes light ids with a quarter or so of heavy ones; weight says which, why says what makes it so. Ids are drawn from a kind's list. A wallet row keeps one wallet's ids together for the wallet scenario: its address, stake address, delegated pool, two tokens it holds, its latest transaction and that transaction's block. No wallet row holds an id another kind or another row holds, so the two scenarios never ask the same id.",
   "stake_address": [
     {
       "id": "stake1u98nnlkvkk23vtvf9273uq7cph5ww6u2yq2389psuqet90sv4xv9v",
@@ -280,60 +280,108 @@
   ],
   "wallet": [
     {
-      "address": "addr1q8zup8m9ue3p98kxlxl9q8rnyan8hw3ul282tsl9s326dfj088lvedv4zckcj24arcpasr0gua4c5gq4zw2rpcpjk2lq8cmd9l",
-      "stake_address": "stake1u98nnlkvkk23vtvf9273uq7cph5ww6u2yq2389psuqet90sv4xv9v",
-      "pool_id": "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy",
-      "hash": "34b70b3f1fe0538100990d8218418806ff3654821ffe08190d9a438d07082ce5",
-      "block": "f0433922e51e67aab0f7d7211a336cf6bf2972619a6477e127062286136e1a7e"
+      "address": "addr1qyyegwcju83f773mxunjq4wh6hrxk289sjgmv3nsrau74madphptys5te8x0se97gmxxfx28jfg8r7e0rxlsw6qvh7ts76wlyh",
+      "stake_address": "stake1uxksms4jg29unn8cvjlydnryn9rey5r3lvh3n0c8dqxtl9clmada0",
+      "pool_id": "pool1pp7tn2w6ken4rpfcjwcdup3g4m5gcdhc9lgvrm3mnxz5stmrhq2",
+      "assets": [
+        "8e45266b27f5e9bc1c812dc68a27993a2de951fe1559ca554628b962426f79636f747442657474796d74663771637a66",
+        "8e45266b27f5e9bc1c812dc68a27993a2de951fe1559ca554628b962436176696172436f6d726164656d7466376f626166"
+      ],
+      "hash": "0d47543ed9cdffc81ea9773931f398b56e0bb812c6dcde9792236fc30057fd54",
+      "block": "a022b9b56655195c343afbf18586040af9bce8b4f4d68f49619b64d1b737d626",
+      "weight": "light",
+      "why": "One address: 129 transactions; the two tokens asked are NFTs with on-chain metadata"
     },
     {
-      "address": "addr1qxzkjtudwse0wcncgcvmscwdkx7zjrfxcq4rr2mj5hhqsuaecdkyapd62kp0gshruytcs5wa496dcra6e8f7t7udra7qgzhjwf",
-      "stake_address": "stake1uxuuxmzwska9tqh5gt37z9ug28w6jaxup7avn5l9lwx37lq0j7wc0",
-      "pool_id": "pool1dgmuwu0txducah4pes4e2avlcv98wedml33kdz7ujtrrxk8xv9y",
-      "hash": "cf77dc0cfb12ef656eb3d904c56357979cce40f8692a6c64bd0e311cbe4ac3f0",
-      "block": "5cb63f01ea34d018be945b6196168dbd5f72017b5ba5922de41bbb00e2d8dd9e"
+      "address": "addr1qxc5y3f5tdvep9z9ea976ewhcc0eer58m3yq6j7jdsmem6hfdkckv903ugaa0ja4wmsvpj9j43zt8y9e5l9678033z6s9antcf",
+      "stake_address": "stake1u85kmvtxzhc7yw7hew6hdcxqeze2c39njzu60ja0rhcc3dgqxfpwa",
+      "pool_id": "pool1kvd03hq8kp0hnxq9lq598a5amrvauj9m386rwx7ydawvjdskwnh",
+      "assets": [
+        "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854",
+        "16fdd33c86af604e837ae57d79d5f0f1156406086db5f16afb3fcf5144474f4c44"
+      ],
+      "hash": "d557b4eb9e12dbcd6c8e59fafc9742d40b5fbc520ce71c5cba4e7f2593681a46",
+      "block": "d7efeb5b813730fc2f8629025c033b58ea2d14d271ad5652f24a48f381ddb9ad",
+      "weight": "light",
+      "why": "39 transactions at this address, 7 addresses in the account"
     },
     {
-      "address": "addr1qynpqguauxmgjryewdhzv7jdwl30p0v64uszz2vxtdpwtnp5gyaqvds507nhq7pkzvcgytmufau7xhsqv2gt4h24skkq946shd",
-      "stake_address": "stake1uy6yzwsxxc28lfms0qmpxvyz9a7y770rtcqx9y96m42cttqwvp4m5",
-      "pool_id": "pool1mxqjlrfskhd5kql9kak06fpdh8xjwc76gec76p3taqy2qmfzs5z",
-      "hash": "d45cbe6dde003dc722f3c3edfe225b76d22fbc58427c124c44defa119860dbc6",
-      "block": "211fd65963cb947594150609f1751c2a266577570c62c418d4f5fa8c9e58dba6"
+      "address": "addr1qxu5ea0w8camhe7qtcc48u32my6cg0ete87h4matm7a4xmllcxcp7mukyxw4zrrcmmsceqdnz03r62vm8ess8w5x74asrv6szk",
+      "stake_address": "stake1u8lurvqld7tzr823p3udacvvsxe38c3a9xdnucgrh2r027cc9umtn",
+      "pool_id": "pool1jt7d6ak3m8gnjyxtuxfswe258xzwda80ndl0a57vv5m2zv8h6at",
+      "assets": [
+        "1a136b7c6681afd24f7b2211f885739a737f0e2409ff8d537b43c5794b41524d41",
+        "6d06570ddd778ec7c0cca09d381eca194e90c8cffa7582879735dbde584552"
+      ],
+      "hash": "957cf5651d462161282c5a7bb1d64d1b0dbd5a338646290f3e5b089ff4e29120",
+      "block": "4bddaa239f3d97213994ef3e36d2eda6e8ce1bb64c889adcca685516a4c19ac7",
+      "weight": "light",
+      "why": "272 transactions at this address, 5 addresses in the account"
     },
     {
-      "address": "addr1q9ya8v4pe33nlkgftyd70nhhp407pvnjjcsddhf64sh9gegwtvyxm7r69gx9cwvtg82p87zpwmzj0kj7tjmyraze3pzqe6zxzv",
-      "stake_address": "stake1uy89kzrdlpaz5rzu8x95r4qnlpqhd3f8mf09edjp73vcs3qhktrtm",
-      "pool_id": "pool1z5uqdk7dzdxaae5633fqfcu2eqzy3a3rgtuvy087fdld7yws0xt",
-      "hash": "ea377d831d835e4067053eecd2ef6479f4d51abc0370fb41fed589cdf0c98ba9",
-      "block": "750d832a610f1f801c2ed74a6452e63bd9108e01c8fb731379412c65758dd6b8"
+      "address": "addr1qykka8t34cj4jlpqa5yg973cf7766ptg7pgytjvxthr40apc43t8nzsd3nxej8jhksa5ejlm4nm8u3shxkyp334s086q73ynk4",
+      "stake_address": "stake1uyu2c4ne3gxcenveretmgw6ve0a6ean7gctntzqcc6c8naqxwedy7",
+      "pool_id": "pool14qpadfdjzw6jkwxy67uhey6tjpyppsmwgz5awfsxwrtpsecslpc",
+      "assets": [
+        "42ab294358701f9893dcd26881674cdde01fac9a44664da873d9232d41544d41",
+        "5ff54dd03373636ecc9930a87dfe100edbba4d5a81b789aad54315ef446966667573696f6e"
+      ],
+      "hash": "24ebe014f0bd043f59935ef4baa5c652440cee4d869f03fb04bfae7f778f369d",
+      "block": "71b1972331a76e5685714182d1d41e3ac41ca903e718dc9b8d5c10e8709cd21b",
+      "weight": "light",
+      "why": "345 transactions at this address, 2 addresses in the account"
     },
     {
-      "address": "addr1qymfstprt8yjguxkrxt02surzlk23fz959jvftzrr2v7kw70yvzezxvmsw23g2yeq755dwhjydweu0mhac9l8ux4ws0sr70au4",
-      "stake_address": "stake1u88jxpv3rxdc89g59zvs022xhtezxhv78am7uzln7r2hg8cwrllvt",
-      "pool_id": "pool1drv9qkh2tgqqucc0jp8cwswpmmkfzdd898ja7ac0uwm9j5d44tq",
-      "hash": "67c5231a6ab1aa85dc471f80f5aa52ff4b182b171f93e52fedcc1712ed8fab0e",
-      "block": "911c0f357a4dd886f0137342d7c14860ea06de0ca5fa3a3277357401bd062986"
+      "address": "addr1qy44y05whwgzlulem433alsklw3nlh47ysy4axvyxp8hawtmyn5anpfn68wf28m5ap7a7n7qyaatdw027qu0qtuast3qq66jzy",
+      "stake_address": "stake1u9ajf6wes5earhy4ra6wslwlflqzw74kh840qw8s97wc9csl7q4np",
+      "pool_id": "pool1l6aeyn35nkqkn9lqqlwqnpraakdzuukjrqprcrj3sctk6hhe32k",
+      "assets": [
+        "1ef044027c660cba3e6e272eb4ba90c33d39ef07786f4d1190c901f3374844734d79",
+        "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935425443"
+      ],
+      "hash": "379319d7bb47884be4b83aa7d7f5dcf3f0bb0c619e2f909aa52122d1bb3f3435",
+      "block": "ea5f882407b8f30a19414e943173aace4904796ea2575aab917f22471c98e9bb",
+      "weight": "medium",
+      "why": "977 transactions at this address, 21 addresses in the account"
     },
     {
-      "address": "addr1q9jagx3sz97g3c44n0rjwetqxprdz4ypjm77qjd0j7juqr85hg5pqfrcqp7ze89zw0qxwpt8ndlszu3jgvehhysj59yqfunrxh",
-      "stake_address": "stake1u86t52qsy3uqqlpvnj388sr8q4neklcpwgeyxvmmjgf2zjqlsfhet",
-      "pool_id": "pool1d3gckjrphwytzw2uavgkxskwe08msumzsfj4lxnpcnpks3zjml3",
-      "hash": "1b4badd318beb4e70599e62b6d0584a843d5cd658bf64bdce08af6aa894fc415",
-      "block": "47d609624b66a8a0f5161182a390276c5dae35df421bd065dfca4de36a0e6968"
+      "address": "addr1qyavqpeth8vxzvuxhee2uqmgh6f87rc8dncv2x5syweh64trkddhc8zt7fkf7w5368a5lwd29m3yks24gc33nxysnvuscwje5v",
+      "stake_address": "stake1u93mxkmur39lymyl82gar760hx4zacjtg925vgcenzgfkwgwgzhna",
+      "pool_id": "pool1yvf4nxph69ztm0tgj73ummxq45kfjhecyad26e3xc2002xgzalg",
+      "assets": [
+        "a04ce7a52545e5e33c2867e148898d9e667a69602285f6a1298f9d68",
+        "e5a42a1a1d3d1da71b0449663c32798725888d2eb0843c4dabeca05a576f726c644d6f62696c65546f6b656e58"
+      ],
+      "hash": "fa4ffa8b1ec008b5fdd23169a073e6448694703e9afddaaa05124020c9997c58",
+      "block": "cee74fe5cec73adfbf70662bdebfe148bee3e77ec0e362e81ba8839254e9581b",
+      "weight": "medium",
+      "why": "1,122 transactions at this address, over 100 addresses in the account"
     },
     {
-      "address": "addr1q8w5af63aegzu76zz377phkuwke0e3tun6av54whxu75qankg9rhphj7qfsqt502c0aslt0nzdmfz0mlrvjjjejrpd2q4hfga4",
-      "stake_address": "stake1u9myz3msme0qycq9684v87c04he3xa538al3kfffvepsk4qxzzj4n",
-      "pool_id": "pool1t6n7rysk6wzm9wqxda6zxpzmm3j6256fs3mp06dc26n6503hhj4",
-      "hash": "0b86d6d5f512f5612a8fed033c496b62c7ac15384a160a06a2b253f23922d720",
-      "block": "17af64cf4a0cd8a5736d3c593413b66811d13e85a9390ac192d00e772ba777fb"
+      "address": "addr1q8gumdlucrqrrfw83lq8dh02t440fsrezpkrlf6xq3ez98k2wuc9fjfcnxefr8m9ly76w9926nutwnluxgq2m343k5lq4q5qv6",
+      "stake_address": "stake1u898wvz5eyufnv53najlj0d8zj4df79hfl7ryq9dc6cm20sh2llfj",
+      "pool_id": "pool189lfh7azuvxu0hyskwahnp35rtez0mzhsmule3742p3jkza00cq",
+      "assets": [
+        "09f2d4e4a5c3662f4c1e6a7d9600e9605279dbdcedb22d4507cb6e75535046",
+        "160a880d9fc45380737cb7e57ff859763230aab28b3ef6a84007bfcc4d495241"
+      ],
+      "hash": "edfa42a0fd40993f1e8603880d7eb1475134e4f81e5423dfaa7b22965aaef95c",
+      "block": "499f7758d0c38baf9de71a7f1b91201ebdb266641a1bf92e1b4f9ba7f917bd09",
+      "weight": "medium",
+      "why": "1,426 transactions at this address, over 100 addresses in the account"
     },
     {
-      "address": "addr1q99l7huugat3kufvqyqq5rfsejx9t499mcqv0hqmk7a7a9rq3cygwuurp67wa580uyc3zuzce0jhvjqez73peeump8fs872uu2",
-      "stake_address": "stake1u9sguzy8wwpsa08w6rh7zvg3wpvvhetkfqv30gsuu7dsn5cdyc9tl",
-      "pool_id": "pool1gtphgrdj8sluxm9e7ca2spcwcq2p0dxj9zf5v0yv3gsagzq704n",
-      "hash": "22149410c88c29637b94864cf746cd415dea791f86792cf7bd7c096d65f20a68",
-      "block": "4c2272ae8f9b0b120216ab3e3136b74212613d3d3158d36a8d936df22d7e70f9"
+      "address": "addr1qxycvz0c8kadedknj3uwkg7ws9z2rh48lz642xjesz79w9r85jsdfxxxtdd29ep73yy6wnct3dqy4p0ng983xp8gtg3ssgeahp",
+      "stake_address": "stake1u9n6fgx5nrr9kk4zuslgjzd8fu9cksz2she5zncnqn595gcvk37hv",
+      "pool_id": "pool16ajaae2n5lsyr4f9k9uz5y8tpf0996tw640dzu7chwp2wdrnz6a",
+      "assets": [
+        "6df63e2fdde8b2c3b3396265b0cc824aa4fb999396b1c154280f6b0c",
+        "8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd615368656e4d6963726f555344"
+      ],
+      "hash": "3a9cd22e67ecbe2c56b19185b099d49865ebc90ed8c4a46f8c38a2127e7d559e",
+      "block": "14e6c676812bd4fe9272346d94295c4041d55e0dd796a76c8bac9e7639d649c4",
+      "weight": "medium",
+      "why": "1,955 transactions at this address, 10 addresses in the account"
     }
   ]
 }

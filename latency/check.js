@@ -94,10 +94,10 @@ function first(run, pass, kind) {
   return list[run.offset % list.length]
 }
 
-// A second draw of the kind in the same run (the warm pass, the wallet's
-// second token). Places take the ids no place drew first, in an order the
-// seed sets; once those run out, the rest take another place's first id,
-// never their own. Which places must share changes from run to run.
+// A second draw of the kind in the same run (the warm pass). Places take
+// the ids no place drew first, in an order the seed sets; once those run
+// out, the rest take another place's first id, never their own. Which
+// places must share changes from run to run.
 function second(run, pass, kind) {
   const key = run.seed + '/' + pass + '/' + kind
   const list = permutation(TABLE[kind], key)
@@ -128,13 +128,9 @@ export function draws(seed, place) {
   const id = (entry) => (entry.id !== undefined ? entry.id : JSON.stringify(entry))
   const endpoints = {}
   for (const kind of kinds) endpoints[kind] = { new: id(first(run, 'endpoints', kind)), warm: id(second(run, 'endpoints', kind)) }
-  const wallet = { row: first(run, 'wallet', 'wallet').address, assets: [first(run, 'wallet', 'asset').id, second(run, 'wallet', 'asset').id] }
+  const row = first(run, 'wallet', 'wallet')
+  const wallet = { row: row.address, assets: row.assets }
   return { endpoints, wallet }
-}
-
-function weightOf(kind, id) {
-  const entry = TABLE[kind].find((e) => e.id === id)
-  return entry ? entry.weight : 'unrated'
 }
 
 function locate() {
@@ -226,9 +222,8 @@ function endpoints(run) {
 }
 
 function wallet(run) {
+  // Every id comes from the row, which shares none with the other kinds.
   const row = first(run, 'wallet', 'wallet')
-  const assets = [first(run, 'wallet', 'asset'), second(run, 'wallet', 'asset')]
-  const rowWeight = weightOf('address', row.address)
   const steps = REQUESTS.wallet
   let used = 0
   let total = 0
@@ -236,12 +231,10 @@ function wallet(run) {
   let ok = 0
   let sent = 0
   steps.forEach((pattern, i) => {
-    let weight = pattern.includes('{') ? rowWeight : 'none'
+    const weight = pattern.includes('{') ? row.weight : 'none'
     const path = pattern.replace(/\{(\w+)\}/g, (_, k) => {
-      if (k !== 'asset') return k === 'hash_or_number' ? row.block : row[k]
-      const asset = assets[used++ % assets.length]
-      weight = asset.weight
-      return asset.id
+      if (k === 'asset') return row.assets[used++ % row.assets.length]
+      return k === 'hash_or_number' ? row.block : row[k]
     })
     const expected = WARM && i > 0 ? 'warm' : 'new'
     const r = send(run, path, { scenario: 'wallet', name: pattern, step: String(i + 1), weight }, i === steps.length - 1, expected)
@@ -255,7 +248,7 @@ function wallet(run) {
     // `warm`: the sequence ran on one connection, opened by its first call.
     const connection = opened <= 1 ? 'warm' : 'new'
     const status = ok === steps.length ? 'ok' : 'failed'
-    SEQUENCE_MS.add(total, { scenario: 'wallet', connection, status, weight: rowWeight, table: TABLE_VERSION, script: SCRIPT, target: TARGET })
+    SEQUENCE_MS.add(total, { scenario: 'wallet', connection, status, weight: row.weight, table: TABLE_VERSION, script: SCRIPT, target: TARGET })
     return 'wallet ' + ok + '/' + steps.length + ' total=' + Math.round(total) + 'ms on ' + (connection === 'warm' ? 'one connection' : opened + ' connections')
   }
   return 'wallet ' + ok + '/' + steps.length + ' incomplete'

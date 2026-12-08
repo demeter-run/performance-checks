@@ -114,7 +114,9 @@ test('the wallet sequence runs on one connection and records its total', async (
     assert.ok(row, 'the wallet calls come from one row of the table')
     assert.ok(s.seen.some((r) => r.path === `/blocks/${row.block}`) && s.seen.some((r) => r.path === `/txs/${row.hash}/metadata`))
     const assets = s.seen.filter((r) => r.path.startsWith('/assets/')).map((r) => r.path)
-    assert.equal(new Set(assets).size, 2)
+    assert.deepEqual(assets, row.assets.map((a) => `/assets/${a}`), 'the two tokens are the row\'s own')
+    for (const r of calls) assert.equal(r.weight, /\{/.test(r.name) ? row.weight : 'none', r.name)
+    assert.equal(total.weight, row.weight)
   } finally {
     await s.close()
   }
@@ -172,6 +174,21 @@ test('a fixed seed draws the same ids; places in one run draw different ones', a
     assert.equal(new Set(drawn).size, places.length, 'two places drew the same stake address')
   } finally {
     await s.close()
+  }
+})
+
+test('the wallet rows hold ids of their own: none in another kind, none in another row', () => {
+  const values = (entry) => Object.entries(entry).filter(([k]) => k !== 'weight' && k !== 'why').flatMap(([, v]) => [].concat(v).map(String))
+  const others = new Set(Object.entries(TABLE).filter(([k, v]) => Array.isArray(v) && k !== 'wallet').flatMap(([, v]) => v.flatMap(values)))
+  const seen = new Set()
+  for (const row of TABLE.wallet) {
+    assert.equal(row.assets.length, 2, row.address)
+    assert.ok(['light', 'medium', 'heavy'].includes(row.weight), row.address)
+    for (const id of values(row)) {
+      assert.ok(!others.has(id), `${id} is in another kind too`)
+      assert.ok(!seen.has(id), `${id} is in two wallet rows`)
+      seen.add(id)
+    }
   }
 })
 
@@ -281,9 +298,10 @@ export default function () {
         assert.equal(sharing.length, Math.max(0, 2 * places.length - TABLE[kind].length), `${seed} ${kind}`)
         for (const place of sharing) (sharedBy[kind] ||= new Set()).add(place)
       }
-      const assets = byPlace.map((d) => d.wallet.assets)
-      for (const [a, b] of assets) assert.notEqual(a, b)
-      assert.equal(new Set(assets.map(([, b]) => b)).size, places.length)
+      // The wallet: a row per place, and none of its ids among the endpoints' draws.
+      assert.equal(new Set(byPlace.map((d) => d.wallet.row)).size, places.length, `${seed}: two places drew the same wallet row`)
+      const asked = new Set(byPlace.flatMap((d) => Object.values(d.endpoints).flatMap((e) => [e.new, e.warm])))
+      for (const d of byPlace) for (const id of [d.wallet.row, ...d.wallet.assets]) assert.ok(!asked.has(id), `${seed}: the wallet asks ${id}, an endpoints id`)
     }
     // Over many runs, every place takes its turn sharing.
     for (const kind of Object.keys(sharedBy)) assert.equal(sharedBy[kind].size, places.length, kind)
