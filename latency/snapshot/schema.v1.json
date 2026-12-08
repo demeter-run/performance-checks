@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/demeter-run/performance-checks/blob/main/latency/snapshot/schema.v1.json",
+  "title": "Latency snapshot, version 1",
+  "description": "What latency/snapshot/snapshot.mjs writes to data/latency/: figures per measuring location, scenario, endpoint and connection kind. A row with no run in the last 7 days is marked empty and carries no figure. A row's figures come from the runs of one script and one table, those of its newest run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated",
+    "target",
+    "source",
+    "not_read",
+    "rows",
+    "pooled",
+    "sequences"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "generated": {
+      "$ref": "#/$defs/time",
+      "description": "When the snapshot was taken; every window ends here."
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The TARGET the measured runs carried."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "not_read": {
+      "type": "array",
+      "description": "Figures the method defines that this snapshot cannot read, and why.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "figures",
+          "runner",
+          "why"
+        ],
+        "properties": {
+          "figures": {
+            "type": "string"
+          },
+          "runner": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    },
+    "pooled": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pooled"
+      }
+    },
+    "sequences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sequence"
+      }
+    }
+  },
+  "$defs": {
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The measuring location, as the runner names it."
+    },
+    "connection": {
+      "enum": [
+        "new",
+        "warm"
+      ],
+      "description": "new: the request opened its own connection (it measured connect or TLS time). warm: it rode an open one. For a sequence, warm means all calls rode the connection its first call opened."
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_ms",
+        "runs",
+        "failures",
+        "not_sent"
+      ],
+      "properties": {
+        "value_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The percentile over the window's answered runs, from request start to last byte; null when none answered."
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Runs in the window that sent the request, failed ones included."
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Runs in the window that failed or answered other than 200."
+        },
+        "not_sent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Requests the run budget left unsent in the window. They have no time and are not in runs."
+        }
+      }
+    },
+    "row": {
+      "description": "One endpoint (or one wallet call) at one location on one connection kind. Empty: no run in the last 7 days, and no figure.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location",
+            "scenario",
+            "endpoint",
+            "connection",
+            "empty"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "scenario": {
+              "enum": [
+                "endpoints",
+                "wallet"
+              ]
+            },
+            "step": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The call's place in the wallet sequence; wallet rows only."
+            },
+            "endpoint": {
+              "type": "string",
+              "pattern": "^/",
+              "description": "The endpoint's pattern, never a filled path."
+            },
+            "connection": {
+              "$ref": "#/$defs/connection"
+            },
+            "empty": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location",
+            "scenario",
+            "endpoint",
+            "connection",
+            "empty",
+            "p50_24h",
+            "p95_7d",
+            "script",
+            "table"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "scenario": {
+              "enum": [
+                "endpoints",
+                "wallet"
+              ]
+            },
+            "step": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The call's place in the wallet sequence; wallet rows only."
+            },
+            "endpoint": {
+              "type": "string",
+              "pattern": "^/",
+              "description": "The endpoint's pattern, never a filled path."
+            },
+            "connection": {
+              "$ref": "#/$defs/connection"
+            },
+            "empty": {
+              "const": false
+            },
+            "p50_24h": {
+              "$ref": "#/$defs/figure"
+            },
+            "p95_7d": {
+              "$ref": "#/$defs/figure"
+            },
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The script tag of the row's newest run. Every figure of the row comes from runs of this script and this table only."
+            },
+            "table": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lookup table version of the row's newest run."
+            }
+          }
+        }
+      ]
+    },
+    "pooled": {
+      "description": "Every endpoint of a scenario together, for a p95 that a day of runs holds.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location",
+            "scenario",
+            "connection",
+            "empty"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "scenario": {
+              "enum": [
+                "endpoints",
+                "wallet"
+              ]
+            },
+            "connection": {
+              "$ref": "#/$defs/connection"
+            },
+            "empty": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location",
+            "scenario",
+            "connection",
+            "empty",
+            "p95_24h",
+            "script",
+            "table"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "scenario": {
+              "enum": [
+                "endpoints",
+                "wallet"
+              ]
+            },
+            "connection": {
+              "$ref": "#/$defs/connection"
+            },
+            "empty": {
+              "const": false
+            },
+            "p95_24h": {
+              "$ref": "#/$defs/figure"
+            },
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The script tag of the row's newest run. Every figure of the row comes from runs of this script and this table only."
+            },
+            "table": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lookup table version of the row's newest run."
+            }
+          }
+        }
+      ]
+    },
+    "sequence": {
+      "description": "The wallet sequence's total, all of its calls, when every call was sent.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location",
+            "connection",
+            "empty"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "connection": {
+              "$ref": "#/$defs/connection"
+            },
+            "empty": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location",
+            "connection",
+            "empty",
+            "p50_24h",
+            "p95_7d",
+            "script",
+            "table"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "connection": {
+              "$ref": "#/$defs/connection"
+            },
+            "empty": {
+              "const": false
+            },
+            "p50_24h": {
+              "$ref": "#/$defs/sequenceFigure"
+            },
+            "p95_7d": {
+              "$ref": "#/$defs/sequenceFigure"
+            },
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The script tag of the row's newest run. Every figure of the row comes from runs of this script and this table only."
+            },
+            "table": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lookup table version of the row's newest run."
+            }
+          }
+        }
+      ]
+    },
+    "sequenceFigure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_ms",
+        "runs",
+        "failures"
+      ],
+      "properties": {
+        "value_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The percentile over the window's answered runs, from request start to last byte; null when none answered."
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sequences in the window, failed ones included."
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sequences in the window with a call that failed or answered other than 200."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "endpoints": [
+    "/epochs/latest",
+    "/accounts/{stake_address}",
+    "/accounts/{stake_address}/addresses/assets",
+    "/accounts/{stake_address}/rewards",
+    "/accounts/{stake_address}/transactions",
+    "/accounts/{stake_address}/withdrawals",
+    "/addresses/{address}",
+    "/assets/{asset}",
+    "/epochs/{number}/blocks/{pool_id}",
+    "/pools/{pool_id}",
+    "/pools/{pool_id}/metadata",
+    "/txs/{hash}",
+    "/txs/{hash}/metadata",
+    "/txs/{hash}/utxos"
+  ],
+  "wallet": [
+    "/blocks/latest",
+    "/epochs/latest/parameters",
+    "/addresses/{address}/transactions?order=desc&count=10",
+    "/addresses/{address}/utxos",
+    "/addresses/{address}",
+    "/accounts/{stake_address}",
+    "/pools/{pool_id}/metadata",
+    "/accounts/{stake_address}/rewards?order=desc&count=10",
+    "/assets/{asset}",
+    "/assets/{asset}",
+    "/txs/{hash}",
+    "/txs/{hash}/utxos",
+    "/txs/{hash}/metadata",
+    "/blocks/{hash_or_number}"
+  ]
+}

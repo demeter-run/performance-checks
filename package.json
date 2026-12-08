@@ -1,0 +1,10 @@
+{
+  "name": "performance-checks",
+  "private": true,
+  "type": "module",
+  "description": "Open, reproducible performance checks for Demeter's APIs",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "ajv": "^8.17.1" }
+}
