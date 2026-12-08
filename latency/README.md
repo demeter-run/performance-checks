@@ -174,15 +174,38 @@ per minute of run) and 500 virtual-user hours of k6 tests.
 
   **Two runners.** The test asks every id in the table: with 8 to 10 ids a
   kind and five places, its two draws of a kind cover the whole table,
-  whatever the seed (`RUNNER` changes their order only). A 15-minute check
-  that runs within the API's cache window (about 5 minutes) of the test
-  would read answers the test just cached, and the other way round. So
-  start the test at least 6 minutes (the cache window and a run's length)
-  from every run of the 15-minute checks, in the middle of their period:
-  with checks at :03, :18, :33 and :48, start it at about :10. Synthetic
-  Monitoring chooses each check's phase and can move it when its agent
-  restarts: read it from the checks' run times, and check the spacing again
-  after a change.
+  whatever the seed, and `RUNNER` does not change that. The API caches
+  some answers for up to 5 minutes, so a check run that asks an id within
+  5 minutes after the test asked it reads the test's cached answer and
+  comes out low, and the other way round. Keep them apart:
+
+  - *Where the checks run.* Synthetic Monitoring gives each check its own
+    phase on each probe: a probe runs a check for the first time within 2
+    minutes of taking it up, then every 15 minutes. That phase moves, on
+    that probe alone, whenever its agent restarts or the check is edited.
+    Read the phases from the checks' `latency_run_start_ms`, one value per
+    probe and run; with two checks and five probes there are ten.
+  - *The spacing.* A run of either kind sends for at most 50 s, and the
+    cache keeps an answer for 5 minutes after that, so about 6 minutes
+    must separate the start of the test's run (its own
+    `latency_run_start_ms`) from every check run before it, and every check
+    run after it from the start of the test's run. Grafana Cloud starts the
+    test's run some time after its scheduled minute, once its load
+    generators are up: read that delay from a few runs and schedule the test
+    that much earlier. With all ten check runs inside the minute at :03,
+    :18, :33 and :48, the test's run must start between about :10 and :12.
+  - *When it fits.* The two 6-minute gaps leave about 3 minutes of each
+    15-minute period, less the variation of the test's start-up delay, for
+    every check run on every probe. To bring the runs back together, edit
+    both checks at once (any saved change will do): each probe starts both
+    again within 2 minutes, which usually fits. Check the spacing after
+    every edit and every time a probe's run times shift.
+  - *When it does not fit.* Until the checks are realigned, the check runs
+    inside the test's window, and the test's runs inside theirs, read low.
+    Pause the hourly test until the spacing holds again (the warm figures
+    miss those hours), or keep it and leave those runs out when you read
+    the figures, finding them by `latency_run_start_ms`. The snapshot in
+    this repository counts every run it reads and does not leave them out.
 
 ### 3. A single-request cross-check with another service
 
@@ -217,7 +240,7 @@ check, use its key, and delete the project afterwards.
 | `SCENARIOS` | `endpoints,wallet` | Which scenarios run |
 | `LOCATION` | from the runner | The place's name, for the draw |
 | `SEED` | the 15-minute slot | The draw's seed, to replay a run |
-| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed: it changes the order of the draws, not which ids a run asks; schedule runners apart instead (section 2, "Two runners") |
+| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners draw differently; it cannot keep a run with the warm pass on apart from another, since that run asks every id: schedule runners apart instead (section 2, "Two runners") |
 | `TARGET` | `custom` | A name for the API measured, tagged on every figure |
 | `TIMEOUT_S` | `10` | Each request's timeout |
 | `RUN_BUDGET_S` | `50` | When the run stops sending |
