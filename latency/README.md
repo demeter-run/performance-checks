@@ -174,9 +174,9 @@ per minute of run) and 500 virtual-user hours of k6 tests.
 
   **Two runners.** The test asks every id of the endpoints' kinds: with 8
   to 10 ids a kind and five places, its two draws of a kind cover the whole
-  kind, whatever the seed. Its wallet asks 5 of the table's 8 rows, chosen
-  by the seed, so it shares at least 2 with the wallet check's 5. `RUNNER`
-  changes which ids a run draws, not that overlap. The API caches some
+  kind, whatever the seed. The wallet's addresses and tokens are ids of
+  those kinds, so every wallet check run asks ids the test asked too.
+  `RUNNER` changes which ids a run draws, not that overlap. The API caches some
   answers for up to 5 minutes, so a check run that asks an id within 5
   minutes after the test asked it reads the test's cached answer and comes
   out low, and the other way round. The same goes for any other run against
@@ -202,7 +202,7 @@ per minute of run) and 500 virtual-user hours of k6 tests.
     15-minute period, less the variation of the test's start-up delay, for
     every check run on every probe. To bring the runs back together, edit
     both checks at once (any saved change will do): each probe starts both
-    again within 2 minutes of the edit, so make it about 8 minutes before
+    again within 2 minutes of the edit, so make it 8 to 9 minutes before
     the test's run starts, or move the test into the middle of the new gap.
     Check the spacing after every edit and every time a probe's run times
     shift.
