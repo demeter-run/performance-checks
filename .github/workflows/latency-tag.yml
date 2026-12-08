@@ -1,0 +1,19 @@
+name: latency tag
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - latency/check.js
+      - latency/requests.json
+      - latency/lookup-table.mainnet.json
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: latency/tag.sh
