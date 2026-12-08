@@ -23,7 +23,10 @@ const HOUR = 3600
 const DAY = 24 * HOUR
 const REQUEST = 'probe_latency_request_ms'
 const SEQUENCE = 'probe_latency_wallet_total_ms'
+const NOT_SENT = 'probe_latency_not_sent'
 const CONNECTIONS = ['new', 'warm']
+// How far a run may start from its schedule, in seconds.
+const SLACK = 30
 
 // The series of the last 7 days, one query per day, merged per series.
 // `insecure` lets a test reach a local stub over http.
@@ -32,7 +35,7 @@ export async function fetchSeries({ grafanaUrl, token, now, config = CONFIG, ins
   if (!scheme.test(grafanaUrl || '')) throw new Error('GRAFANA_URL must be https://<host>, without a path')
   if (!token) throw new Error('GRAFANA_READ_TOKEN is not set')
   if (!/^[A-Za-z0-9_.-]+$/.test(config.target) || !/^[A-Za-z0-9_-]+$/.test(config.datasource)) throw new Error('config.json: target or datasource holds an unexpected character')
-  const selector = `{__name__=~"${REQUEST}|${SEQUENCE}",target="${config.target}"}`
+  const selector = `{__name__=~"${REQUEST}|${SEQUENCE}|${NOT_SENT}",target="${config.target}"}`
   const merged = new Map()
   for (let day = 0; day < 7; day++) {
     const params = new URLSearchParams({ query: `${selector}[1d]`, time: String(now - day * DAY) })
@@ -51,14 +54,22 @@ export async function fetchSeries({ grafanaUrl, token, now, config = CONFIG, ins
   return [...merged.values()]
 }
 
-// Synthetic Monitoring repeats a run's value until the next run: a run is
-// one stretch of equal values in a series, timed by its first sample.
-export function runs(series) {
+// Synthetic Monitoring repeats a run's value until the next run, which
+// starts `frequency` seconds after it. A run starts where the value changes,
+// or where it stays equal but a whole number of periods has passed since
+// the last run started: repeated failures are as many runs as they were.
+export function runs(series, { frequency = CONFIG.frequency_s } = {}) {
   const out = []
   for (const s of series) {
     let last
-    for (const [t, v] of [...s.values].sort((a, b) => a[0] - b[0])) {
-      if (v !== last) out.push({ labels: s.metric, t: Number(t), v: Number(v) })
+    let start
+    for (const [t, v] of s.values.map(([t, v]) => [Number(t), v]).sort((a, b) => a[0] - b[0])) {
+      const off = (t - start) % frequency
+      const due = t - start >= frequency - SLACK && Math.min(off, frequency - off) <= SLACK
+      if (v !== last || due) {
+        out.push({ labels: s.metric, t, v: Number(v) })
+        start = t
+      }
       last = v
     }
   }
@@ -74,19 +85,31 @@ export function quantile(sorted, q) {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo)
 }
 
-function figure(list, now, window, q) {
+// A figure over the window: the percentile of the answered runs, the runs
+// sent and failed, and (for requests) how many the run budget left unsent.
+function figure(list, now, window, q, requests) {
   const inWindow = list.filter((r) => r.t > now - window && r.t <= now)
-  const ok = inWindow.filter((r) => r.labels.status === '200' || r.labels.status === 'ok')
+  const sent = inWindow.filter((r) => r.labels.__name__ !== NOT_SENT)
+  const ok = sent.filter((r) => r.labels.status === '200' || r.labels.status === 'ok')
   const value = quantile(ok.map((r) => r.v).sort((a, b) => a - b), q)
-  return { value_ms: value === null ? null : Math.round(value * 10) / 10, runs: inWindow.length, failures: inWindow.length - ok.length }
+  const out = { value_ms: value === null ? null : Math.round(value * 10) / 10, runs: sent.length, failures: sent.length - ok.length }
+  if (requests) out.not_sent = inWindow.filter((r) => r.labels.__name__ === NOT_SENT).reduce((a, r) => a + r.v, 0)
+  return out
 }
 
-function row(keys, list, now, pooled) {
+// A row's figures come from one script and one table, those of its newest
+// run: a changed script or table is a changed figure, never mixed in.
+function row(keys, list, now, shape) {
   const recent = list.filter((r) => r.t > now - 7 * DAY && r.t <= now)
   if (!recent.length) return { ...keys, empty: true }
-  const distinct = (label) => [...new Set(recent.map((r) => r.labels[label]).filter(Boolean))].sort()
-  const figures = pooled ? { p95_24h: figure(recent, now, DAY, 0.95) } : { p50_24h: figure(recent, now, DAY, 0.5), p95_7d: figure(recent, now, 7 * DAY, 0.95) }
-  return { ...keys, empty: false, ...figures, scripts: distinct('script'), tables: distinct('table') }
+  const { script, table } = recent.reduce((a, r) => (r.t > a.t ? r : a)).labels
+  const runs = recent.filter((r) => r.labels.script === script && r.labels.table === table)
+  const requests = shape !== 'sequence'
+  const figures =
+    shape === 'pooled'
+      ? { p95_24h: figure(runs, now, DAY, 0.95, requests) }
+      : { p50_24h: figure(runs, now, DAY, 0.5, requests), p95_7d: figure(runs, now, 7 * DAY, 0.95, requests) }
+  return { ...keys, empty: false, ...figures, script, table }
 }
 
 export function build(samples, { now, config = CONFIG }) {
@@ -95,7 +118,7 @@ export function build(samples, { now, config = CONFIG }) {
   for (const r of samples) {
     const l = r.labels
     if (l.__name__ === SEQUENCE) add(['sequence', l.probe, l.connection].join('|'), r)
-    if (l.__name__ !== REQUEST) continue
+    if (l.__name__ !== REQUEST && l.__name__ !== NOT_SENT) continue
     add(['request', l.probe, l.scenario, l.step || '', l.name, l.connection].join('|'), r)
     add(['pooled', l.probe, l.scenario, l.connection].join('|'), r)
   }
@@ -114,9 +137,9 @@ export function build(samples, { now, config = CONFIG }) {
         rows.push(row({ location, scenario: 'wallet', step: i + 1, endpoint, connection }, get('request', location, 'wallet', String(i + 1), endpoint, connection), now))
       })
       for (const scenario of ['endpoints', 'wallet']) {
-        pooled.push(row({ location, scenario, connection }, get('pooled', location, scenario, connection), now, true))
+        pooled.push(row({ location, scenario, connection }, get('pooled', location, scenario, connection), now, 'pooled'))
       }
-      sequences.push(row({ location, connection }, get('sequence', location, connection), now))
+      sequences.push(row({ location, connection }, get('sequence', location, connection), now, 'sequence'))
     }
   }
   return {

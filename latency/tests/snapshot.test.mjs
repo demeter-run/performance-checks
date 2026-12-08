@@ -35,10 +35,10 @@ test('one run is one stretch of repeated values', () => {
 test('figures carry their percentile, run count and failure count', () => {
   const [row] = find(snapshot().rows, { location: 'Ohio', scenario: 'endpoints', endpoint: '/txs/{hash}', connection: 'new' })
   assert.equal(row.empty, false)
-  assert.deepEqual(row.p50_24h, { value_ms: Math.round(expected(24, 0.5) * 10) / 10, runs: 24, failures: 1 })
-  assert.deepEqual(row.p95_7d, { value_ms: Math.round(expected(168, 0.95) * 10) / 10, runs: 168, failures: 1 })
-  assert.deepEqual(row.scripts, ['latency-v1.0.0'])
-  assert.deepEqual(row.tables, ['cardano-mainnet/1'])
+  assert.deepEqual(row.p50_24h, { value_ms: Math.round(expected(24, 0.5) * 10) / 10, runs: 24, failures: 1, not_sent: 0 })
+  assert.deepEqual(row.p95_7d, { value_ms: Math.round(expected(168, 0.95) * 10) / 10, runs: 168, failures: 1, not_sent: 0 })
+  assert.equal(row.script, 'latency-v1.0.0')
+  assert.equal(row.table, 'cardano-mainnet/1')
 })
 
 test('a location with no runs yields rows marked empty, not zeros', () => {
@@ -57,15 +57,15 @@ test('a location with no runs yields rows marked empty, not zeros', () => {
 
 test('a row with runs in the week but none in the day has a null day figure', () => {
   const [row] = find(snapshot().rows, { location: 'Frankfurt', endpoint: '/epochs/latest', connection: 'new' })
-  assert.deepEqual(row.p50_24h, { value_ms: null, runs: 0, failures: 0 })
-  assert.deepEqual(row.p95_7d, { value_ms: 89.5, runs: 2, failures: 0 })
+  assert.deepEqual(row.p50_24h, { value_ms: null, runs: 0, failures: 0, not_sent: 0 })
+  assert.deepEqual(row.p95_7d, { value_ms: 89.5, runs: 2, failures: 0, not_sent: 0 })
 })
 
 test('wallet calls keep their step, and the sequence total counts its failed runs', () => {
   const s = snapshot()
   const [step] = find(s.rows, { location: 'Ohio', scenario: 'wallet', step: 9, connection: 'new' })
   assert.equal(step.endpoint, '/assets/{asset}')
-  assert.deepEqual(step.p50_24h, { value_ms: 50, runs: 3, failures: 0 })
+  assert.deepEqual(step.p50_24h, { value_ms: 50, runs: 3, failures: 0, not_sent: 0 })
   assert.equal(find(s.rows, { location: 'Ohio', scenario: 'wallet', step: 10, connection: 'new' })[0].empty, true)
   const [total] = find(s.sequences, { location: 'Ohio', connection: 'new' })
   assert.deepEqual(total.p50_24h, { value_ms: 630, runs: 3, failures: 1 })
@@ -78,7 +78,7 @@ test('locations the configuration does not list are kept, after the listed ones'
 
 test('the pooled p95 covers every endpoint of the scenario over a day', () => {
   const [pooled] = find(snapshot().pooled, { location: 'Ohio', scenario: 'endpoints', connection: 'new' })
-  assert.deepEqual(pooled.p95_24h, { value_ms: Math.round(expected(24, 0.95) * 10) / 10, runs: 24, failures: 1 })
+  assert.deepEqual(pooled.p95_24h, { value_ms: Math.round(expected(24, 0.95) * 10) / 10, runs: 24, failures: 1, not_sent: 0 })
 })
 
 test('quantile interpolates between ranks and is null on nothing', () => {
@@ -125,7 +125,7 @@ test('it reads 7 days, one query a day, through the data source proxy with the t
     assert.equal(asked.length, 7)
     for (const [day, a] of asked.entries()) {
       assert.equal(a.path, '/api/datasources/proxy/uid/grafanacloud-prom/api/v1/query')
-      assert.equal(a.query, '{__name__=~"probe_latency_request_ms|probe_latency_wallet_total_ms",target="demeter"}[1d]')
+      assert.equal(a.query, '{__name__=~"probe_latency_request_ms|probe_latency_wallet_total_ms|probe_latency_not_sent",target="demeter"}[1d]')
       assert.equal(a.time, NOW - day * 86400)
       assert.equal(a.auth, 'Bearer secret-token')
     }
@@ -135,4 +135,50 @@ test('it reads 7 days, one query a day, through the data source proxy with the t
   } finally {
     await new Promise((ok) => server.close(ok))
   }
+})
+
+// Series shaped as Synthetic Monitoring writes them: a run every 15 minutes
+// from `start`, its value repeated on the 2-minute grid until the next run.
+function scheduled(metric, labels, start, values) {
+  const out = []
+  values.forEach((v, k) => {
+    const t = start + k * 900
+    for (let i = 0; i < 8; i++) if (i * 120 < 900) out.push([t + i * 120, String(v)])
+  })
+  const common = { probe: 'Ohio', scenario: 'endpoints', name: '/pools/{pool_id}', connection: 'new', table: 'cardano-mainnet/1', script: 'latency-v1.0.0', target: 'demeter' }
+  return { metric: { __name__: metric, ...common, ...labels }, values: out }
+}
+const row = (series, keys) => find(build(runs(series), { now: NOW }).rows, { location: 'Ohio', scenario: 'endpoints', connection: 'new', ...keys })[0]
+
+test('repeated equal values are as many runs as the schedule says: failures before connect all count', () => {
+  const failed = scheduled('probe_latency_request_ms', { status: '0' }, NOW - 3 * 3600, Array(8).fill(0))
+  assert.equal(runs([failed]).length, 8)
+  assert.deepEqual(row([failed], { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: null, runs: 8, failures: 8, not_sent: 0 })
+  // An equal value that comes back off the schedule is still the same run.
+  const late = { ...failed, values: [[NOW - 3600, '5'], [NOW - 3600 + 400, '5']] }
+  assert.equal(runs([late]).length, 1)
+})
+
+test('requests the run budget left unsent count in their figure, apart from the runs', () => {
+  const sent = scheduled('probe_latency_request_ms', { status: '200' }, NOW - 2 * 3600, [120, 130, 140, 150])
+  const unsent = scheduled('probe_latency_not_sent', {}, NOW - 3600, [1, 1, 1])
+  assert.deepEqual(row([sent, unsent], { endpoint: '/pools/{pool_id}' }).p50_24h, { value_ms: 135, runs: 4, failures: 0, not_sent: 3 })
+  // A row only ever left unsent is not empty: it says so.
+  const only = row([unsent], { endpoint: '/pools/{pool_id}' })
+  assert.equal(only.empty, false)
+  assert.deepEqual(only.p95_7d, { value_ms: null, runs: 0, failures: 0, not_sent: 3 })
+  const [pooled] = find(build(runs([sent, unsent]), { now: NOW }).pooled, { location: 'Ohio', scenario: 'endpoints', connection: 'new' })
+  assert.equal(pooled.p95_24h.not_sent, 3)
+  assert.doesNotThrow(() => validate(build(runs([sent, unsent]), { now: NOW })))
+})
+
+test("a row's figures come from its newest run's script and table only", () => {
+  const old = scheduled('probe_latency_request_ms', { status: '200' }, NOW - 6 * 86400, [500, 500, 600, 700])
+  const v2 = { script: 'latency-v1.1.0', table: 'cardano-mainnet/2', status: '200' }
+  const fresh = scheduled('probe_latency_request_ms', v2, NOW - 3600, [100, 110, 120])
+  const r = row([old, fresh], { endpoint: '/pools/{pool_id}' })
+  assert.equal(r.script, 'latency-v1.1.0')
+  assert.equal(r.table, 'cardano-mainnet/2')
+  assert.deepEqual(r.p95_7d, { value_ms: 119, runs: 3, failures: 0, not_sent: 0 })
+  assert.deepEqual(r.p50_24h, { value_ms: 110, runs: 3, failures: 0, not_sent: 0 })
 })

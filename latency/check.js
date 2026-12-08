@@ -25,7 +25,8 @@ const API_KEY = ENV.API_KEY || ''
 const KEY_HEADER = ENV.KEY_HEADER || 'project_id'
 const WARM = !['0', 'false', 'off'].includes(String(ENV.WARM || '1').toLowerCase())
 const SCENARIOS = String(ENV.SCENARIOS || 'endpoints,wallet').split(',').map((s) => s.trim())
-const TIMEOUT = Number(ENV.TIMEOUT_S || 10) + 's'
+const TIMEOUT_MS = Number(ENV.TIMEOUT_S || 10) * 1000
+const TIMEOUT = TIMEOUT_MS + 'ms'
 const BUDGET_MS = Number(ENV.RUN_BUDGET_S || 50) * 1000
 const TARGET = ENV.TARGET || 'custom'
 const TABLE_VERSION = TABLE.network + '/' + TABLE.version
@@ -81,11 +82,51 @@ function permutation(list, key) {
   return out
 }
 
-// A place takes the entry at its own position in the run's permutation of a
-// kind; `shift` moves a second draw of the same run past every place's first.
-function draw(run, pass, kind, shift) {
+const range = (n) => Array.from({ length: n }, (_, i) => i)
+
+// A place's first draw of a kind: the entry at its own position in the
+// run's permutation, which every place computes alike from the seed.
+function first(run, pass, kind) {
   const list = permutation(TABLE[kind], run.seed + '/' + pass + '/' + kind)
-  return list[(run.offset + (shift || 0)) % list.length]
+  return list[run.offset % list.length]
+}
+
+// A second draw of the kind in the same run (the warm pass, the wallet's
+// second token). Places take the ids no place drew first, in an order the
+// seed sets; once those run out, the rest take another place's first id,
+// never their own. Which places must share changes from run to run.
+function second(run, pass, kind) {
+  const key = run.seed + '/' + pass + '/' + kind
+  const list = permutation(TABLE[kind], key)
+  const n = PLACES.length
+  if (run.offset >= n) return list[(run.offset + n) % list.length]
+  const free = range(list.length).slice(n).concat(permutation(range(n), key + '/shared'))
+  for (const place of permutation(range(n), key + '/order')) {
+    const i = free.findIndex((position) => position !== place)
+    const position = free.splice(Math.max(i, 0), 1)[0]
+    if (place === run.offset) return list[position % list.length]
+  }
+}
+
+const kindOf = (pattern) => (pattern.includes('{number}') ? 'epoch_blocks' : /\{(\w+)\}/.exec(pattern)[1])
+
+function placeOffset(place) {
+  const name = String(place).toLowerCase().replace(/[^a-z0-9]/g, '')
+  if (!name) return 0
+  const index = PLACES.findIndex((names) => names.includes(name))
+  return index >= 0 ? index : hash(name) % 1024
+}
+
+// The ids a place draws in a run, to replay a run by hand and for tests.
+export function draws(seed, place) {
+  const run = { seed: String(seed), offset: placeOffset(place) }
+  const kinds = [...new Set(REQUESTS.endpoints.filter((p) => p.includes('{')).map(kindOf))]
+  // An entry that fills several values (an epoch and a pool) has no single id.
+  const id = (entry) => (entry.id !== undefined ? entry.id : JSON.stringify(entry))
+  const endpoints = {}
+  for (const kind of kinds) endpoints[kind] = { new: id(first(run, 'endpoints', kind)), warm: id(second(run, 'endpoints', kind)) }
+  const wallet = { row: first(run, 'wallet', 'wallet').address, assets: [first(run, 'wallet', 'asset').id, second(run, 'wallet', 'asset').id] }
+  return { endpoints, wallet }
 }
 
 function weightOf(kind, id) {
@@ -107,19 +148,18 @@ function locate() {
   return colo ? colo[1] : ''
 }
 
-function placeOffset(place) {
-  const name = String(place).toLowerCase().replace(/[^a-z0-9]/g, '')
-  if (!name) return 0
-  const index = PLACES.findIndex((names) => names.includes(name))
-  return index >= 0 ? index : hash(name) % 1024
-}
+// A request is sent only while its whole timeout still fits in the run
+// budget, so the run ends within it.
+const room = (run) => Date.now() - run.started + TIMEOUT_MS <= BUDGET_MS
 
 // One GET. `close` asks for the connection to end after it, so the next
-// request opens its own. `connection` is read from what was measured.
-function send(run, path, tags, close, pass) {
+// request opens its own. `connection` is read from what was measured; a
+// request left unsent has nothing measured and is filed under `expected`,
+// the connection it would have used.
+function send(run, path, tags, close, expected, pass) {
   const base = Object.assign({ table: TABLE_VERSION, script: SCRIPT, target: TARGET }, tags)
-  if (Date.now() - run.started > BUDGET_MS) {
-    NOT_SENT.add(1, base)
+  if (!room(run)) {
+    NOT_SENT.add(1, Object.assign({ connection: expected }, base))
     run.notSent++
     return null
   }
@@ -127,7 +167,10 @@ function send(run, path, tags, close, pass) {
   if (close) headers.Connection = 'close'
   const res = http.get(BASE_URL + path, { headers, tags: base, timeout: TIMEOUT, responseType: 'none' })
   const t = res.timings
-  const connection = t.connecting > 0 || t.tls_handshaking > 0 ? 'new' : 'warm'
+  // `new` when it measured connect or TLS time, or got no answer without
+  // sending anything: it failed opening a connection (name, refused).
+  const opened = t.connecting > 0 || t.tls_handshaking > 0 || (res.status === 0 && t.sending === 0 && t.waiting === 0)
+  const connection = opened ? 'new' : 'warm'
   // From request start to last byte: waiting for a connection included.
   const ms = t.blocked + t.duration
   REQUEST_MS.add(ms, Object.assign({ connection, status: String(res.status) }, base))
@@ -142,44 +185,46 @@ function fill(pattern, entry, kind) {
   return pattern.replace(/\{(\w+)\}/g, (_, k) => String(k === kind ? entry.id : entry[k]))
 }
 
-function endpointPass(run, pass, shift, connectionWanted) {
+function endpointPass(run, pass) {
   const patterns = REQUESTS.endpoints
   let ok = 0
   patterns.forEach((pattern, i) => {
     let path = pattern
     let weight = 'none'
     if (pattern.includes('{')) {
-      const kind = pattern.includes('{number}') ? 'epoch_blocks' : /\{(\w+)\}/.exec(pattern)[1]
-      const entry = draw(run, 'endpoints', kind, shift)
+      const kind = kindOf(pattern)
+      const entry = pass === 'new' ? first(run, 'endpoints', kind) : second(run, 'endpoints', kind)
       path = fill(pattern, entry, kind)
       weight = entry.weight
     }
-    const close = connectionWanted === 'new' || i === patterns.length - 1
-    const r = send(run, path, { scenario: 'endpoints', name: pattern, weight }, close, pass)
+    const close = pass === 'new' || i === patterns.length - 1
+    const r = send(run, path, { scenario: 'endpoints', name: pattern, weight }, close, pass, pass)
     if (r && r.ok) ok++
   })
   return 'endpoints ' + pass + ' ' + ok + '/' + patterns.length
 }
 
 function endpoints(run) {
-  const lines = [endpointPass(run, 'new', 0, 'new')]
+  const lines = [endpointPass(run, 'new')]
   if (WARM) {
     // Opens the warm connection; its own time is not a figure.
-    http.get(BASE_URL + '/health', {
-      headers: { [KEY_HEADER]: API_KEY },
-      tags: { name: 'opener', scenario: 'endpoints', table: TABLE_VERSION, script: SCRIPT, target: TARGET },
-      timeout: TIMEOUT,
-      responseType: 'none',
-      responseCallback: http.expectedStatuses({ min: 0, max: 599 }),
-    })
-    lines.push(endpointPass(run, 'warm', PLACES.length, 'warm'))
+    if (room(run)) {
+      http.get(BASE_URL + '/health', {
+        headers: { [KEY_HEADER]: API_KEY },
+        tags: { name: 'opener', scenario: 'endpoints', table: TABLE_VERSION, script: SCRIPT, target: TARGET },
+        timeout: TIMEOUT,
+        responseType: 'none',
+        responseCallback: http.expectedStatuses({ min: 0, max: 599 }),
+      })
+    }
+    lines.push(endpointPass(run, 'warm'))
   }
   return lines
 }
 
 function wallet(run) {
-  const row = draw(run, 'wallet', 'wallet')
-  const assets = [draw(run, 'wallet', 'asset'), draw(run, 'wallet', 'asset', PLACES.length)]
+  const row = first(run, 'wallet', 'wallet')
+  const assets = [first(run, 'wallet', 'asset'), second(run, 'wallet', 'asset')]
   const rowWeight = weightOf('address', row.address)
   const steps = REQUESTS.wallet
   let used = 0
@@ -195,7 +240,8 @@ function wallet(run) {
       weight = asset.weight
       return asset.id
     })
-    const r = send(run, path, { scenario: 'wallet', name: pattern, step: String(i + 1), weight }, i === steps.length - 1)
+    const expected = WARM && i > 0 ? 'warm' : 'new'
+    const r = send(run, path, { scenario: 'wallet', name: pattern, step: String(i + 1), weight }, i === steps.length - 1, expected)
     if (!r) return
     sent++
     total += r.ms
@@ -212,11 +258,15 @@ function wallet(run) {
   return 'wallet ' + ok + '/' + steps.length + ' incomplete'
 }
 
-export default function () {
+// One run of the check. `runner` names the runner when RUNNER is not set:
+// it is added to the slot seed, so two runners in the same slot draw apart.
+export function measure(runner) {
+  const started = Date.now()
   const place = locate()
+  const name = ENV.RUNNER || runner || ''
   const run = {
-    started: Date.now(),
-    seed: ENV.SEED || String(Math.floor(Date.now() / SLOT_MS)) + (ENV.RUNNER ? '/' + ENV.RUNNER : ''),
+    started,
+    seed: ENV.SEED || String(Math.floor(started / SLOT_MS)) + (name ? '/' + name : ''),
     offset: placeOffset(place),
     failed: [],
     notSent: 0,
@@ -227,4 +277,8 @@ export default function () {
   if (SCENARIOS.includes('wallet')) lines.push(wallet(run))
   if (run.notSent) lines.push(run.notSent + ' not sent (run budget)')
   console.log(lines.join('; ') + (run.failed.length ? '; failed: ' + run.failed.join('; ') : ''))
+}
+
+export default function () {
+  measure('')
 }

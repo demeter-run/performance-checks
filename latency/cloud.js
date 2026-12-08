@@ -1,7 +1,8 @@
 // check.js as a Grafana Cloud k6 test: one run in each of the five load
-// zones, with the warm pass on.
+// zones, with the warm pass on. Its runner name, unless RUNNER is set, keeps
+// its draws apart from the 15-minute checks' in the same slot.
 //   k6 cloud run -e BASE_URL=… -e API_KEY=… latency/cloud.js
-import check, { options as checkOptions } from './check.js'
+import { measure, options as checkOptions } from './check.js'
 
 const ZONES = ['amazon:us:columbus', 'amazon:us:ashburn', 'amazon:de:frankfurt', 'amazon:br:sao paulo', 'amazon:sg:singapore']
 
@@ -13,4 +14,6 @@ export const options = Object.assign({}, checkOptions, {
   },
 })
 
-export default check
+export default function () {
+  measure('cloud-k6')
+}

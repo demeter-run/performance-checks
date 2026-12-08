@@ -1,6 +1,7 @@
 {
   "datasource": "grafanacloud-prom",
   "target": "demeter",
+  "frequency_s": 900,
   "locations": ["Ohio", "NorthVirginia", "Frankfurt", "SaoPaulo", "Singapore"],
   "not_read": [
     {

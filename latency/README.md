@@ -34,8 +34,10 @@ key in a header, as a customer calls it.
 **New and warm connections.** A request is `new` when it opened its own
 connection: it measured connect or TLS time. It is `warm` when it rode a
 connection already open. The script reads this from what each request
-measured, never from what it meant to do. A sequence is `warm` when every
-call rode the connection its first call opened.
+measured, never from what it meant to do. A request that got no answer and
+sent nothing (the name did not resolve, the connection was refused) failed
+opening a connection, so it is `new`. A sequence is `warm` when every call
+rode the connection its first call opened.
 
 ## From where, and how often
 
@@ -71,9 +73,11 @@ week. Percentiles interpolate linearly between the closest ranks.
 **Every figure carries its run count and its failure count.** A request that
 fails or answers other than 200 is a failure: it is counted, the run goes
 on, and it is left out of the percentile. Each run has a budget of about
-50 seconds and each request a timeout of 10 seconds; requests the budget
-leaves out are recorded as not sent. A place with no run in the window is
-shown as empty, never as zero.
+50 seconds and each request a timeout of 10 seconds. A request is sent only
+while its whole timeout still fits in the budget, so a run ends within it;
+the ones left out are recorded as not sent, and every figure carries their
+count beside its runs. A place with no run in the window is shown as
+empty, never as zero.
 
 ## The ids it asks for
 
@@ -92,11 +96,15 @@ your own, or point the script at another file with `TABLE`.
 shuffles each kind's ids, and each place takes the id at its own position,
 so the five places never ask for the same id in the same pass. An API
 may cache answers for a few minutes, and a place asking for an id another
-place just asked for would read that cache. The warm pass and the
-wallet draw past the places' first positions; with 8 ids for 5 places some
-of those draws still meet another place's, which the table's size allows.
-The run logs its seed, table version and place, so its requests can be
-replayed. Each request is tagged with its id's weight, never with the id.
+place just asked for would read that cache. A second draw of a kind in the
+same run (the warm pass, the wallet's second token) takes the ids no place
+drew first; with 8 ids for 5 places only 3 are left, so 2 places take
+another place's first id, never their own. Which 2 changes with the seed,
+so over a day every place shares about as often. The wallet's row and
+first token come from a shuffle of their own. The run logs its seed, table
+version and place, so its requests can be replayed (`draws(seed, place)` in
+`check.js` lists them). Each request is tagged with its id's weight, never
+with the id.
 
 **The place.** From `LOCATION`; on Grafana Cloud k6, from the load zone;
 otherwise from the CDN's own trace (`/cdn-cgi/trace`), which names the entry
@@ -197,7 +205,7 @@ check, use its key, and delete the project afterwards.
 | `SCENARIOS` | `endpoints,wallet` | Which scenarios run |
 | `LOCATION` | from the runner | The place's name, for the draw |
 | `SEED` | the 15-minute slot | The draw's seed, to replay a run |
-| `RUNNER` | empty | Added to the slot seed, so two runners at the same moment draw apart |
+| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners at the same moment draw apart |
 | `TARGET` | `custom` | A name for the API measured, tagged on every figure |
 | `TIMEOUT_S` | `10` | Each request's timeout |
 | `RUN_BUDGET_S` | `50` | When the run stops sending |
@@ -211,7 +219,9 @@ check, use its key, and delete the project afterwards.
 - `latency_wallet_total_ms`: the sequence's total, tagged `connection`,
   `status` (`ok` when all 14 answered 200) and the row's `weight`, when all
   14 calls were sent.
-- `latency_not_sent`: requests the run budget left out.
+- `latency_not_sent`: requests the run budget left out, tagged as the
+  request would have been, with the `connection` it would have used: on a
+  runner with the warm pass off, `new`.
 
 k6's own `http_req_*` metrics carry the same tags but `connection` and
 `status`, which are only known after the request; no metric carries the
@@ -228,10 +238,17 @@ the file. The warm figures come from the hourly k6 test, whose results that
 store does not hold yet: their rows stay empty, and the file's `not_read`
 says so.
 
+Synthetic Monitoring writes a run's value again every 2 minutes until the
+next run. The snapshot counts a run where the value changes, and where it
+stays the same on the check's 15-minute schedule (`snapshot/config.json`,
+`frequency_s`): failures that repeat the same value each count.
+
 ## Versions
 
 `check.js` states its `VERSION`. When a change to the script, the requests
 or the table reaches `main`, the `latency tag` workflow tags it
 `latency-v<VERSION>` unless that tag exists, so bump `VERSION` with any
 change that changes a figure. Every request carries its script tag and
-table version, and the snapshot reports both for each figure.
+table version. In the snapshot, each row's figures come from the runs of
+one script and one table, those of its newest run, and the row names both:
+runs of an earlier version drop out of the figure rather than mix in.

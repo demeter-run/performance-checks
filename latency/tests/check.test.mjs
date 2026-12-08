@@ -19,17 +19,21 @@ const N = REQUESTS.endpoints.length
 
 // A Blockfrost-shaped stub: 200 to everything, 500 where `fail` says, and
 // Cloudflare's trace naming `colo`. It records each request's path,
-// headers and the client port its connection came from.
-async function stub({ fail = () => false, colo = 'FRA' } = {}) {
+// headers and the client port its connection came from. `close` ends every
+// connection after its answer; `hang` never answers.
+async function stub({ fail = () => false, colo = 'FRA', close = false, hang = false } = {}) {
   const seen = []
   const server = http.createServer((req, res) => {
     seen.push({ path: req.url, headers: req.headers, port: req.socket.remotePort })
+    if (hang) return
+    if (close) res.setHeader('connection', 'close')
     if (req.url === '/cdn-cgi/trace') return res.end(`fl=1\ncolo=${colo}\n`)
     res.writeHead(fail(req.url) ? 500 : 200, { 'content-type': 'application/json' })
     res.end('{"answer":"body-never-logged"}')
   })
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
-  return { seen, url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((ok) => server.close(ok)) }
+  const shut = () => new Promise((ok) => (server.closeAllConnections(), server.close(ok)))
+  return { seen, url: `http://127.0.0.1:${server.address().port}`, close: shut }
 }
 
 // Runs k6 once; returns its output and the metric points it wrote.
@@ -220,4 +224,103 @@ test('cloud.js runs the check once in each of the five load zones', async () => 
   assert.equal(options.scenarios.check.vus, 5)
   assert.equal(options.scenarios.check.iterations, 1)
   assert.ok(!options.systemTags.includes('url'))
+})
+
+test('a request that never had a connection is new, and so is a wallet of them', async () => {
+  const s = await stub()
+  await s.close()
+  const { code, points } = await k6({ BASE_URL: s.url, SEED: 'refused', LOCATION: 'Ohio' })
+  assert.equal(code, 0)
+  const requests = of(points, 'latency_request_ms')
+  assert.equal(requests.length, 2 * N + REQUESTS.wallet.length)
+  for (const r of requests) assert.deepEqual([r.connection, r.status], ['new', '0'], r.name)
+  const [total] = of(points, 'latency_wallet_total_ms')
+  assert.deepEqual([total.connection, total.status], ['new', 'failed'])
+})
+
+test('a runner that keeps no connection gets every request filed as new, whatever the pass meant', async () => {
+  const s = await stub({ close: true })
+  try {
+    const { points, output } = await k6({ BASE_URL: s.url, SEED: 'close', LOCATION: 'Ohio' })
+    const requests = of(points, 'latency_request_ms')
+    assert.equal(requests.length, 2 * N + REQUESTS.wallet.length)
+    for (const r of requests) assert.deepEqual([r.connection, r.status], ['new', '200'], r.name)
+    assert.equal(of(points, 'latency_wallet_total_ms')[0].connection, 'new')
+    assert.match(output, /wallet 14\/14 total=\d+ms on 14 connections/)
+  } finally {
+    await s.close()
+  }
+})
+
+test('second draws spread the ids no place drew first, and share as few as the table allows, never with the same places', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'latency-draws-'))
+  try {
+    const places = ['Ohio', 'NorthVirginia', 'Frankfurt', 'SaoPaulo', 'Singapore']
+    const seeds = Array.from({ length: 40 }, (_, i) => 'spread-' + i)
+    const script = join(dir, 'draws.js')
+    writeFileSync(script, `import { draws } from ${JSON.stringify(join(LATENCY, 'check.js'))}
+export default function () {
+  const out = {}
+  for (const seed of ${JSON.stringify(seeds)}) out[seed] = ${JSON.stringify(places)}.map((p) => draws(seed, p))
+  console.log(JSON.stringify(out))
+}
+`)
+    const { code, output } = await k6({ BASE_URL: 'http://127.0.0.1:1' }, script)
+    assert.equal(code, 0, output)
+    const all = JSON.parse(output.split('\n').find((l) => l.startsWith('{')))
+    const sharedBy = {}
+    for (const seed of seeds) {
+      const byPlace = all[seed]
+      for (const kind of Object.keys(byPlace[0].endpoints)) {
+        const fresh = byPlace.map((d) => d.endpoints[kind].new)
+        const warm = byPlace.map((d) => d.endpoints[kind].warm)
+        assert.equal(new Set(fresh).size, places.length, `${seed} ${kind}: two places drew the same first id`)
+        assert.equal(new Set(warm).size, places.length, `${seed} ${kind}: two places drew the same warm id`)
+        warm.forEach((id, p) => assert.notEqual(id, fresh[p], `${seed} ${kind}: ${places[p]} drew its own id twice`))
+        const sharing = places.filter((_, p) => fresh.includes(warm[p]))
+        assert.equal(sharing.length, Math.max(0, 2 * places.length - TABLE[kind].length), `${seed} ${kind}`)
+        for (const place of sharing) (sharedBy[kind] ||= new Set()).add(place)
+      }
+      const assets = byPlace.map((d) => d.wallet.assets)
+      for (const [a, b] of assets) assert.notEqual(a, b)
+      assert.equal(new Set(assets.map(([, b]) => b)).size, places.length)
+    }
+    // Over many runs, every place takes its turn sharing.
+    for (const kind of Object.keys(sharedBy)) assert.equal(sharedBy[kind].size, places.length, kind)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test("cloud.js names its runner, so its draws differ from the 15-minute checks' in the same slot", async () => {
+  const s = await stub()
+  try {
+    const cloud = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0' }, join(LATENCY, 'cloud.js'))
+    assert.equal(cloud.code, 0)
+    assert.match(cloud.output, /seed=\d+\/cloud-k6 place=Ohio/)
+    const plain = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0' })
+    assert.match(plain.output, /seed=\d+ place=Ohio/)
+    const given = await k6({ BASE_URL: s.url, LOCATION: 'Ohio', SCENARIOS: 'endpoints', WARM: '0', RUNNER: 'mine' }, join(LATENCY, 'cloud.js'))
+    assert.match(given.output, /seed=\d+\/mine place=Ohio/)
+  } finally {
+    await s.close()
+  }
+})
+
+test('the run ends within its budget: the clock starts before locating, and a request goes only if its timeout fits', async () => {
+  const s = await stub({ hang: true })
+  try {
+    const { points } = await k6({ BASE_URL: s.url, SEED: 'slow', SCENARIOS: 'endpoints', WARM: '0', TIMEOUT_S: '1', RUN_BUDGET_S: '3' })
+    assert.equal(s.seen[0].path, '/cdn-cgi/trace')
+    const [iteration] = of(points, 'iteration_duration')
+    assert.ok(iteration.value < 3400, `the run took ${iteration.value} ms`)
+    const sent = of(points, 'latency_request_ms')
+    const notSent = of(points, 'latency_not_sent')
+    assert.ok(sent.length >= 1 && sent.length <= 2, String(sent.length))
+    assert.equal(sent.length + notSent.reduce((a, r) => a + r.value, 0), N)
+    for (const r of notSent) assert.deepEqual([r.connection, r.scenario], ['new', 'endpoints'])
+    assert.ok(notSent.every((r) => REQUESTS.endpoints.includes(r.name)))
+  } finally {
+    await s.close()
+  }
 })

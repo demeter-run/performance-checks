@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/demeter-run/performance-checks/blob/main/latency/snapshot/schema.v1.json",
   "title": "Latency snapshot, version 1",
-  "description": "What latency/snapshot/snapshot.mjs writes to data/latency/: figures per measuring location, scenario, endpoint and connection kind. A row with no run in the last 7 days is marked empty and carries no figure.",
+  "description": "What latency/snapshot/snapshot.mjs writes to data/latency/: figures per measuring location, scenario, endpoint and connection kind. A row with no run in the last 7 days is marked empty and carries no figure. A row's figures come from the runs of one script and one table, those of its newest run.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -98,7 +98,8 @@
       "required": [
         "value_ms",
         "runs",
-        "failures"
+        "failures",
+        "not_sent"
       ],
       "properties": {
         "value_ms": {
@@ -112,12 +113,17 @@
         "runs": {
           "type": "integer",
           "minimum": 0,
-          "description": "Runs in the window, failed ones included."
+          "description": "Runs in the window that sent the request, failed ones included."
         },
         "failures": {
           "type": "integer",
           "minimum": 0,
           "description": "Runs in the window that failed or answered other than 200."
+        },
+        "not_sent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Requests the run budget left unsent in the window. They have no time and are not in runs."
         }
       }
     },
@@ -173,8 +179,8 @@
             "empty",
             "p50_24h",
             "p95_7d",
-            "scripts",
-            "tables"
+            "script",
+            "table"
           ],
           "properties": {
             "location": {
@@ -208,21 +214,15 @@
             "p95_7d": {
               "$ref": "#/$defs/figure"
             },
-            "scripts": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              },
-              "description": "The script tags the runs of the last 7 days carried."
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The script tag of the row's newest run. Every figure of the row comes from runs of this script and this table only."
             },
-            "tables": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              },
-              "description": "The lookup table versions those runs drew from."
+            "table": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lookup table version of the row's newest run."
             }
           }
         }
@@ -267,8 +267,8 @@
             "connection",
             "empty",
             "p95_24h",
-            "scripts",
-            "tables"
+            "script",
+            "table"
           ],
           "properties": {
             "location": {
@@ -289,21 +289,15 @@
             "p95_24h": {
               "$ref": "#/$defs/figure"
             },
-            "scripts": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              },
-              "description": "The script tags the runs of the last 7 days carried."
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The script tag of the row's newest run. Every figure of the row comes from runs of this script and this table only."
             },
-            "tables": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              },
-              "description": "The lookup table versions those runs drew from."
+            "table": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lookup table version of the row's newest run."
             }
           }
         }
@@ -341,8 +335,8 @@
             "empty",
             "p50_24h",
             "p95_7d",
-            "scripts",
-            "tables"
+            "script",
+            "table"
           ],
           "properties": {
             "location": {
@@ -355,30 +349,53 @@
               "const": false
             },
             "p50_24h": {
-              "$ref": "#/$defs/figure"
+              "$ref": "#/$defs/sequenceFigure"
             },
             "p95_7d": {
-              "$ref": "#/$defs/figure"
+              "$ref": "#/$defs/sequenceFigure"
             },
-            "scripts": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              },
-              "description": "The script tags the runs of the last 7 days carried."
+            "script": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The script tag of the row's newest run. Every figure of the row comes from runs of this script and this table only."
             },
-            "tables": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              },
-              "description": "The lookup table versions those runs drew from."
+            "table": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lookup table version of the row's newest run."
             }
           }
         }
       ]
+    },
+    "sequenceFigure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_ms",
+        "runs",
+        "failures"
+      ],
+      "properties": {
+        "value_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The percentile over the window's answered runs, from request start to last byte; null when none answered."
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sequences in the window, failed ones included."
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sequences in the window with a call that failed or answered other than 200."
+        }
+      }
     }
   }
 }
