@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "network": "cardano-mainnet",
+  "chosen": "2026-12-07",
+  "about": "Public mainnet ids for the latency method. Each kind mixes light ids with a quarter or so of heavy ones; weight says which, why says what makes it so. Ids are drawn from a kind's list; a wallet row keeps one wallet's ids together for the wallet scenario.",
+  "stake_address": [
+    {
+      "id": "stake1u98nnlkvkk23vtvf9273uq7cph5ww6u2yq2389psuqet90sv4xv9v",
+      "weight": "light",
+      "why": "A pool's reward account: 43 outputs, one address, about 450 reward rows"
+    },
+    {
+      "id": "stake1uxuuxmzwska9tqh5gt37z9ug28w6jaxup7avn5l9lwx37lq0j7wc0",
+      "weight": "light",
+      "why": "A small pool's reward account: 20 outputs, one address"
+    },
+    {
+      "id": "stake1uy6yzwsxxc28lfms0qmpxvyz9a7y770rtcqx9y96m42cttqwvp4m5",
+      "weight": "light",
+      "why": "A pool's reward account: 9 outputs, but rewards in nearly every epoch since 2020 (about 2,500 reward rows)"
+    },
+    {
+      "id": "stake1uy89kzrdlpaz5rzu8x95r4qnlpqhd3f8mf09edjp73vcs3qhktrtm",
+      "weight": "light",
+      "why": "A pool's reward account: 249 outputs, one address, 37 withdrawals"
+    },
+    {
+      "id": "stake1u88jxpv3rxdc89g59zvs022xhtezxhv78am7uzln7r2hg8cwrllvt",
+      "weight": "medium",
+      "why": "A multi-address wallet: 276 addresses, about 1,600 outputs"
+    },
+    {
+      "id": "stake1u86t52qsy3uqqlpvnj388sr8q4neklcpwgeyxvmmjgf2zjqlsfhet",
+      "weight": "medium",
+      "why": "A multi-address wallet holding many tokens: 175 addresses, about 1,600 outputs"
+    },
+    {
+      "id": "stake1uxn7hz0lmxmshdlpc4ekxdha3r2z4y3yw3t7vk0a0zuyl0s5dgm43",
+      "weight": "heavy",
+      "why": "A very active account: about 12,600 outputs, most at one script address with this stake key"
+    },
+    {
+      "id": "stake1u8gu4dxz4jwsqxts03f506w5h90c2f2gv4p0dctchs38k8gau95z0",
+      "weight": "heavy",
+      "why": "A very active account: about 33,200 outputs, most at the same script address, 312 reward rows"
+    }
+  ],
+  "address": [
+    {
+      "id": "addr1q8zup8m9ue3p98kxlxl9q8rnyan8hw3ul282tsl9s326dfj088lvedv4zckcj24arcpasr0gua4c5gq4zw2rpcpjk2lq8cmd9l",
+      "weight": "light",
+      "why": "43 outputs; one UTxO"
+    },
+    {
+      "id": "addr1qxzkjtudwse0wcncgcvmscwdkx7zjrfxcq4rr2mj5hhqsuaecdkyapd62kp0gshruytcs5wa496dcra6e8f7t7udra7qgzhjwf",
+      "weight": "light",
+      "why": "20 outputs"
+    },
+    {
+      "id": "addr1qynpqguauxmgjryewdhzv7jdwl30p0v64uszz2vxtdpwtnp5gyaqvds507nhq7pkzvcgytmufau7xhsqv2gt4h24skkq946shd",
+      "weight": "light",
+      "why": "9 outputs"
+    },
+    {
+      "id": "addr1q9ya8v4pe33nlkgftyd70nhhp407pvnjjcsddhf64sh9gegwtvyxm7r69gx9cwvtg82p87zpwmzj0kj7tjmyraze3pzqe6zxzv",
+      "weight": "light",
+      "why": "249 outputs"
+    },
+    {
+      "id": "addr1q8w5af63aegzu76zz377phkuwke0e3tun6av54whxu75qankg9rhphj7qfsqt502c0aslt0nzdmfz0mlrvjjjejrpd2q4hfga4",
+      "weight": "medium",
+      "why": "About 2,250 outputs; a large UTxO set (34 kB answer)"
+    },
+    {
+      "id": "addr1q99l7huugat3kufvqyqq5rfsejx9t499mcqv0hqmk7a7a9rq3cygwuurp67wa580uyc3zuzce0jhvjqez73peeump8fs872uu2",
+      "weight": "medium",
+      "why": "About 1,160 outputs"
+    },
+    {
+      "id": "addr1q9jagx3sz97g3c44n0rjwetqxprdz4ypjm77qjd0j7juqr85hg5pqfrcqp7ze89zw0qxwpt8ndlszu3jgvehhysj59yqfunrxh",
+      "weight": "medium",
+      "why": "About 1,300 outputs and many tokens (18 kB balance, 21 kB UTxOs)"
+    },
+    {
+      "id": "addr1qymfstprt8yjguxkrxt02surzlk23fz959jvftzrr2v7kw70yvzezxvmsw23g2yeq755dwhjydweu0mhac9l8ux4ws0sr70au4",
+      "weight": "medium",
+      "why": "About 1,070 outputs (25 kB UTxOs)"
+    },
+    {
+      "id": "addr1z8nvjzjeydcn4atcd93aac8allvrpjn7pjr2qsweukpnayd8awyllkdhpwm7r3tnvvm0mzx592fzgazhuevl679cf7lq35qw53",
+      "weight": "heavy",
+      "why": "A script address carrying a stake key: about 12,600 outputs of history"
+    },
+    {
+      "id": "addr1z8nvjzjeydcn4atcd93aac8allvrpjn7pjr2qsweukpnayw3e26v9tyaqqvhqlzngl5afw2ls5j5se2z7msh30pz0vwsscveaf",
+      "weight": "heavy",
+      "why": "The same script with another stake key: about 33,200 outputs of history"
+    }
+  ],
+  "asset": [
+    {
+      "id": "00000002df633853f6a47465c9496721d2d5b1291b8398016c0e87ae6e7574636f696e",
+      "weight": "light",
+      "why": "nutcoin: one mint, registry metadata (19 kB answer)"
+    },
+    {
+      "id": "a0028f350aaabe0545fdcb56b039bfb08e4bb4d8c4d7c3c7d481c235484f534b59",
+      "weight": "light",
+      "why": "HOSKY: 6 mints (11 kB answer)"
+    },
+    {
+      "id": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+      "weight": "light",
+      "why": "MIN: 4 mints (21 kB answer)"
+    },
+    {
+      "id": "1d7f33bd23d85e1a25d87d86fac4f199c3197a2f7afeb662a0f34e1e776f726c646d6f62696c65746f6b656e",
+      "weight": "light",
+      "why": "WMT: one mint (17 kB answer)"
+    },
+    {
+      "id": "533bb94a8850ee3ccbe483106489399112b74c905342cb1792a797a0494e4459",
+      "weight": "light",
+      "why": "INDY: one mint (38 kB answer)"
+    },
+    {
+      "id": "8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd61446a65644d6963726f555344",
+      "weight": "light",
+      "why": "DJED (53 kB answer)"
+    },
+    {
+      "id": "d5e6bf0500378d4f0da4e8dde6becec7621cd8cbf5cbb9b87013d4cc537061636542756431",
+      "weight": "light",
+      "why": "An NFT (SpaceBud1): CIP-25 metadata on chain, no registry entry (0.7 kB answer)"
+    },
+    {
+      "id": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f534e454b",
+      "weight": "heavy",
+      "why": "SNEK: the largest answer, 75 kB, nearly all the registry metadata's logo"
+    },
+    {
+      "id": "f66d78b4a3cb3d37afa0ec36461e51ecbde00f26c8f0a68f94b6988069555344",
+      "weight": "heavy",
+      "why": "iUSD: 38,970 mint and burn transactions (42 kB answer)"
+    }
+  ],
+  "pool_id": [
+    {
+      "id": "pool1dgmuwu0txducah4pes4e2avlcv98wedml33kdz7ujtrrxk8xv9y",
+      "weight": "light",
+      "why": "20 delegators"
+    },
+    {
+      "id": "pool1qdjx5xeeu6288ftmhmdr0c6mazkua7m07cydmr78ymfhz7jj7g4",
+      "weight": "light",
+      "why": "121 delegators"
+    },
+    {
+      "id": "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy",
+      "weight": "light",
+      "why": "322 delegators"
+    },
+    {
+      "id": "pool1mxqjlrfskhd5kql9kak06fpdh8xjwc76gec76p3taqy2qmfzs5z",
+      "weight": "light",
+      "why": "About 1,000 delegators, registered since 2020"
+    },
+    {
+      "id": "pool1qqqqqdk4zhsjuxxd8jyvwncf5eucfskz0xjjj64fdmlgj735lr9",
+      "weight": "medium",
+      "why": "About 3,200 delegators"
+    },
+    {
+      "id": "pool1z5uqdk7dzdxaae5633fqfcu2eqzy3a3rgtuvy087fdld7yws0xt",
+      "weight": "medium",
+      "why": "About 5,400 delegators"
+    },
+    {
+      "id": "pool13annzt9hjfc822f0ejvxjf7fsmxd6cc28whpk5kagec6ggfmm7u",
+      "weight": "heavy",
+      "why": "About 33,500 delegators"
+    },
+    {
+      "id": "pool1gaztx97t53k47fr7282d70tje8323vvzx8pshgts30t9krw62tm",
+      "weight": "heavy",
+      "why": "About 35,000 delegators, about 100 blocks an epoch"
+    }
+  ],
+  "epoch_blocks": [
+    {
+      "number": 650,
+      "pool_id": "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy",
+      "weight": "light",
+      "why": "2 blocks; about 190 ms of origin time"
+    },
+    {
+      "number": 671,
+      "pool_id": "pool1gaztx97t53k47fr7282d70tje8323vvzx8pshgts30t9krw62tm",
+      "weight": "light",
+      "why": "103 blocks, the last full epoch; about 230 ms"
+    },
+    {
+      "number": 550,
+      "pool_id": "pool1mxqjlrfskhd5kql9kak06fpdh8xjwc76gec76p3taqy2qmfzs5z",
+      "weight": "light",
+      "why": "37 blocks; about 240 ms"
+    },
+    {
+      "number": 600,
+      "pool_id": "pool1z5uqdk7dzdxaae5633fqfcu2eqzy3a3rgtuvy087fdld7yws0xt",
+      "weight": "medium",
+      "why": "75 blocks; about 330 ms"
+    },
+    {
+      "number": 500,
+      "pool_id": "pool1z5uqdk7dzdxaae5633fqfcu2eqzy3a3rgtuvy087fdld7yws0xt",
+      "weight": "medium",
+      "why": "88 blocks; about 350 ms"
+    },
+    {
+      "number": 450,
+      "pool_id": "pool1qqqqqdk4zhsjuxxd8jyvwncf5eucfskz0xjjj64fdmlgj735lr9",
+      "weight": "medium",
+      "why": "70 blocks; about 430 ms"
+    },
+    {
+      "number": 660,
+      "pool_id": "pool1qqqqqdk4zhsjuxxd8jyvwncf5eucfskz0xjjj64fdmlgj735lr9",
+      "weight": "heavy",
+      "why": "66 blocks; about 500 ms"
+    },
+    {
+      "number": 400,
+      "pool_id": "pool1mxqjlrfskhd5kql9kak06fpdh8xjwc76gec76p3taqy2qmfzs5z",
+      "weight": "heavy",
+      "why": "56 blocks, the oldest epoch here; about 800 ms"
+    }
+  ],
+  "hash": [
+    {
+      "id": "a27362026bc79c0bc91c365a6eb5be9fd40f54c5f203c0105d4a9ba4adf29d67",
+      "weight": "light",
+      "why": "A plain payment: 1 input, 2 outputs"
+    },
+    {
+      "id": "3e29367a57dbb99306a2f621736efe76ef6cfc1afcc9f5633a52c82d4e6eb395",
+      "weight": "light",
+      "why": "A Byron-era payment (2019): 1 input, 2 outputs"
+    },
+    {
+      "id": "6184bb0d732ec0ac228f051617903485eb4a8399d0397e2841cd7772a7bc62e8",
+      "weight": "light",
+      "why": "A delegator's message: 1 input, 2 outputs, 120 bytes of metadata"
+    },
+    {
+      "id": "34b70b3f1fe0538100990d8218418806ff3654821ffe08190d9a438d07082ce5",
+      "weight": "light",
+      "why": "A pool reward account's latest transaction"
+    },
+    {
+      "id": "9359cee964a41f75d1815c47c7ed2cc645cbe74b865e5695ba8c06a513b93ddc",
+      "weight": "medium",
+      "why": "A script transaction with 1.4 kB of metadata and 5 redeemers"
+    },
+    {
+      "id": "c8800f8c6fcfb4a0964f82ecc2d3e059db9dca5393fe9df8745e817ddf0bb800",
+      "weight": "medium",
+      "why": "A script transaction with 18 redeemers, 19 inputs and 19 outputs (25 kB UTxOs answer)"
+    },
+    {
+      "id": "a7f509f720feb4cb75996707989acef8c60ca0e51f016ff5511ffd39c0704b93",
+      "weight": "heavy",
+      "why": "43 inputs and 46 outputs (38 kB UTxOs answer)"
+    },
+    {
+      "id": "a7f4bf950f83437bcf0175d3905f3506a59ced74408a7923866bf1e828798a04",
+      "weight": "heavy",
+      "why": "447 inputs (164 kB UTxOs answer)"
+    }
+  ],
+  "wallet": [
+    {
+      "address": "addr1q8zup8m9ue3p98kxlxl9q8rnyan8hw3ul282tsl9s326dfj088lvedv4zckcj24arcpasr0gua4c5gq4zw2rpcpjk2lq8cmd9l",
+      "stake_address": "stake1u98nnlkvkk23vtvf9273uq7cph5ww6u2yq2389psuqet90sv4xv9v",
+      "pool_id": "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy",
+      "hash": "34b70b3f1fe0538100990d8218418806ff3654821ffe08190d9a438d07082ce5",
+      "block": "f0433922e51e67aab0f7d7211a336cf6bf2972619a6477e127062286136e1a7e"
+    },
+    {
+      "address": "addr1qxzkjtudwse0wcncgcvmscwdkx7zjrfxcq4rr2mj5hhqsuaecdkyapd62kp0gshruytcs5wa496dcra6e8f7t7udra7qgzhjwf",
+      "stake_address": "stake1uxuuxmzwska9tqh5gt37z9ug28w6jaxup7avn5l9lwx37lq0j7wc0",
+      "pool_id": "pool1dgmuwu0txducah4pes4e2avlcv98wedml33kdz7ujtrrxk8xv9y",
+      "hash": "cf77dc0cfb12ef656eb3d904c56357979cce40f8692a6c64bd0e311cbe4ac3f0",
+      "block": "5cb63f01ea34d018be945b6196168dbd5f72017b5ba5922de41bbb00e2d8dd9e"
+    },
+    {
+      "address": "addr1qynpqguauxmgjryewdhzv7jdwl30p0v64uszz2vxtdpwtnp5gyaqvds507nhq7pkzvcgytmufau7xhsqv2gt4h24skkq946shd",
+      "stake_address": "stake1uy6yzwsxxc28lfms0qmpxvyz9a7y770rtcqx9y96m42cttqwvp4m5",
+      "pool_id": "pool1mxqjlrfskhd5kql9kak06fpdh8xjwc76gec76p3taqy2qmfzs5z",
+      "hash": "d45cbe6dde003dc722f3c3edfe225b76d22fbc58427c124c44defa119860dbc6",
+      "block": "211fd65963cb947594150609f1751c2a266577570c62c418d4f5fa8c9e58dba6"
+    },
+    {
+      "address": "addr1q9ya8v4pe33nlkgftyd70nhhp407pvnjjcsddhf64sh9gegwtvyxm7r69gx9cwvtg82p87zpwmzj0kj7tjmyraze3pzqe6zxzv",
+      "stake_address": "stake1uy89kzrdlpaz5rzu8x95r4qnlpqhd3f8mf09edjp73vcs3qhktrtm",
+      "pool_id": "pool1z5uqdk7dzdxaae5633fqfcu2eqzy3a3rgtuvy087fdld7yws0xt",
+      "hash": "ea377d831d835e4067053eecd2ef6479f4d51abc0370fb41fed589cdf0c98ba9",
+      "block": "750d832a610f1f801c2ed74a6452e63bd9108e01c8fb731379412c65758dd6b8"
+    },
+    {
+      "address": "addr1qymfstprt8yjguxkrxt02surzlk23fz959jvftzrr2v7kw70yvzezxvmsw23g2yeq755dwhjydweu0mhac9l8ux4ws0sr70au4",
+      "stake_address": "stake1u88jxpv3rxdc89g59zvs022xhtezxhv78am7uzln7r2hg8cwrllvt",
+      "pool_id": "pool1drv9qkh2tgqqucc0jp8cwswpmmkfzdd898ja7ac0uwm9j5d44tq",
+      "hash": "67c5231a6ab1aa85dc471f80f5aa52ff4b182b171f93e52fedcc1712ed8fab0e",
+      "block": "911c0f357a4dd886f0137342d7c14860ea06de0ca5fa3a3277357401bd062986"
+    },
+    {
+      "address": "addr1q9jagx3sz97g3c44n0rjwetqxprdz4ypjm77qjd0j7juqr85hg5pqfrcqp7ze89zw0qxwpt8ndlszu3jgvehhysj59yqfunrxh",
+      "stake_address": "stake1u86t52qsy3uqqlpvnj388sr8q4neklcpwgeyxvmmjgf2zjqlsfhet",
+      "pool_id": "pool1d3gckjrphwytzw2uavgkxskwe08msumzsfj4lxnpcnpks3zjml3",
+      "hash": "1b4badd318beb4e70599e62b6d0584a843d5cd658bf64bdce08af6aa894fc415",
+      "block": "47d609624b66a8a0f5161182a390276c5dae35df421bd065dfca4de36a0e6968"
+    },
+    {
+      "address": "addr1q8w5af63aegzu76zz377phkuwke0e3tun6av54whxu75qankg9rhphj7qfsqt502c0aslt0nzdmfz0mlrvjjjejrpd2q4hfga4",
+      "stake_address": "stake1u9myz3msme0qycq9684v87c04he3xa538al3kfffvepsk4qxzzj4n",
+      "pool_id": "pool1t6n7rysk6wzm9wqxda6zxpzmm3j6256fs3mp06dc26n6503hhj4",
+      "hash": "0b86d6d5f512f5612a8fed033c496b62c7ac15384a160a06a2b253f23922d720",
+      "block": "17af64cf4a0cd8a5736d3c593413b66811d13e85a9390ac192d00e772ba777fb"
+    },
+    {
+      "address": "addr1q99l7huugat3kufvqyqq5rfsejx9t499mcqv0hqmk7a7a9rq3cygwuurp67wa580uyc3zuzce0jhvjqez73peeump8fs872uu2",
+      "stake_address": "stake1u9sguzy8wwpsa08w6rh7zvg3wpvvhetkfqv30gsuu7dsn5cdyc9tl",
+      "pool_id": "pool1gtphgrdj8sluxm9e7ca2spcwcq2p0dxj9zf5v0yv3gsagzq704n",
+      "hash": "22149410c88c29637b94864cf746cd415dea791f86792cf7bd7c096d65f20a68",
+      "block": "4c2272ae8f9b0b120216ab3e3136b74212613d3d3158d36a8d936df22d7e70f9"
+    }
+  ]
+}
