@@ -92,7 +92,9 @@ run close together. Each entry says its `weight`
 (`light`, `medium`, `heavy`) and `why`. About a quarter of each kind is
 heavy on purpose: with random ids the p95 reads the heavy ids, and with a
 quarter of them it does so steadily rather than jumping from one day to the
-next. So the table is part of the figure: it has a `version`, every request
+next. The wallet rows are not a kind: they are 4 light and 4 medium, none
+heavy, so the wallet's figures describe light and medium wallets only. So
+the table is part of the figure: it has a `version`, every request
 is tagged with it, and a changed table is a changed figure. Replace it with
 your own, or point the script at another file with `TABLE`.
 

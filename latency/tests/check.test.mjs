@@ -177,6 +177,37 @@ test('a fixed seed draws the same ids; places in one run draw different ones', a
   }
 })
 
+test('each place asks for the wallet row draws() names for it, a different row per place', async () => {
+  const s = await stub()
+  const dir = mkdtempSync(join(tmpdir(), 'latency-wallet-'))
+  try {
+    const seed = 'wallet-places'
+    const places = ['Ohio', 'NorthVirginia', 'Frankfurt', 'SaoPaulo', 'Singapore']
+    const script = join(dir, 'rows.js')
+    writeFileSync(script, `import { draws } from ${JSON.stringify(join(LATENCY, 'check.js'))}
+export default function () {
+  console.log(JSON.stringify(${JSON.stringify(places)}.map((p) => draws(${JSON.stringify(seed)}, p).wallet.row)))
+}
+`)
+    const replay = await k6({ BASE_URL: 'http://127.0.0.1:1' }, script)
+    assert.equal(replay.code, 0, replay.output)
+    const expected = JSON.parse(replay.output.split('\n').find((l) => l.startsWith('[')))
+    const asked = []
+    for (const place of places) {
+      const from = s.seen.length
+      await k6({ BASE_URL: s.url, SEED: seed, LOCATION: place, SCENARIOS: 'wallet' })
+      const rows = s.seen.slice(from).map((r) => /^\/addresses\/([^/?]+)\/utxos$/.exec(r.path)).filter(Boolean).map((m) => m[1])
+      assert.equal(rows.length, 1, place)
+      asked.push(rows[0])
+    }
+    assert.deepEqual(asked, expected, 'the run asks for the rows draws() replays')
+    assert.equal(new Set(asked).size, places.length, 'two places asked for the same wallet row')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+    await s.close()
+  }
+})
+
 test('the wallet rows hold ids of their own: none in another kind, none in another row', () => {
   const values = (entry) => Object.entries(entry).filter(([k]) => k !== 'weight' && k !== 'why').flatMap(([, v]) => [].concat(v).map(String))
   const others = new Set(Object.entries(TABLE).filter(([k, v]) => Array.isArray(v) && k !== 'wallet').flatMap(([, v]) => v.flatMap(values)))
