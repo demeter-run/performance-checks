@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated": "2026-12-09T13:40:16Z",
+ "generated": "2026-12-09T13:46:11Z",
  "target": "demeter",
  "source": "Grafana Synthetic Monitoring scripted checks running latency/check.js",
  "not_read": [
   {
    "figures": "connection warm, and the wallet sequence on one connection",
    "runner": "Grafana Cloud k6",
-   "why": "K6_READ_TOKEN was not set, so the k6 test that measures these was not read"
+   "why": "the k6 read failed: k6 /cloud/v5/test_runs(9167349)/query_aggregate_k6(metric='latency_request_ms',query='avg%20by%20%28load_zone%2Cscenario%2Cname%2Cstep%2Cconnection%2Cstatus%2Cscript%2Ctable%2Ctarget%29',start=2026-12-09T13:10:40Z,end=2026-12-09T13:11:21Z) answered HTTP 400"
   }
  ],
  "rows": [
