@@ -110,9 +110,10 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
   const get = async (path) => {
     const res = await fetch(origin + path, { headers, signal: AbortSignal.timeout(60_000) })
     if (!res.ok) {
-      // k6 says why it refused a query in error.message.
+      // k6 says why it refused a query in error.message. The token is masked
+      // before the cut, which could leave a part of it that no longer matches.
       const why = await res.json().then((b) => b?.error?.message, () => null)
-      const said = typeof why === 'string' && why ? `: ${why.slice(0, 200)}` : ''
+      const said = typeof why === 'string' && why ? `: ${why.split(token).join('[token]').slice(0, 200)}` : ''
       throw new Error(`k6 ${path.split('?')[0]} answered HTTP ${res.status}${said}`)
     }
     return res.json()

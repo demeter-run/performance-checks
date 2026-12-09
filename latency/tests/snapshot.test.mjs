@@ -349,6 +349,27 @@ test('a query k6 refuses names its reason in not_read', async () => {
   assert.ok(why.endsWith(`: ${message}`))
 })
 
+test("k6's reason is cut at 200 characters, and a token it quotes is masked before the cut", async () => {
+  const token = 'glsa_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd'
+  const message = `${'x'.repeat(180)} bad token ${token} and more`
+  const { why } = await k6Stub(
+    (api) => readK6({ token, now: NOW, api }),
+    (url) => (url.pathname.includes('query_aggregate_k6') ? [401, { error: { code: 'error', message } }] : null),
+  )
+  assert.ok(why.endsWith(`: ${message.split(token).join('[token]').slice(0, 200)}`))
+  for (let i = 0; i + 8 <= token.length; i++) assert.ok(!why.includes(token.slice(i, i + 8)))
+})
+
+test('an error body without a string message leaves only the status', async () => {
+  for (const body of [{ error: { code: 'x' } }, { error: { message: 123 } }, { error: 'bad gateway' }]) {
+    const { why } = await k6Stub(
+      (api) => readK6({ token: 'k6-token', now: NOW, api }),
+      (url) => (url.pathname.includes('query_aggregate_k6') ? [502, body] : null),
+    )
+    assert.match(why, / answered HTTP 502$/)
+  }
+})
+
 test('the k6 read names why it was skipped, and never the token', async () => {
   assert.deepEqual(await readK6({ token: 'k6-token', now: NOW, recorded: true }), { why: 'a recorded run reads no k6 test' })
   assert.match((await readK6({ token: '', now: NOW })).why, /K6_READ_TOKEN was not set/)
