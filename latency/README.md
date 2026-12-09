@@ -299,8 +299,10 @@ aggregates, not its samples, so the snapshot asks each run for the mean,
 grouped by every tag. Each group then holds one request, because each zone
 runs one pass, and the row's percentiles are taken over those, as over the
 checks' runs. A run counts at its creation time. Runs that k6 refused or
-that have not finished are left out. Without the `K6_READ_TOKEN` secret
-the warm rows stay empty, and the file's `not_read` says so.
+that have not finished are left out. Without the `K6_READ_TOKEN` secret,
+or when reading the k6 test fails (an error answer, a timeout, a refused
+query), the warm rows stay empty and the file's `not_read` says why; the
+Synthetic Monitoring figures still publish.
 
 Synthetic Monitoring stamps every series of a run with the run's time, and
 writes them again every 2 minutes, restamped, until the next run. Each run

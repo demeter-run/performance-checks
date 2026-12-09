@@ -7,7 +7,7 @@ import http from 'node:http'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { build, fetchK6, fetchSeries, quantile, runs, validate, write } from '../snapshot/snapshot.mjs'
+import { build, fetchK6, fetchSeries, quantile, readK6, runs, validate, write } from '../snapshot/snapshot.mjs'
 import { NOW } from './fixtures/make-series.mjs'
 
 const SERIES = JSON.parse(readFileSync(new URL('./fixtures/series.json', import.meta.url), 'utf8'))
@@ -254,11 +254,11 @@ async function k6Stub(run, answer = () => null) {
     await new Promise((ok) => server.close(ok))
   }
 }
-const readK6 = (api, extra = {}) => fetchK6({ token: 'k6-token', now: NOW, api, ...extra })
+const k6Read = (api, extra = {}) => fetchK6({ token: 'k6-token', now: NOW, api, ...extra })
 
 test("it reads the k6 test's completed runs of the week, one aggregate per metric and run, with the token and stack", async () => {
   await k6Stub(async (api, asked) => {
-    const got = await readK6(api)
+    const got = await k6Read(api)
     assert.equal(got.runs, 2)
     for (const a of asked) {
       assert.equal(a.auth, 'Bearer k6-token')
@@ -280,7 +280,7 @@ test("it reads the k6 test's completed runs of the week, one aggregate per metri
 })
 
 test('k6 samples are the warm ones of the target, at the run, by the location config.json names', async () => {
-  const { samples } = await k6Stub((api) => readK6(api))
+  const { samples } = await k6Stub((api) => k6Read(api))
   assert.ok(samples.every((s) => s.labels.connection === 'warm' && s.labels.target === 'demeter'))
   assert.deepEqual([...new Set(samples.map((s) => s.labels.probe))].sort(), ['Ohio', 'SaoPaulo', 'amazon:jp:tokyo'])
   const s = validate(build([...runs(SERIES), ...samples], { now: NOW, k6: true }))
@@ -304,13 +304,36 @@ test('without the k6 test the warm rows are empty and not_read says why', () => 
 })
 
 test('the k6 reader refuses a missing token, a failed answer and a link outside the API', async () => {
-  await assert.rejects(readK6('https://api.k6.io', { token: '' }), /K6_READ_TOKEN is not set/)
-  await assert.rejects(readK6('https://api.k6.io', { config: { target: 'demeter', k6: { stack_id: '1265911', load_test: 1 } } }), /whole numbers/)
+  await assert.rejects(k6Read('https://api.k6.io', { token: '' }), /K6_READ_TOKEN is not set/)
+  await assert.rejects(k6Read('https://api.k6.io', { config: { target: 'demeter', k6: { stack_id: '1265911', load_test: 1 } } }), /whole numbers/)
   await k6Stub(async (api) => {
-    await assert.rejects(readK6(api), /^Error: k6 \/cloud\/v5\/test_runs\(9166700\)\/query_aggregate_k6\(metric='latency_wallet_total_ms'.* answered HTTP 500$/)
+    await assert.rejects(k6Read(api), /^Error: k6 \/cloud\/v5\/test_runs\(9166700\)\/query_aggregate_k6\(metric='latency_wallet_total_ms'.* answered HTTP 500$/)
   }, (url) => (url.pathname.includes('9166700') && url.pathname.includes('wallet') ? 500 : null))
   await k6Stub(
-    async (api) => assert.rejects(readK6(api), /links outside the API/),
+    async (api) => assert.rejects(k6Read(api), /links outside the API/),
     (url) => (url.pathname.endsWith('/test_runs') ? { value: K6.pages[0].value, '@nextLink': 'https://elsewhere.example/cloud/v6/x' } : null),
   )
+})
+
+test('a failed k6 read leaves the warm rows empty and says why, and the checks still publish', async () => {
+  const s = await k6Stub(async (api) => {
+    const k6 = await readK6({ token: 'k6-token', now: NOW, api })
+    assert.equal(k6.samples, undefined)
+    return validate(build([...runs(SERIES), ...(k6.samples || [])], { now: NOW, k6: k6.why ?? true }))
+  }, (url) => (url.pathname.includes('query_aggregate_k6') ? 500 : null))
+  assert.equal(s.not_read.length, 1)
+  assert.match(s.not_read[0].why, /^the k6 read failed: k6 \/cloud\/v5\/test_runs\(\d+\)\/query_aggregate_k6\(metric='latency_request_ms'.* answered HTTP 500$/)
+  for (const r of find(s.rows, { connection: 'warm' })) assert.equal(r.empty, true)
+  assert.deepEqual(find(s.rows, { connection: 'new' }), find(snapshot().rows, { connection: 'new' }))
+  assert.ok(find(s.rows, { connection: 'new' }).some((r) => !r.empty))
+})
+
+test('the k6 read names why it was skipped, and never the token', async () => {
+  assert.deepEqual(await readK6({ token: 'k6-token', now: NOW, recorded: true }), { why: 'a recorded run reads no k6 test' })
+  assert.match((await readK6({ token: '', now: NOW })).why, /K6_READ_TOKEN was not set/)
+  const odd = 'secret-\nvalue'
+  const { why } = await readK6({ token: odd, now: NOW, api: 'http://127.0.0.1:9' })
+  assert.equal(why, 'the k6 read failed: K6_READ_TOKEN holds a character a header cannot carry')
+  const refused = await k6Stub((api) => readK6({ token: 'k6-token', now: NOW, api }), (url) => (url.pathname.endsWith('/test_runs') ? 503 : null))
+  assert.doesNotMatch(refused.why, /k6-token/)
 })

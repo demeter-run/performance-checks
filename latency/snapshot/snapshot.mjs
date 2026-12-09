@@ -4,8 +4,8 @@
 // writes the snapshot the page reads: latest.json and one file per hour,
 // YYYY/MM/DD/HH.json. Figures and fields: ../README.md and schema.v1.json.
 // Tokens are read from the environment and only ever sent as the
-// Authorization header. Without K6_READ_TOKEN the warm rows stay empty and
-// the snapshot's not_read says so.
+// Authorization header. Without K6_READ_TOKEN, or when the k6 read fails,
+// the warm rows stay empty and the snapshot's not_read says why.
 //
 //   GRAFANA_URL=https://<stack>.grafana.net GRAFANA_READ_TOKEN=… K6_READ_TOKEN=… \
 //     node latency/snapshot/snapshot.mjs --out data/latency
@@ -99,6 +99,8 @@ const SM_SOURCE = 'Grafana Synthetic Monitoring scripted checks running latency/
 // `api` lets a test reach a local stub.
 export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concurrency = 4 }) {
   if (!token) throw new Error('K6_READ_TOKEN is not set')
+  // A header refuses other characters, and fetch's error would quote the token.
+  if (!/^[\x21-\x7e]+$/.test(token)) throw new Error('K6_READ_TOKEN holds a character a header cannot carry')
   const { stack_id: stack, load_test: test, load_zones: zones = {} } = config.k6 || {}
   if (!Number.isInteger(stack) || !Number.isInteger(test)) throw new Error('config.json: k6.stack_id and k6.load_test must be whole numbers')
   const origin = new URL(api).origin
@@ -152,6 +154,21 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
     for (const list of await Promise.all(runs.slice(i, i + concurrency).map(samplesOf))) samples.push(...list)
   }
   return { runs: runs.length, samples }
+}
+
+// The k6 samples, or why they were not read. A failed read leaves only the
+// warm rows empty: the checks' figures still publish, and not_read names the
+// cause (never the token).
+export async function readK6({ token, now, recorded = false, ...opts }) {
+  if (recorded) return { why: 'a recorded run reads no k6 test' }
+  if (!token) return { why: 'K6_READ_TOKEN was not set, so the k6 test that measures these was not read' }
+  try {
+    return await fetchK6({ token, now, ...opts })
+  } catch (e) {
+    const message = String(e?.message ?? e) + (e?.cause?.code ? ` (${e.cause.code})` : '')
+    const cause = message.split(token).join('[token]').slice(0, 500)
+    return { why: `the k6 read failed: ${cause}` }
+  }
 }
 
 // Linear interpolation between the closest ranks, as Prometheus does.
@@ -266,13 +283,12 @@ async function main() {
   const series = opts.recorded
     ? read(opts.recorded)
     : await fetchSeries({ grafanaUrl: process.env.GRAFANA_URL, token: process.env.GRAFANA_READ_TOKEN, now })
-  const token = process.env.K6_READ_TOKEN
-  const k6 = opts.recorded || !token ? null : await fetchK6({ token, now })
-  const why = opts.recorded ? 'a recorded run reads no k6 test' : 'K6_READ_TOKEN was not set, so the k6 test that measures these was not read'
-  const snapshot = validate(build([...runs(series), ...(k6 ? k6.samples : [])], { now, k6: k6 ? true : why }))
+  const k6 = await readK6({ token: process.env.K6_READ_TOKEN, now, recorded: Boolean(opts.recorded) })
+  if (k6.why?.startsWith('the k6 read failed')) console.error(`snapshot: ${k6.why}`)
+  const snapshot = validate(build([...runs(series), ...(k6.samples || [])], { now, k6: k6.why ?? true }))
   const dated = write(snapshot, opts.out)
   const filled = snapshot.rows.filter((r) => !r.empty).length
-  console.log(`wrote ${dated} and latest.json: ${filled} of ${snapshot.rows.length} rows with runs` + (k6 ? `, ${k6.runs} k6 runs read` : '; k6 not read'))
+  console.log(`wrote ${dated} and latest.json: ${filled} of ${snapshot.rows.length} rows with runs` + (k6.why ? '; k6 not read' : `, ${k6.runs} k6 runs read`))
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
