@@ -144,7 +144,8 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
     for (const m of K6_METRICS) {
       for (const { labels, v } of await aggregate(run, m.metric, `${m.counter ? 'increase' : 'avg'} by (${m.by})`)) {
         if (labels.target !== config.target || labels.connection !== 'warm') continue
-        out.push({ labels: { __name__: m.name, ...labels, probe: zones[labels.load_zone] || labels.load_zone }, t: run.t, v })
+        // increase extrapolates over the range: an unsent count can come back fractional.
+        out.push({ labels: { __name__: m.name, ...labels, probe: zones[labels.load_zone] || labels.load_zone }, t: run.t, v: m.counter ? Math.round(v) : v })
       }
     }
     return out

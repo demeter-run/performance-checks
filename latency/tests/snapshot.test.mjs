@@ -337,3 +337,15 @@ test('the k6 read names why it was skipped, and never the token', async () => {
   const refused = await k6Stub((api) => readK6({ token: 'k6-token', now: NOW, api }), (url) => (url.pathname.endsWith('/test_runs') ? 503 : null))
   assert.doesNotMatch(refused.why, /k6-token/)
 })
+
+test('an unsent count k6 extrapolated to a fraction is counted whole', async () => {
+  const fraction = (url) => {
+    const agg = AGGREGATE.exec(url.pathname)
+    if (!agg || agg[1] !== '9166500' || agg[2] !== 'latency_not_sent') return null
+    const [answer] = K6.aggregates['9166500'].latency_not_sent
+    return { status: 'success', data: { resultType: 'vector', result: [{ ...answer, values: [[answer.values[0][0], '1.0000004']] }] } }
+  }
+  const { samples } = await k6Stub((api) => k6Read(api), fraction)
+  const s = validate(build([...runs(SERIES), ...samples], { now: NOW, k6: true }))
+  assert.equal(find(s.rows, { location: 'Ohio', endpoint: '/pools/{pool_id}', connection: 'warm' })[0].p95_7d.not_sent, 1)
+})
