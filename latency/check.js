@@ -45,8 +45,8 @@ const PLACES = [
 ]
 
 export const options = {
-  // Every system tag but `url`: the filled path holds the drawn ids.
-  systemTags: ['proto', 'subproto', 'status', 'method', 'name', 'group', 'check', 'error_code', 'tls_version', 'scenario', 'service', 'expected_response'],
+  // Every default system tag but `url`: the filled path holds the drawn ids.
+  systemTags: ['proto', 'subproto', 'status', 'method', 'name', 'group', 'check', 'error', 'error_code', 'tls_version', 'scenario', 'service', 'expected_response'],
 }
 
 http.setResponseCallback(http.expectedStatuses(200))

@@ -272,6 +272,8 @@ test('cloud.js runs the check once in each of the five load zones', async () => 
   assert.deepEqual(Object.values(options.cloud.distribution).map((z) => z.percent), [20, 20, 20, 20, 20])
   assert.equal(options.scenarios.check.vus, 5)
   assert.equal(options.scenarios.check.iterations, 1)
+  // Grafana Cloud k6 refuses a test that turns any of these off.
+  for (const tag of ['status', 'method', 'name', 'group', 'check', 'error']) assert.ok(options.systemTags.includes(tag), tag)
   assert.ok(!options.systemTags.includes('url'))
 })
 
