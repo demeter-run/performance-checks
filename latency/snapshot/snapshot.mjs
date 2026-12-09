@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Reads the latency check's series from a Grafana Cloud stack's hosted
-// Prometheus and writes the snapshot the page reads: latest.json and one
-// file per hour, YYYY/MM/DD/HH.json. Figures and fields: ../README.md and
-// schema.v1.json. The token is read from the environment and only ever sent
-// as the Authorization header.
+// Prometheus, and the warm figures from the Grafana Cloud k6 test's runs, and
+// writes the snapshot the page reads: latest.json and one file per hour,
+// YYYY/MM/DD/HH.json. Figures and fields: ../README.md and schema.v1.json.
+// Tokens are read from the environment and only ever sent as the
+// Authorization header. Without K6_READ_TOKEN the warm rows stay empty and
+// the snapshot's not_read says so.
 //
-//   GRAFANA_URL=https://<stack>.grafana.net GRAFANA_READ_TOKEN=… \
+//   GRAFANA_URL=https://<stack>.grafana.net GRAFANA_READ_TOKEN=… K6_READ_TOKEN=… \
 //     node latency/snapshot/snapshot.mjs --out data/latency
 //   node latency/snapshot/snapshot.mjs --recorded series.json --now 2026-12-08T13:00:00Z --out DIR
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -26,6 +28,7 @@ const SEQUENCE = 'probe_latency_wallet_total_ms'
 const NOT_SENT = 'probe_latency_not_sent'
 const RUN_START = 'probe_latency_run_start_ms'
 const CONNECTIONS = ['new', 'warm']
+const stamp = (t) => new Date(t * 1000).toISOString().replace(/\.\d+Z$/, 'Z')
 
 // The series of the last 7 days, one query per day, merged per series, and
 // of two check periods before them, so a run begun before the week is seen
@@ -77,6 +80,80 @@ export function runs(series) {
   return out
 }
 
+const K6_API = 'https://api.k6.io'
+// k6 cloud answers aggregates of a run, not its samples, and counts no trend.
+// Grouped by every tag, a warm group holds one request (one virtual user and
+// one iteration per zone, each endpoint and wallet step once on the warm
+// pass), so the group's mean is that request's time.
+const K6_METRICS = [
+  { name: REQUEST, metric: 'latency_request_ms', by: 'load_zone,scenario,name,step,connection,status,script,table,target' },
+  { name: SEQUENCE, metric: 'latency_wallet_total_ms', by: 'load_zone,connection,status,script,table,target' },
+  { name: NOT_SENT, metric: 'latency_not_sent', by: 'load_zone,scenario,name,step,connection,script,table,target', counter: true },
+]
+const K6_SOURCE = 'Grafana Synthetic Monitoring scripted checks (new connections) and a Grafana Cloud k6 test (warm connections), both running latency/check.js'
+const SM_SOURCE = 'Grafana Synthetic Monitoring scripted checks running latency/check.js'
+
+// The k6 test's completed runs of the last 7 days, each run's warm requests,
+// sequences and unsent requests as samples in the checks' terms (the load
+// zone as config.json names it). New connections are the checks' to measure.
+// `api` lets a test reach a local stub.
+export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concurrency = 4 }) {
+  if (!token) throw new Error('K6_READ_TOKEN is not set')
+  const { stack_id: stack, load_test: test, load_zones: zones = {} } = config.k6 || {}
+  if (!Number.isInteger(stack) || !Number.isInteger(test)) throw new Error('config.json: k6.stack_id and k6.load_test must be whole numbers')
+  const origin = new URL(api).origin
+  const headers = { Authorization: `Bearer ${token}`, 'X-Stack-Id': String(stack) }
+  const get = async (path) => {
+    const res = await fetch(origin + path, { headers, signal: AbortSignal.timeout(60_000) })
+    if (!res.ok) throw new Error(`k6 ${path.split('?')[0]} answered HTTP ${res.status}`)
+    return res.json()
+  }
+
+  const since = now - 7 * DAY
+  const runs = []
+  let page = `/cloud/v6/load_tests/${test}/test_runs?$orderby=created%20desc&$top=100`
+  for (let pages = 0; page; pages++) {
+    if (pages === 50) throw new Error('the k6 test runs answer pages on past 50 pages')
+    const body = await get(page)
+    if (!Array.isArray(body.value)) throw new Error('the k6 test runs answer holds no list')
+    for (const r of body.value) {
+      const t = Date.parse(r.created) / 1000
+      const ended = Date.parse(r.ended) / 1000
+      if (r.status !== 'completed' || !(t > since && t <= now)) continue
+      if (!Number.isInteger(r.id) || !(ended >= t)) throw new Error(`k6 run ${r.id} has no id or end`)
+      runs.push({ id: r.id, t: Math.floor(t), start: stamp(Math.floor(t)), end: stamp(Math.ceil(ended)) })
+    }
+    const oldest = Math.min(...body.value.map((r) => Date.parse(r.created) / 1000))
+    const next = body['@nextLink'] && oldest > since ? new URL(body['@nextLink']) : null
+    if (next && next.origin !== origin) throw new Error('the k6 test runs answer links outside the API')
+    page = next ? next.pathname + next.search : null
+  }
+
+  const aggregate = async (run, metric, query) => {
+    // The query is a quoted function argument: escape its parentheses too.
+    const quoted = encodeURIComponent(query).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+    const args = `metric='${metric}',query='${quoted}',start=${run.start},end=${run.end}`
+    const body = await get(`/cloud/v5/test_runs(${run.id})/query_aggregate_k6(${args})`)
+    if (body.status !== 'success' || !Array.isArray(body.data?.result)) throw new Error(`k6 run ${run.id}: ${metric} did not return a vector`)
+    return body.data.result.map(({ metric: { __name__, test_run_id, ...labels }, values }) => ({ labels, v: Number(values.at(-1)[1]) }))
+  }
+  const samplesOf = async (run) => {
+    const out = []
+    for (const m of K6_METRICS) {
+      for (const { labels, v } of await aggregate(run, m.metric, `${m.counter ? 'increase' : 'avg'} by (${m.by})`)) {
+        if (labels.target !== config.target || labels.connection !== 'warm') continue
+        out.push({ labels: { __name__: m.name, ...labels, probe: zones[labels.load_zone] || labels.load_zone }, t: run.t, v })
+      }
+    }
+    return out
+  }
+  const samples = []
+  for (let i = 0; i < runs.length; i += concurrency) {
+    for (const list of await Promise.all(runs.slice(i, i + concurrency).map(samplesOf))) samples.push(...list)
+  }
+  return { runs: runs.length, samples }
+}
+
 // Linear interpolation between the closest ranks, as Prometheus does.
 export function quantile(sorted, q) {
   if (!sorted.length) return null
@@ -113,7 +190,8 @@ function row(keys, list, now, shape) {
   return { ...keys, empty: false, ...figures, script, table }
 }
 
-export function build(samples, { now, config = CONFIG }) {
+// `k6` is true when the k6 test was read, otherwise why it was not.
+export function build(samples, { now, config = CONFIG, k6 = 'the snapshot ran without reading the k6 test' }) {
   const groups = new Map()
   const add = (key, r) => (groups.get(key) || groups.set(key, []).get(key)).push(r)
   for (const r of samples) {
@@ -145,10 +223,10 @@ export function build(samples, { now, config = CONFIG }) {
   }
   return {
     schema: 1,
-    generated: new Date(now * 1000).toISOString().replace(/\.\d+Z$/, 'Z'),
+    generated: stamp(now),
     target: config.target,
-    source: 'Grafana Synthetic Monitoring scripted checks running latency/check.js',
-    not_read: config.not_read,
+    source: k6 === true ? K6_SOURCE : SM_SOURCE,
+    not_read: k6 === true ? [] : [{ figures: 'connection warm, and the wallet sequence on one connection', runner: 'Grafana Cloud k6', why: k6 }],
     rows,
     pooled,
     sequences,
@@ -188,10 +266,13 @@ async function main() {
   const series = opts.recorded
     ? read(opts.recorded)
     : await fetchSeries({ grafanaUrl: process.env.GRAFANA_URL, token: process.env.GRAFANA_READ_TOKEN, now })
-  const snapshot = validate(build(runs(series), { now }))
+  const token = process.env.K6_READ_TOKEN
+  const k6 = opts.recorded || !token ? null : await fetchK6({ token, now })
+  const why = opts.recorded ? 'a recorded run reads no k6 test' : 'K6_READ_TOKEN was not set, so the k6 test that measures these was not read'
+  const snapshot = validate(build([...runs(series), ...(k6 ? k6.samples : [])], { now, k6: k6 ? true : why }))
   const dated = write(snapshot, opts.out)
   const filled = snapshot.rows.filter((r) => !r.empty).length
-  console.log(`wrote ${dated} and latest.json: ${filled} of ${snapshot.rows.length} rows with runs`)
+  console.log(`wrote ${dated} and latest.json: ${filled} of ${snapshot.rows.length} rows with runs` + (k6 ? `, ${k6.runs} k6 runs read` : '; k6 not read'))
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {

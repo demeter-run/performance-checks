@@ -30,11 +30,12 @@
     },
     "source": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "The runners whose runs were read."
     },
     "not_read": {
       "type": "array",
-      "description": "Figures the method defines that this snapshot cannot read, and why.",
+      "description": "Figures the method defines that this snapshot could not read, and why; empty when it read them all.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -83,7 +84,7 @@
     "location": {
       "type": "string",
       "minLength": 1,
-      "description": "The measuring location, as the runner names it."
+      "description": "The measuring location: the Synthetic Monitoring probe's name, or the k6 load zone's as config.json maps it (an unmapped zone keeps its own name)."
     },
     "connection": {
       "enum": [

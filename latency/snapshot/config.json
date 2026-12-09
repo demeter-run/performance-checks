@@ -3,11 +3,15 @@
   "target": "demeter",
   "frequency_s": 900,
   "locations": ["Ohio", "NorthVirginia", "Frankfurt", "SaoPaulo", "Singapore"],
-  "not_read": [
-    {
-      "figures": "connection warm, and the wallet sequence on one connection",
-      "runner": "Grafana Cloud k6, hourly",
-      "why": "Synthetic Monitoring never reuses a connection; the hourly Grafana Cloud k6 test that measures these keeps its results outside the hosted Prometheus this snapshot reads, so their rows stay empty here."
+  "k6": {
+    "stack_id": 1265911,
+    "load_test": 1483514,
+    "load_zones": {
+      "amazon:us:columbus": "Ohio",
+      "amazon:us:ashburn": "NorthVirginia",
+      "amazon:de:frankfurt": "Frankfurt",
+      "amazon:br:sao paulo": "SaoPaulo",
+      "amazon:sg:singapore": "Singapore"
     }
-  ]
+  }
 }

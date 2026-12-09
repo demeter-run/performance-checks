@@ -284,12 +284,23 @@ URL.
 
 Every hour, the `latency snapshot` workflow runs `snapshot/publish.sh`: it
 reads the last 7 days of our Synthetic Monitoring runs (`TARGET=demeter`)
-from the hosted Prometheus with a read-only token, computes the figures
-above and commits them to the `data` branch as `data/latency/latest.json`
-and `data/latency/YYYY/MM/DD/HH.json`. `snapshot/schema.v1.json` describes
-the file. The warm figures come from the hourly k6 test, whose results that
-store does not hold yet: their rows stay empty, and the file's `not_read`
-says so.
+from the hosted Prometheus with a read-only token, and the k6 test's
+completed runs of the same 7 days from the Grafana Cloud k6 API (`k6` in
+`snapshot/config.json`: the stack, the load test, and the place each load
+zone stands for). It computes the figures above and commits them to the
+`data` branch as `data/latency/latest.json` and
+`data/latency/YYYY/MM/DD/HH.json`. `snapshot/schema.v1.json` describes the
+file.
+
+From the k6 test the snapshot takes the warm requests and the warm wallet
+sequence only: new connections are the checks' to measure, so a request
+the test sent on a new connection is counted in neither. k6 keeps a run's
+aggregates, not its samples, so the snapshot asks each run for the mean,
+grouped by every tag. Each group then holds one request, because each zone
+runs one pass, and the row's percentiles are taken over those, as over the
+checks' runs. A run counts at its creation time. Runs that k6 refused or
+that have not finished are left out. Without the `K6_READ_TOKEN` secret
+the warm rows stay empty, and the file's `not_read` says so.
 
 Synthetic Monitoring stamps every series of a run with the run's time, and
 writes them again every 2 minutes, restamped, until the next run. Each run

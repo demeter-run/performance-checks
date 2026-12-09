@@ -27,3 +27,4 @@ jobs:
         env:
           GRAFANA_URL: ${{ vars.GRAFANA_URL }}
           GRAFANA_READ_TOKEN: ${{ secrets.GRAFANA_READ_TOKEN }}
+          K6_READ_TOKEN: ${{ secrets.K6_READ_TOKEN }}
