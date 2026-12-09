@@ -295,8 +295,8 @@ file.
 From the k6 test the snapshot takes the warm requests and the warm wallet
 sequence only: new connections are the checks' to measure, so a request
 the test sent on a new connection is counted in neither. k6 keeps a run's
-aggregates, not its samples, so the snapshot asks each run for the mean,
-grouped by every tag. Each group then holds one request, because each zone
+aggregates, not its samples, so the snapshot asks each run for the mean
+(k6's `histogram_avg`), grouped by every tag. Each group then holds one request, because each zone
 runs one pass, and the row's percentiles are taken over those, as over the
 checks' runs. A run counts at its creation time. Runs that k6 refused or
 that have not finished are left out. Without the `K6_READ_TOKEN` secret,

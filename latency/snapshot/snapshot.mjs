@@ -84,7 +84,9 @@ const K6_API = 'https://api.k6.io'
 // k6 cloud answers aggregates of a run, not its samples, and counts no trend.
 // Grouped by every tag, a warm group holds one request (one virtual user and
 // one iteration per zone, each endpoint and wallet step once on the warm
-// pass), so the group's mean is that request's time.
+// pass), so the group's mean is that request's time. Trends answer the
+// mean as histogram_avg (avg takes no grouping on a trend); counters
+// answer increase.
 const K6_METRICS = [
   { name: REQUEST, metric: 'latency_request_ms', by: 'load_zone,scenario,name,step,connection,status,script,table,target' },
   { name: SEQUENCE, metric: 'latency_wallet_total_ms', by: 'load_zone,connection,status,script,table,target' },
@@ -107,7 +109,12 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
   const headers = { Authorization: `Bearer ${token}`, 'X-Stack-Id': String(stack) }
   const get = async (path) => {
     const res = await fetch(origin + path, { headers, signal: AbortSignal.timeout(60_000) })
-    if (!res.ok) throw new Error(`k6 ${path.split('?')[0]} answered HTTP ${res.status}`)
+    if (!res.ok) {
+      // k6 says why it refused a query in error.message.
+      const why = await res.json().then((b) => b?.error?.message, () => null)
+      const said = typeof why === 'string' && why ? `: ${why.slice(0, 200)}` : ''
+      throw new Error(`k6 ${path.split('?')[0]} answered HTTP ${res.status}${said}`)
+    }
     return res.json()
   }
 
@@ -142,7 +149,7 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
   const samplesOf = async (run) => {
     const out = []
     for (const m of K6_METRICS) {
-      for (const { labels, v } of await aggregate(run, m.metric, `${m.counter ? 'increase' : 'avg'} by (${m.by})`)) {
+      for (const { labels, v } of await aggregate(run, m.metric, `${m.counter ? 'increase' : 'histogram_avg'} by (${m.by})`)) {
         if (labels.target !== config.target || labels.connection !== 'warm') continue
         // increase extrapolates over the range: an unsent count can come back fractional.
         out.push({ labels: { __name__: m.name, ...labels, probe: zones[labels.load_zone] || labels.load_zone }, t: run.t, v: m.counter ? Math.round(v) : v })
