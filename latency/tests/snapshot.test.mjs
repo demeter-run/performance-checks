@@ -225,10 +225,12 @@ const AGGREGATE = /^\/cloud\/v5\/test_runs\((\d+)\)\/query_aggregate_k6\(metric=
 // path with a body, or with a number for an HTTP error.
 async function k6Stub(run, answer = () => null) {
   const asked = []
+  // Taken once after listen: a request still in flight when a failed read
+  // closes the stub must not ask the closed server for its address.
+  let base
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://stub')
     asked.push({ url: req.url, auth: req.headers.authorization, stack: req.headers['x-stack-id'] })
-    const base = `http://127.0.0.1:${server.address().port}`
     let body = answer(url, base)
     const agg = AGGREGATE.exec(url.pathname)
     if (typeof body === 'number') {
@@ -248,8 +250,9 @@ async function k6Stub(run, answer = () => null) {
     res.end(JSON.stringify(body || { error: 'not found' }))
   })
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+  base = `http://127.0.0.1:${server.address().port}`
   try {
-    return await run(`http://127.0.0.1:${server.address().port}`, asked)
+    return await run(base, asked)
   } finally {
     await new Promise((ok) => server.close(ok))
   }
