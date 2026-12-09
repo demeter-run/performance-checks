@@ -1,12 +1,13 @@
 // latency/snapshot/snapshot.mjs against recorded series (fixtures/series.json,
-// written by fixtures/make-series.mjs) and a stub of the Grafana proxy.
+// written by fixtures/make-series.mjs) and a stub of the Grafana proxy, and
+// against recorded k6 API answers (fixtures/k6-answers.json) and a stub of it.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import http from 'node:http'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { build, fetchSeries, quantile, runs, validate, write } from '../snapshot/snapshot.mjs'
+import { build, fetchK6, fetchSeries, quantile, readK6, runs, validate, write } from '../snapshot/snapshot.mjs'
 import { NOW } from './fixtures/make-series.mjs'
 
 const SERIES = JSON.parse(readFileSync(new URL('./fixtures/series.json', import.meta.url), 'utf8'))
@@ -215,4 +216,139 @@ test("a row's figures come from its newest run's script and table only", () => {
   assert.equal(r.table, 'cardano-mainnet/2')
   assert.deepEqual(r.p95_7d, { value_ms: 119, runs: 3, failures: 0, not_sent: 0 })
   assert.deepEqual(r.p50_24h, { value_ms: 110, runs: 3, failures: 0, not_sent: 0 })
+})
+
+const K6 = JSON.parse(readFileSync(new URL('./fixtures/k6-answers.json', import.meta.url), 'utf8'))
+const AGGREGATE = /^\/cloud\/v5\/test_runs\((\d+)\)\/query_aggregate_k6\(metric='([a-z_]+)',query='([^']*)',start=([0-9T:Z-]+),end=([0-9T:Z-]+)\)$/
+
+// A stub of the k6 API answering from the fixture; `answer` may override a
+// path with a body, or with a number for an HTTP error.
+async function k6Stub(run, answer = () => null) {
+  const asked = []
+  // Taken once after listen: a request still in flight when a failed read
+  // closes the stub must not ask the closed server for its address.
+  let base
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://stub')
+    asked.push({ url: req.url, auth: req.headers.authorization, stack: req.headers['x-stack-id'] })
+    let body = answer(url, base)
+    const agg = AGGREGATE.exec(url.pathname)
+    if (typeof body === 'number') {
+      res.statusCode = body
+      return res.end()
+    }
+    if (body) {
+      // as given
+    } else if (url.pathname === '/cloud/v6/load_tests/1483514/test_runs') {
+      const page = K6.pages[Number(url.searchParams.get('$skip') || 0) / 2]
+      body = page && { ...page, '@nextLink': base + page['@nextLink'] }
+    } else if (agg) {
+      body = { status: 'success', data: { resultType: 'vector', result: K6.aggregates[agg[1]]?.[agg[2]] ?? [] } }
+    }
+    res.statusCode = body ? 200 : 404
+    res.setHeader('content-type', 'application/json')
+    res.end(JSON.stringify(body || { error: 'not found' }))
+  })
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+  base = `http://127.0.0.1:${server.address().port}`
+  try {
+    return await run(base, asked)
+  } finally {
+    await new Promise((ok) => server.close(ok))
+  }
+}
+const k6Read = (api, extra = {}) => fetchK6({ token: 'k6-token', now: NOW, api, ...extra })
+
+test("it reads the k6 test's completed runs of the week, one aggregate per metric and run, with the token and stack", async () => {
+  await k6Stub(async (api, asked) => {
+    const got = await k6Read(api)
+    assert.equal(got.runs, 2)
+    for (const a of asked) {
+      assert.equal(a.auth, 'Bearer k6-token')
+      assert.equal(a.stack, '1265911')
+    }
+    // The second page goes past the week, so the third is never asked.
+    const pages = asked.filter((a) => a.url.startsWith('/cloud/v6/'))
+    assert.deepEqual(pages.map((a) => new URL(a.url, 'http://stub').searchParams.get('$skip')), [null, '2'])
+    const aggregates = asked.map((a) => AGGREGATE.exec(new URL(a.url, 'http://stub').pathname)).filter(Boolean)
+    // The run refused at configuration and the one before the week are not read.
+    assert.deepEqual([...new Set(aggregates.map((m) => m[1]))].sort(), ['9166500', '9166700'])
+    assert.equal(aggregates.length, 6)
+    const ohio = aggregates.find((m) => m[1] === '9166700' && m[2] === 'latency_request_ms')
+    assert.equal(decodeURIComponent(ohio[3]), 'avg by (load_zone,scenario,name,step,connection,status,script,table,target)')
+    assert.deepEqual([ohio[4], ohio[5]], ['2026-12-08T12:10:40Z', '2026-12-08T12:11:47Z'])
+    const unsent = aggregates.find((m) => m[2] === 'latency_not_sent')
+    assert.match(decodeURIComponent(unsent[3]), /^increase by \(/)
+  })
+})
+
+test('k6 samples are the warm ones of the target, at the run, by the location config.json names', async () => {
+  const { samples } = await k6Stub((api) => k6Read(api))
+  assert.ok(samples.every((s) => s.labels.connection === 'warm' && s.labels.target === 'demeter'))
+  assert.deepEqual([...new Set(samples.map((s) => s.labels.probe))].sort(), ['Ohio', 'SaoPaulo', 'amazon:jp:tokyo'])
+  const s = validate(build([...runs(SERIES), ...samples], { now: NOW, k6: true }))
+  assert.deepEqual(s.not_read, [])
+  assert.match(s.source, /k6/)
+  const [txs] = find(s.rows, { location: 'Ohio', scenario: 'endpoints', endpoint: '/txs/{hash}', connection: 'warm' })
+  assert.deepEqual(txs.p50_24h, { value_ms: 35.9, runs: 1, failures: 0, not_sent: 0 })
+  assert.deepEqual(txs.p95_7d, { value_ms: 39.9, runs: 2, failures: 0, not_sent: 0 })
+  assert.equal(find(s.rows, { location: 'Ohio', scenario: 'wallet', step: 1, connection: 'warm' })[0].p50_24h.value_ms, 30.4)
+  assert.deepEqual(find(s.sequences, { location: 'Ohio', connection: 'warm' })[0].p50_24h, { value_ms: 552.3, runs: 1, failures: 0 })
+  assert.deepEqual(find(s.rows, { location: 'SaoPaulo', endpoint: '/txs/{hash}', connection: 'warm' })[0].p50_24h, { value_ms: null, runs: 1, failures: 1, not_sent: 0 })
+  assert.deepEqual(find(s.rows, { location: 'Ohio', endpoint: '/pools/{pool_id}', connection: 'warm' })[0].p95_7d, { value_ms: null, runs: 0, failures: 0, not_sent: 1 })
+  // New connections stay the checks' own.
+  assert.deepEqual(find(s.rows, { location: 'Ohio', endpoint: '/txs/{hash}', connection: 'new' }), find(snapshot().rows, { location: 'Ohio', endpoint: '/txs/{hash}', connection: 'new' }))
+})
+
+test('without the k6 test the warm rows are empty and not_read says why', () => {
+  const s = validate(build(runs(SERIES), { now: NOW, k6: 'K6_READ_TOKEN was not set' }))
+  assert.deepEqual(s.not_read.map((r) => [r.runner, r.why]), [['Grafana Cloud k6', 'K6_READ_TOKEN was not set']])
+  for (const r of find(s.rows, { connection: 'warm' })) assert.equal(r.empty, true)
+})
+
+test('the k6 reader refuses a missing token, a failed answer and a link outside the API', async () => {
+  await assert.rejects(k6Read('https://api.k6.io', { token: '' }), /K6_READ_TOKEN is not set/)
+  await assert.rejects(k6Read('https://api.k6.io', { config: { target: 'demeter', k6: { stack_id: '1265911', load_test: 1 } } }), /whole numbers/)
+  await k6Stub(async (api) => {
+    await assert.rejects(k6Read(api), /^Error: k6 \/cloud\/v5\/test_runs\(9166700\)\/query_aggregate_k6\(metric='latency_wallet_total_ms'.* answered HTTP 500$/)
+  }, (url) => (url.pathname.includes('9166700') && url.pathname.includes('wallet') ? 500 : null))
+  await k6Stub(
+    async (api) => assert.rejects(k6Read(api), /links outside the API/),
+    (url) => (url.pathname.endsWith('/test_runs') ? { value: K6.pages[0].value, '@nextLink': 'https://elsewhere.example/cloud/v6/x' } : null),
+  )
+})
+
+test('a failed k6 read leaves the warm rows empty and says why, and the checks still publish', async () => {
+  const s = await k6Stub(async (api) => {
+    const k6 = await readK6({ token: 'k6-token', now: NOW, api })
+    assert.equal(k6.samples, undefined)
+    return validate(build([...runs(SERIES), ...(k6.samples || [])], { now: NOW, k6: k6.why ?? true }))
+  }, (url) => (url.pathname.includes('query_aggregate_k6') ? 500 : null))
+  assert.equal(s.not_read.length, 1)
+  assert.match(s.not_read[0].why, /^the k6 read failed: k6 \/cloud\/v5\/test_runs\(\d+\)\/query_aggregate_k6\(metric='latency_request_ms'.* answered HTTP 500$/)
+  for (const r of find(s.rows, { connection: 'warm' })) assert.equal(r.empty, true)
+  assert.deepEqual(find(s.rows, { connection: 'new' }), find(snapshot().rows, { connection: 'new' }))
+  assert.ok(find(s.rows, { connection: 'new' }).some((r) => !r.empty))
+})
+
+test('the k6 read names why it was skipped, and never the token', async () => {
+  assert.deepEqual(await readK6({ token: 'k6-token', now: NOW, recorded: true }), { why: 'a recorded run reads no k6 test' })
+  assert.match((await readK6({ token: '', now: NOW })).why, /K6_READ_TOKEN was not set/)
+  const odd = 'secret-\nvalue'
+  const { why } = await readK6({ token: odd, now: NOW, api: 'http://127.0.0.1:9' })
+  assert.equal(why, 'the k6 read failed: K6_READ_TOKEN holds a character a header cannot carry')
+  const refused = await k6Stub((api) => readK6({ token: 'k6-token', now: NOW, api }), (url) => (url.pathname.endsWith('/test_runs') ? 503 : null))
+  assert.doesNotMatch(refused.why, /k6-token/)
+})
+
+test('an unsent count k6 extrapolated to a fraction is counted whole', async () => {
+  const fraction = (url) => {
+    const agg = AGGREGATE.exec(url.pathname)
+    if (!agg || agg[1] !== '9166500' || agg[2] !== 'latency_not_sent') return null
+    const [answer] = K6.aggregates['9166500'].latency_not_sent
+    return { status: 'success', data: { resultType: 'vector', result: [{ ...answer, values: [[answer.values[0][0], '1.0000004']] }] } }
+  }
+  const { samples } = await k6Stub((api) => k6Read(api), fraction)
+  const s = validate(build([...runs(SERIES), ...samples], { now: NOW, k6: true }))
+  assert.equal(find(s.rows, { location: 'Ohio', endpoint: '/pools/{pool_id}', connection: 'warm' })[0].p95_7d.not_sent, 1)
 })

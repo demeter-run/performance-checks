@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Takes the hourly latency snapshot and commits it to the data branch, which
 # holds only data/: main takes reviewed changes only. Run from a clone whose
-# origin it may push to, with GRAFANA_URL and GRAFANA_READ_TOKEN set.
+# origin it may push to, with GRAFANA_URL and GRAFANA_READ_TOKEN set, and
+# K6_READ_TOKEN for the warm figures.
 #
 #   latency/snapshot/publish.sh [snapshot.mjs arguments, e.g. --now TIME]
 #
