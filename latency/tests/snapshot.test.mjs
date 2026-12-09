@@ -222,7 +222,8 @@ const K6 = JSON.parse(readFileSync(new URL('./fixtures/k6-answers.json', import.
 const AGGREGATE = /^\/cloud\/v5\/test_runs\((\d+)\)\/query_aggregate_k6\(metric='([a-z_]+)',query='([^']*)',start=([0-9T:Z-]+),end=([0-9T:Z-]+)\)$/
 
 // A stub of the k6 API answering from the fixture; `answer` may override a
-// path with a body, or with a number for an HTTP error.
+// path with a body, with a number for an HTTP error, or with
+// [status, body] for an error with a body.
 async function k6Stub(run, answer = () => null) {
   const asked = []
   // Taken once after listen: a request still in flight when a failed read
@@ -236,6 +237,11 @@ async function k6Stub(run, answer = () => null) {
     if (typeof body === 'number') {
       res.statusCode = body
       return res.end()
+    }
+    if (Array.isArray(body)) {
+      res.statusCode = body[0]
+      res.setHeader('content-type', 'application/json')
+      return res.end(JSON.stringify(body[1]))
     }
     if (body) {
       // as given
@@ -275,7 +281,9 @@ test("it reads the k6 test's completed runs of the week, one aggregate per metri
     assert.deepEqual([...new Set(aggregates.map((m) => m[1]))].sort(), ['9166500', '9166700'])
     assert.equal(aggregates.length, 6)
     const ohio = aggregates.find((m) => m[1] === '9166700' && m[2] === 'latency_request_ms')
-    assert.equal(decodeURIComponent(ohio[3]), 'avg by (load_zone,scenario,name,step,connection,status,script,table,target)')
+    assert.equal(decodeURIComponent(ohio[3]), 'histogram_avg by (load_zone,scenario,name,step,connection,status,script,table,target)')
+    const wallet = aggregates.find((m) => m[1] === '9166700' && m[2] === 'latency_wallet_total_ms')
+    assert.equal(decodeURIComponent(wallet[3]), 'histogram_avg by (load_zone,connection,status,script,table,target)')
     assert.deepEqual([ohio[4], ohio[5]], ['2026-12-08T12:10:40Z', '2026-12-08T12:11:47Z'])
     const unsent = aggregates.find((m) => m[2] === 'latency_not_sent')
     assert.match(decodeURIComponent(unsent[3]), /^increase by \(/)
@@ -329,6 +337,37 @@ test('a failed k6 read leaves the warm rows empty and says why, and the checks s
   for (const r of find(s.rows, { connection: 'warm' })) assert.equal(r.empty, true)
   assert.deepEqual(find(s.rows, { connection: 'new' }), find(snapshot().rows, { connection: 'new' }))
   assert.ok(find(s.rows, { connection: 'new' }).some((r) => !r.empty))
+})
+
+test('a query k6 refuses names its reason in not_read', async () => {
+  const message = 'Metric query expression not found: avg by (load_zone) for metric type trend'
+  const { why } = await k6Stub(
+    (api) => readK6({ token: 'k6-token', now: NOW, api }),
+    (url) => (url.pathname.includes('query_aggregate_k6') ? [400, { error: { code: 'error', message } }] : null),
+  )
+  assert.match(why, /^the k6 read failed: k6 \/cloud\/v5\/test_runs\(\d+\)\/query_aggregate_k6\(metric='latency_request_ms'.* answered HTTP 400: /)
+  assert.ok(why.endsWith(`: ${message}`))
+})
+
+test("k6's reason is cut at 200 characters, and a token it quotes is masked before the cut", async () => {
+  const token = 'glsa_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd'
+  const message = `${'x'.repeat(180)} bad token ${token} and more`
+  const { why } = await k6Stub(
+    (api) => readK6({ token, now: NOW, api }),
+    (url) => (url.pathname.includes('query_aggregate_k6') ? [401, { error: { code: 'error', message } }] : null),
+  )
+  assert.ok(why.endsWith(`: ${message.split(token).join('[token]').slice(0, 200)}`))
+  for (let i = 0; i + 8 <= token.length; i++) assert.ok(!why.includes(token.slice(i, i + 8)))
+})
+
+test('an error body without a string message leaves only the status', async () => {
+  for (const body of [{ error: { code: 'x' } }, { error: { message: 123 } }, { error: 'bad gateway' }]) {
+    const { why } = await k6Stub(
+      (api) => readK6({ token: 'k6-token', now: NOW, api }),
+      (url) => (url.pathname.includes('query_aggregate_k6') ? [502, body] : null),
+    )
+    assert.match(why, / answered HTTP 502$/)
+  }
 })
 
 test('the k6 read names why it was skipped, and never the token', async () => {
