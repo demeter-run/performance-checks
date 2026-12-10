@@ -1,5 +1,5 @@
 {
- "_": "Answers of the Grafana Cloud k6 API, shaped as it answered for run 9166595 (2026-12-09), for the test runs NOW - 50 min, NOW - 1 h 50 min (refused at configuration) and NOW - 2 days, and one older than the week. Paths are relative to the stub.",
+ "_": "Answers of the Grafana Cloud k6 API, shaped as it answered for run 9166595 (2026-12-09), for the test runs NOW - 50 min, NOW - 1 h 50 min (refused at configuration) and NOW - 2 days, and one older than the longest window. Paths are relative to the stub.",
  "pages": [
   {
    "value": [
@@ -11,7 +11,7 @@
   {
    "value": [
     {"id": 9166500, "test_id": 1483514, "created": "2026-12-06T13:10:41.5Z", "ended": "2026-12-06T13:11:47.9Z", "status": "completed", "result": "passed"},
-    {"id": 9100000, "test_id": 1483514, "created": "2026-11-30T13:10:40Z", "ended": "2026-11-30T13:11:40Z", "status": "completed", "result": "passed"}
+    {"id": 9100000, "test_id": 1483514, "created": "2026-11-01T13:10:40Z", "ended": "2026-11-01T13:11:40Z", "status": "completed", "result": "passed"}
    ],
    "@nextLink": "/cloud/v6/load_tests/1483514/test_runs?$orderby=created%20desc&$top=2&$skip=4"
   }
@@ -21,7 +21,8 @@
    "latency_request_ms": [
     {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:us:columbus", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 35.9]]},
     {"metric": {"__name__": "latency_request_ms", "connection": "new", "load_zone": "amazon:us:columbus", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 70.2]]},
-    {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:us:columbus", "name": "/blocks/latest", "scenario": "wallet", "script": "latency-v1.0.0", "status": "200", "step": "1", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 30.4]]},
+    {"metric": {"__name__": "latency_request_ms", "connection": "new", "load_zone": "amazon:us:columbus", "name": "/blocks/latest", "scenario": "wallet", "script": "latency-v1.0.0", "status": "200", "step": "1", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 61.8]]},
+    {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:us:columbus", "name": "/epochs/latest/parameters", "scenario": "wallet", "script": "latency-v1.0.0", "status": "200", "step": "2", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 30.4]]},
     {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:br:sao paulo", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "0", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 10000.5]]},
     {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:us:columbus", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "custom", "test_run_id": "9166700"}, "values": [[1796731906.0, 999.0]]},
     {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:jp:tokyo", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166700"}, "values": [[1796731906.0, 40.0]]}
@@ -34,7 +35,8 @@
   },
   "9166500": {
    "latency_request_ms": [
-    {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:us:columbus", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166500"}, "values": [[1796559107.0, 40.1]]}
+    {"metric": {"__name__": "latency_request_ms", "connection": "warm", "load_zone": "amazon:us:columbus", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166500"}, "values": [[1796559107.0, 40.1]]},
+    {"metric": {"__name__": "latency_request_ms", "connection": "new", "load_zone": "amazon:us:columbus", "name": "/txs/{hash}", "scenario": "endpoints", "script": "latency-v1.0.0", "status": "200", "table": "cardano-mainnet/1", "target": "demeter", "test_run_id": "9166500"}, "values": [[1796559107.0, 80.6]]}
    ],
    "latency_wallet_total_ms": [],
    "latency_not_sent": [

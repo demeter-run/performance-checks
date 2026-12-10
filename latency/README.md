@@ -44,13 +44,18 @@ rode the connection its first call opened.
 Five places, all in cloud data centres: Ohio, North Virginia, Frankfurt,
 São Paulo and Singapore.
 
-- **New connections, every 15 minutes:** Grafana Synthetic Monitoring
-  scripted checks, one per scenario, with the warm pass off. That runner
-  never reuses a connection, so its wallet total is the sequence on 14 new
-  connections: a pessimistic figure, labelled `new`.
-- **Warm connections, every hour:** a Grafana Cloud k6 test, one virtual
-  user in each of the five zones, warm pass on (`cloud.js`). It gives the
-  warm figures and the wallet sequence on one connection, labelled `warm`.
+Every published figure comes from one runner: **a Grafana Cloud k6 test,
+every 2 hours** (`cloud.js`), one virtual user in each of the five zones
+running `check.js` once with the warm pass on. Each run measures the 14
+endpoints on new connections, then again on one warm connection, and the
+wallet sequence on one connection. A place has 12 runs a day, 84 runs in
+7 days and 360 runs in 30 days. `snapshot/config.json` names the test, its
+schedule and the window of each figure.
+
+No run measures the wallet sequence on new connections, each call opening
+its own: the published sequence is the one on one connection, labelled
+`warm`, and its first call, which opens that connection, is a `new` row of
+its own. The sequence's `new` rows are published empty.
 
 The places sit next to the API's CDN entry points, so a new connection
 costs them a few milliseconds. A home or office connection pays its own
@@ -60,15 +65,15 @@ distance to the CDN on top, once per new connection.
 
 Over the measured runs, by place, scenario, endpoint and connection kind:
 
-| Figure | Window | Why that window |
-|---|---|---|
-| p50 per endpoint | 24 hours | A day of 15-minute runs (96) holds a median to a few percent. |
-| p95 per endpoint | 7 days | A day holds a per-endpoint p95 only to about ±20%; a week to about ±5%. |
-| p95 pooled over the endpoints | 24 hours | Pooling the endpoints gives a day enough requests for a p95. |
-| wallet sequence total, p50 and p95 | 24 hours, 7 days | As per endpoint. |
+| Figure | Window | Runs a place has | What the sample holds |
+|---|---|---|---|
+| p50 per endpoint | 7 days | 84 runs | A median to a few percent; it wants about 90 runs. |
+| p95 per endpoint | 30 days | 360 runs | A p95 to about ±8%. About 600 runs would hold it to ±5%: 50 days at this schedule. |
+| p95 pooled over a scenario's endpoints | 7 days | 84 runs, about 1,100 requests | Pooling the endpoints holds a p95 to about ±5% within the week. On new connections the wallet pools its first call alone. |
+| wallet sequence total, p50 and p95 | 7 days, 30 days | 84 runs, 360 runs | As per endpoint. |
 
-Warm figures have 24 runs a day: they hold a p50 over a day and a p95 over a
-week. Percentiles interpolate linearly between the closest ranks.
+A shorter window would hold fewer runs than these figures need: a day has
+12. Percentiles interpolate linearly between the closest ranks.
 
 **Every figure carries its run count and its failure count.** A request that
 fails or answers other than 200 is a failure: it is counted, the run goes
@@ -152,75 +157,50 @@ request's figure is the `latency_request_ms` metric, tagged as below; add
 `--out json=run.json` to keep them all. From home your new connections pay
 your own distance to the CDN (see above).
 
-### 2. On Grafana Cloud's free plan, from the same places
+### 2. On Grafana Cloud, from the same places
 
-The free plan includes 100,000 API test executions a month (one per place
-per minute of run) and 500 virtual-user hours of k6 tests.
+This is how the published figures are made:
 
-- **New connections, Synthetic Monitoring.** A scripted check cannot read
-  local files or an environment, so make one file with the settings inside:
+```sh
+k6 cloud login
+k6 cloud run -e BASE_URL=https://<your endpoint> -e API_KEY=<your key> cloud.js
+```
 
-  ```sh
-  API_KEY=<your key> node embed.mjs BASE_URL=https://<your endpoint> WARM=0 SCENARIOS=endpoints > check.endpoints.js
-  ```
+It runs once in each of the five zones. We schedule the test every 2 hours
+in Grafana Cloud; each run costs the 1 virtual-user hour minimum, so every
+2 hours is about 365 a month, within the free plan's 500 virtual-user hours.
 
-  Paste it into a new scripted check, choose the five places and a
-  15-minute frequency; make a second one with `SCENARIOS=wallet`. Two checks
-  from five places every 15 minutes is about 29,000 executions a month.
-  The file holds your key: keep it out of anything you share.
-- **Warm connections, Grafana Cloud k6.**
+**Optionally, Synthetic Monitoring.** A scripted check can measure new
+connections from the same places more often, as a cross-check of your own;
+it is not a source of the published figures. A scripted check cannot read
+local files or an environment, so make one file with the settings inside:
 
-  ```sh
-  k6 cloud login
-  k6 cloud run -e BASE_URL=https://<your endpoint> -e API_KEY=<your key> cloud.js
-  ```
+```sh
+API_KEY=<your key> node embed.mjs BASE_URL=https://<your endpoint> WARM=0 SCENARIOS=endpoints > check.endpoints.js
+```
 
-  It runs once in each of the five zones. Schedule the test hourly in
-  Grafana Cloud; each run costs the 1 virtual-user hour minimum, so hourly
-  is about 730 a month and every two hours fits in the free 500.
+Paste it into a new scripted check, choose the five places and a
+frequency; make a second one with `SCENARIOS=wallet`. The free plan
+includes 100,000 API test executions a month (one per place per minute of
+run): two checks from five places every 15 minutes is about 29,000. The
+file holds your key: keep it out of anything you share.
 
-  **Two runners.** The test asks every id of the endpoints' kinds: with 8
-  to 10 ids a kind and five places, its two draws of a kind cover the whole
-  kind, whatever the seed. Its wallet scenario asks for 5 of the 8 wallet
-  rows, as every wallet check run does, so the two always share at least
-  2 rows. `RUNNER` changes which ids a run draws, not that overlap. The two
-  checks share no id (see "The ids it asks for"), so they need no spacing
-  between them. The API caches some answers for up to 5 minutes, so a
-  check run that asks an id within 5 minutes after the test asked it reads
-  the test's cached answer and comes out low, and the other way round. The
-  same goes for any other run against the same API, one from your machine
-  included. Keep them apart:
-
-  - *Where the checks run.* Synthetic Monitoring gives each check its own
-    phase on each probe: a probe runs a check for the first time within 2
-    minutes of taking it up, then every 15 minutes. That phase moves, on
-    that probe alone, whenever its agent restarts or the check is edited.
-    Read the phases from the checks' `latency_run_start_ms` (stored as
-    `probe_latency_run_start_ms` in Synthetic Monitoring's series), one
-    value per probe and run; with two checks and five probes there are ten.
-  - *The spacing.* A run of either kind sends for at most 50 s, and the
-    cache keeps an answer for 5 minutes after that, so about 6 minutes
-    must separate the start of the test's run (its own
-    `latency_run_start_ms`) from every check run before it, and every check
-    run after it from the start of the test's run. Grafana Cloud starts the
-    test's run some time after its scheduled minute, once its load
-    generators are up: read that delay from a few runs and schedule the test
-    that much earlier. With all ten check runs inside the minute at :03,
-    :18, :33 and :48, the test's run must start between about :10 and :12.
-  - *When it fits.* The two 6-minute gaps leave about 3 minutes of each
-    15-minute period, less the variation of the test's start-up delay, for
-    every check run on every probe. To bring the runs back together, edit
-    both checks at once (any saved change will do): each probe starts both
-    again within 2 minutes of the edit, so make it 8 to 9 minutes before
-    the test's run starts, or move the test into the middle of the new gap.
-    Check the spacing after every edit and every time a probe's run times
-    shift.
-  - *When it does not fit.* Until the checks are realigned, the check runs
-    inside the test's window, and the test's runs inside theirs, read low.
-    Pause the hourly test until the spacing holds again (the warm figures
-    miss those hours), or keep it and leave those runs out when you read
-    the figures, finding them by `latency_run_start_ms`. The snapshot in
-    this repository counts every run it reads and does not leave them out.
+**Two runners.** The test asks every id of the endpoints' kinds: with 8 to
+10 ids a kind and five places, its two draws of a kind cover the whole kind,
+whatever the seed. Its wallet scenario asks for 5 of the 8 wallet rows, as
+every wallet check run does, so the two always share at least 2 rows.
+`RUNNER` changes which ids a run draws, not that overlap. The API caches
+some answers for up to 5 minutes, so a run that asks an id within 5 minutes
+after another run asked it reads the cached answer and comes out low. The
+same goes for any other run against the same API, one from your machine
+included. A run sends for at most 50 s, so keep about 6 minutes between the
+start of each test run and every check run on either side of it.
+Synthetic Monitoring gives each check its own phase on each probe, which
+moves whenever the probe's agent restarts or the check is edited: read the
+phases from the checks' `latency_run_start_ms`, and the test's start-up
+delay from a few of its runs. Where the runs cannot be kept apart, leave
+the overlapping ones out when you read the figures, finding them by
+`latency_run_start_ms`.
 
 ### 3. A single-request cross-check with another service
 
@@ -255,7 +235,7 @@ check, use its key, and delete the project afterwards.
 | `SCENARIOS` | `endpoints,wallet` | Which scenarios run |
 | `LOCATION` | from the runner | The place's name, for the draw |
 | `SEED` | the 15-minute slot | The draw's seed, to replay a run |
-| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners draw differently. It does not keep runs apart: two runs close in time can still ask the same ids, and the hourly test asks every id of the endpoints' kinds. Schedule runners apart instead (section 2, "Two runners") |
+| `RUNNER` | empty; `cloud-k6` in `cloud.js` | Added to the slot seed, so two runners draw differently. It does not keep runs apart: two runs close in time can still ask the same ids, and the test asks every id of the endpoints' kinds. Schedule runners apart instead (section 2, "Two runners") |
 | `TARGET` | `custom` | A name for the API measured, tagged on every figure |
 | `TIMEOUT_S` | `10` | Each request's timeout |
 | `RUN_BUDGET_S` | `50` | When the run stops sending |
@@ -283,36 +263,25 @@ URL.
 ## The published snapshot
 
 Every hour, the `latency snapshot` workflow runs `snapshot/publish.sh`: it
-reads the last 7 days of our Synthetic Monitoring runs (`TARGET=demeter`)
-from the hosted Prometheus with a read-only token, and the k6 test's
-completed runs of the same 7 days from the Grafana Cloud k6 API (`k6` in
-`snapshot/config.json`: the stack, the load test, and the place each load
-zone stands for). It computes the figures above and commits them to the
-`data` branch as `data/latency/latest.json` and
+reads the k6 test's completed runs of the longest window from the Grafana
+Cloud k6 API with a read-only token (`k6` in `snapshot/config.json`: the
+stack, the load test, its schedule and the place each load zone stands
+for). It computes the figures above over the windows `windows_d` names and
+commits them to the `data` branch as `data/latency/latest.json` and
 `data/latency/YYYY/MM/DD/HH.json`. `snapshot/schema.v1.json` describes the
-file.
+file; its figure names (`p50_24h`, `p95_7d`, `p95_24h`) are kept from its
+first version and no longer give their window.
 
-From the k6 test the snapshot takes the warm requests and the warm wallet
-sequence only: new connections are the checks' to measure, so a request
-the test sent on a new connection is counted in neither. k6 keeps a run's
-aggregates, not its samples, so the snapshot asks each run for the mean
-(k6's `histogram_avg`), grouped by every tag. Each group then holds one request, because each zone
-runs one pass, and the row's percentiles are taken over those, as over the
-checks' runs. A run counts at its creation time. Runs that k6 refused or
-that have not finished are left out. Without the `K6_READ_TOKEN` secret,
-or when reading the k6 test fails (an error answer, a timeout, a refused
-query), the warm rows stay empty and the file's `not_read` says why; the
-Synthetic Monitoring figures still publish.
-
-Synthetic Monitoring stamps every series of a run with the run's time, and
-writes them again every 2 minutes, restamped, until the next run. Each run
-records its start time in `latency_run_start_ms`, a value no other run
-has: the snapshot counts a run at each time where that value changes, and
-takes the samples stamped then as the run's. Failures that repeat the same
-value each count, however the check's schedule shifts. It also reads the
-two check periods before the week (`frequency_s` in
-`snapshot/config.json`), so a run that began before the week is not counted
-from a later rewrite.
+k6 keeps a run's aggregates, not its samples, so the snapshot asks each run
+for the mean (k6's `histogram_avg`), grouped by every tag. Each group then
+holds one request, because each zone runs each pass once, and the row's
+percentiles are taken over those. A run counts at its creation time. Runs
+that k6 refused or that have not finished are left out, and so is a
+sequence the test had to run on more than one connection: it is not the
+sequence on new connections. Without the `K6_READ_TOKEN` secret the
+snapshot reads nothing, publishes nothing new and says why. When reading
+the k6 test fails (an error answer, a timeout, a refused query), every row
+of that hour's snapshot is empty and its `not_read` says why.
 
 ## Versions
 

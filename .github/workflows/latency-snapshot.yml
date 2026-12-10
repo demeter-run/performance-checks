@@ -25,6 +25,4 @@ jobs:
       - run: npm ci --omit=dev
       - run: latency/snapshot/publish.sh
         env:
-          GRAFANA_URL: ${{ vars.GRAFANA_URL }}
-          GRAFANA_READ_TOKEN: ${{ secrets.GRAFANA_READ_TOKEN }}
           K6_READ_TOKEN: ${{ secrets.K6_READ_TOKEN }}

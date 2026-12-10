@@ -1,11 +1,10 @@
 {
-  "datasource": "grafanacloud-prom",
   "target": "demeter",
-  "frequency_s": 900,
-  "locations": ["Ohio", "NorthVirginia", "Frankfurt", "SaoPaulo", "Singapore"],
+  "windows_d": { "p50_24h": 7, "p95_7d": 30, "p95_24h": 7 },
   "k6": {
     "stack_id": 1265911,
     "load_test": 1483514,
+    "every_h": 2,
     "load_zones": {
       "amazon:us:columbus": "Ohio",
       "amazon:us:ashburn": "NorthVirginia",
