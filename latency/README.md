@@ -69,7 +69,8 @@ Over the measured runs, by place, scenario, endpoint and connection kind:
 |---|---|---|---|
 | p50 per endpoint | 7 days | 84 runs | A median to a few percent; it wants about 90 runs. |
 | p95 per endpoint | 30 days | 360 runs | A p95 to about ±8%. About 600 runs would hold it to ±5%: 50 days at this schedule. |
-| p95 pooled over a scenario's endpoints | 7 days | 84 runs, about 1,100 requests | Pooling the endpoints holds a p95 to about ±5% within the week. On new connections the wallet pools its first call alone. |
+| p95 pooled over a scenario's endpoints | 7 days | 84 runs, about 1,100 requests | Pooling the endpoints holds a p95 to about ±5% within the week. |
+| p95 pooled, wallet on new connections | 7 days | 84 runs, 84 requests | Only the wallet's first call opens a connection, so this pool holds one request a run: a rough p95, to about ±20%. |
 | wallet sequence total, p50 and p95 | 7 days, 30 days | 84 runs, 360 runs | As per endpoint. |
 
 A shorter window would hold fewer runs than these figures need: a day has
@@ -279,9 +280,12 @@ percentiles are taken over those. A run counts at its creation time. Runs
 that k6 refused or that have not finished are left out, and so is a
 sequence the test had to run on more than one connection: it is not the
 sequence on new connections. Without the `K6_READ_TOKEN` secret the
-snapshot reads nothing, publishes nothing new and says why. When reading
-the k6 test fails (an error answer, a timeout, a refused query), every row
-of that hour's snapshot is empty and its `not_read` says why.
+snapshot reads nothing, publishes nothing new and says why. A request the
+API refuses for load (429), fails on its side (5xx), drops or lets time out
+is asked again, twice, after 2 and then 8 seconds. When reading the k6 test
+still fails (those errors persisting, or a refused query), every row of that
+hour's snapshot is empty and its `not_read` says why, naming both
+connection kinds.
 
 ## Versions
 

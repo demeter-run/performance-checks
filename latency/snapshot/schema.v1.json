@@ -35,7 +35,7 @@
     },
     "not_read": {
       "type": "array",
-      "description": "Figures the method defines that this snapshot could not read, and why: written when the k6 test could not be read, and then every row is empty. Empty when it was read.",
+      "description": "Figures the method defines that this snapshot could not read, and why: written when the k6 test could not be read after its retries, and then every row is empty and `figures` names both connection kinds, new and warm. Empty when it was read.",
       "items": {
         "type": "object",
         "additionalProperties": false,

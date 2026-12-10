@@ -3,8 +3,8 @@
 // reads: latest.json and one file per hour, YYYY/MM/DD/HH.json. Figures and
 // fields: ../README.md and schema.v1.json. The token is read from the
 // environment and only ever sent as the Authorization header. Without
-// K6_READ_TOKEN nothing is written; when the k6 read fails, every row is
-// empty and the snapshot's not_read says why.
+// K6_READ_TOKEN nothing is written; when the k6 read still fails after its
+// retries, every row is empty and the snapshot's not_read says why.
 //
 //   K6_READ_TOKEN=… node latency/snapshot/snapshot.mjs --out data/latency
 //   node latency/snapshot/snapshot.mjs --recorded k6.json --now 2026-12-08T13:00:00Z --out DIR
@@ -59,7 +59,9 @@ const K6_RUNNER = 'Grafana Cloud k6'
 // The k6 test's completed runs within the longest window, each run's
 // requests, sequences and unsent requests as samples, at the place
 // config.json names for the load zone. `api` lets a test reach a local stub.
-export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concurrency = 4 }) {
+// A refusal, a timeout or a dropped connection is retried `tries` times in
+// all, waiting `backoff_ms`, then 4 times that, between them.
+export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concurrency = 4, tries = 3, backoff_ms = 2000 }) {
   if (!token) throw new Error('K6_READ_TOKEN is not set')
   // A header refuses other characters, and fetch's error would quote the token.
   if (!/^[\x21-\x7e]+$/.test(token)) throw new Error('K6_READ_TOKEN holds a character a header cannot carry')
@@ -68,7 +70,19 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
   const origin = new URL(api).origin
   const headers = { Authorization: `Bearer ${token}`, 'X-Stack-Id': String(stack) }
   const get = async (path) => {
-    const res = await fetch(origin + path, { headers, signal: AbortSignal.timeout(60_000) })
+    let res
+    for (let attempt = 1; ; attempt++) {
+      const last = attempt >= tries
+      try {
+        res = await fetch(origin + path, { headers, signal: AbortSignal.timeout(60_000) })
+      } catch (e) {
+        if (last) throw e
+        res = null
+      }
+      if (last || (res && res.status !== 429 && res.status < 500)) break
+      await res?.body?.cancel()
+      await new Promise((ok) => setTimeout(ok, backoff_ms * 4 ** (attempt - 1)))
+    }
     if (!res.ok) {
       // k6 says why it refused a query in error.message. The token is masked
       // before the cut, which could leave a part of it that no longer matches.
@@ -214,7 +228,7 @@ export function build(samples, { now, config = CONFIG, k6 = 'the snapshot ran wi
     generated: stamp(now),
     target: config.target,
     source: K6_SOURCE,
-    not_read: k6 === true ? [] : [{ figures: 'every figure', runner: K6_RUNNER, why: k6 }],
+    not_read: k6 === true ? [] : [{ figures: 'every figure, on new and warm connections', runner: K6_RUNNER, why: k6 }],
     rows,
     pooled,
     sequences,
