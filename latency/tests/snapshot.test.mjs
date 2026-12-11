@@ -6,7 +6,7 @@ import http from 'node:http'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { CONFIG, build, fetchK6, places, quantile, readK6, validate, windows, write } from '../snapshot/snapshot.mjs'
+import { CONFIG, build, fetchK6, fresh, places, quantile, readK6, validate, windowStart, windowStarts, windows, write } from '../snapshot/snapshot.mjs'
 
 const NOW = Date.parse('2026-12-08T13:00:00Z') / 1000
 const HOUR = 3600
@@ -167,9 +167,113 @@ test('the README states the runs a place has in each window, from the schedule c
   const perDay = 24 / CONFIG.k6.every_h
   assert.ok(Number.isInteger(perDay))
   assert.match(readme, new RegExp(`every ${CONFIG.k6.every_h} hours`))
+  assert.ok(readme.includes(`${perDay} runs a day`), `the README counts ${perDay} runs a day`)
+  assert.doesNotMatch(readme, /hourly/i)
   for (const [key, days] of Object.entries(CONFIG.windows_d)) {
     assert.ok(readme.includes(`${days} days`), `the README names the ${key} window, ${days} days`)
     assert.ok(readme.includes(`${perDay * days} runs`), `the README counts the runs of ${days} days, ${perDay * days}`)
+  }
+})
+
+// SCHEDULED for Singapore too, and a config whose window_starts starts
+// Singapore's windows 3 days before NOW.
+const STARTED = { ...CONFIG, window_starts: [{ since: '2026-12-05T13:00:00Z', locations: ['Singapore'], reason: 'origin added' }] }
+const BOTH = [...SCHEDULED, ...SCHEDULED.map((r) => ({ ...r, labels: { ...r.labels, location: 'Singapore' } }))]
+
+test("a window start drops its locations' earlier runs, and only theirs", () => {
+  const s = build(BOTH, { now: NOW, config: STARTED, k6: true })
+  assert.doesNotThrow(() => validate(s))
+  const at = (location) => find(s.rows, { location, scenario: 'endpoints', endpoint: '/txs/{hash}', connection: 'new' })[0]
+  // Runs every 2 hours, the newest 10 minutes old: 36 in 3 days, run 5 failed.
+  const after = []
+  for (let k = 0; k * 7200 + 600 < 3 * DAY; k++) if (k !== 5) after.push(100 + (k % 50))
+  const p = (q) => Math.round(quantile(after.sort((a, b) => a - b), q) * 10) / 10
+  assert.equal(at('Singapore').window_start, '2026-12-05T13:00:00Z')
+  assert.deepEqual(at('Singapore').p50_24h, { value_ms: p(0.5), runs: 36, failures: 1, not_sent: 0 })
+  assert.deepEqual(at('Singapore').p95_7d, { value_ms: p(0.95), runs: 36, failures: 1, not_sent: 0 })
+  assert.equal(find(s.pooled, { location: 'Singapore', scenario: 'endpoints', connection: 'new' })[0].p95_24h.runs, 36)
+  assert.equal(find(s.sequences, { location: 'Singapore', connection: 'warm' })[0].window_start, '2026-12-05T13:00:00Z')
+  // Ohio keeps its whole windows and carries no window start.
+  assert.equal(at('Ohio').window_start, undefined)
+  assert.deepEqual(at('Ohio'), rowOf(SCHEDULED))
+})
+
+test('a window start with no run after it leaves the row empty; one outside the longest window changes nothing', () => {
+  const now = Date.parse('2026-12-05T13:05:00Z') / 1000
+  const s = build(BOTH, { now, config: STARTED, k6: true })
+  const [row] = find(s.rows, { location: 'Singapore', endpoint: '/txs/{hash}', connection: 'new' })
+  assert.deepEqual(row, { location: 'Singapore', scenario: 'endpoints', endpoint: '/txs/{hash}', connection: 'new', empty: true, window_start: '2026-12-05T13:00:00Z' })
+  assert.doesNotThrow(() => validate(s))
+  // Before since, the entry is not yet in force; past the longest window, no longer.
+  assert.equal(windowStart('Singapore', now - HOUR, STARTED), null)
+  assert.equal(windowStart('Singapore', now + 31 * DAY, STARTED), null)
+  assert.equal(windowStart('Singapore', NOW, STARTED), NOW - 3 * DAY)
+})
+
+test('a window start between the short and the long window clips only the long figure', () => {
+  // 20 days before NOW: the 7-day figures keep their 84 runs, the 30-day p95 keeps 240 of 360.
+  const config = { ...CONFIG, window_starts: [{ since: '2026-11-18T13:00:00Z', locations: ['Ohio'], reason: 'origin added' }] }
+  const walls = Array.from({ length: 360 }, (_, k) => sequence(NOW - k * 7200 - 600, 500 + (k % 50)))
+  const s = build([...SCHEDULED, ...walls], { now: NOW, config, k6: true })
+  assert.doesNotThrow(() => validate(s))
+  const [r] = find(s.rows, { location: 'Ohio', scenario: 'endpoints', endpoint: '/txs/{hash}', connection: 'new' })
+  assert.equal(r.window_start, '2026-11-18T13:00:00Z')
+  assert.equal(r.p50_24h.runs, 84)
+  assert.equal(r.p95_7d.runs, 240)
+  assert.equal(find(s.pooled, { location: 'Ohio', scenario: 'endpoints', connection: 'new' })[0].p95_24h.runs, 84)
+  const [wall] = find(s.sequences, { location: 'Ohio', connection: 'warm' })
+  assert.equal(wall.empty, false)
+  assert.equal(wall.window_start, '2026-11-18T13:00:00Z')
+  assert.equal(wall.p50_24h.runs, 84)
+  assert.equal(wall.p95_7d.runs, 240)
+})
+
+test('the latest window start in force wins, and "all" covers every place', () => {
+  const config = {
+    ...CONFIG,
+    window_starts: [
+      { since: '2026-12-01T00:00:00Z', locations: 'all', reason: 'service changed' },
+      { since: '2026-12-06T00:00:00+02:00', locations: ['Ohio', 'Frankfurt'], reason: 'origin added' },
+    ],
+  }
+  assert.equal(windowStart('Ohio', NOW, config), Date.parse('2026-12-05T22:00:00Z') / 1000)
+  assert.equal(windowStart('Singapore', NOW, config), Date.parse('2026-12-01T00:00:00Z') / 1000)
+})
+
+test('window_starts refuses an entry without a time, known places or a reason', () => {
+  assert.deepEqual(windowStarts({ ...CONFIG, window_starts: [] }), [])
+  // The committed config, whatever entries it holds, is valid.
+  assert.doesNotThrow(() => windowStarts())
+  const bad = (entry) => () => windowStarts({ ...CONFIG, window_starts: [entry] })
+  const ok = { since: '2026-12-05T13:00:00Z', locations: ['Singapore'], reason: 'origin added' }
+  assert.throws(bad({ ...ok, since: 'yesterday' }), /window_starts\[0\]\.since/)
+  assert.throws(bad({ ...ok, since: '2026-12-05T13:00:00' }), /window_starts\[0\]\.since/)
+  assert.throws(bad({ ...ok, locations: ['Tokyo'] }), /window_starts\[0\]\.locations/)
+  assert.throws(bad({ ...ok, locations: [] }), /window_starts\[0\]\.locations/)
+  assert.throws(bad({ ...ok, reason: ' ' }), /window_starts\[0\]\.reason/)
+  assert.throws(() => windowStarts({ ...CONFIG, window_starts: {} }), /must be a list/)
+})
+
+test('a snapshot of the same hour, under 40 minutes old, that read k6 is fresh; an older one, one of the hour before, or one that could not read k6, is not', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'latency-fresh-'))
+  try {
+    assert.equal(fresh(dir, NOW), false)
+    write(snapshotOf(SCHEDULED), dir)
+    assert.equal(fresh(dir, NOW + 20 * 60), true)
+    assert.equal(fresh(dir, NOW + 40 * 60 - 1), true)
+    assert.equal(fresh(dir, NOW + 40 * 60), false)
+    // A snapshot from after `now` (a replay) is not taken as fresh.
+    assert.equal(fresh(dir, NOW - 60), false)
+    write(snapshotOf(SCHEDULED, 'the k6 read failed: HTTP 500'), dir)
+    assert.equal(fresh(dir, NOW + 20 * 60), false)
+    // A :45 snapshot does not stand in for the next hour's :25 run, 39 minutes on;
+    // a :25 snapshot does for the same hour's :45 run.
+    write(build(SCHEDULED, { now: NOW + 45 * 60 + 10, k6: true }), dir)
+    assert.equal(fresh(dir, NOW + HOUR + 25 * 60), false)
+    write(build(SCHEDULED, { now: NOW + 25 * 60 + 10, k6: true }), dir)
+    assert.equal(fresh(dir, NOW + 45 * 60), true)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
   }
 })
 

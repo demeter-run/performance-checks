@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Reads the Grafana Cloud k6 test's runs and writes the snapshot the page
 // reads: latest.json and one file per hour, YYYY/MM/DD/HH.json. Figures and
-// fields: ../README.md and schema.v1.json. The token is read from the
-// environment and only ever sent as the Authorization header. Without
+// fields: ../README.md and schema.v1.json. When latest.json read k6 in the
+// same UTC hour, under 40 minutes ago, nothing is taken. The token is read
+// from the environment and only ever sent as the Authorization header. Without
 // K6_READ_TOKEN nothing is written; when the k6 read still fails after its
 // retries, every row is empty and the snapshot's not_read says why.
 //
 //   K6_READ_TOKEN=… node latency/snapshot/snapshot.mjs --out data/latency
 //   node latency/snapshot/snapshot.mjs --recorded k6.json --now 2026-12-08T13:00:00Z --out DIR
-import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv from 'ajv/dist/2020.js'
@@ -26,6 +27,8 @@ const NOT_SENT = 'latency_not_sent'
 const CONNECTIONS = ['new', 'warm']
 const FIGURES = ['p50_24h', 'p95_7d', 'p95_24h']
 const stamp = (t) => new Date(t * 1000).toISOString().replace(/\.\d+Z$/, 'Z')
+// A snapshot younger than this is not taken again, unless it could not read k6.
+export const FRESH_S = 40 * 60
 
 // Each published figure's window in seconds, from config.json's windows_d
 // (the figures keep the names of schema version 1); `longest` bounds the
@@ -41,6 +44,48 @@ export function windows(config = CONFIG) {
 
 // The places, in the order config.json's k6 zone map gives them.
 export const places = (config = CONFIG) => [...new Set(Object.values(config.k6?.load_zones || {}))]
+
+// config.json's window_starts, checked: each entry starts the windows of its
+// locations (a list of places, or "all") at `since`, for a change that makes
+// earlier runs describe a different service.
+export function windowStarts(config = CONFIG) {
+  const list = config.window_starts ?? []
+  if (!Array.isArray(list)) throw new Error('config.json: window_starts must be a list')
+  const known = places(config)
+  return list.map((e, i) => {
+    const at = `config.json: window_starts[${i}]`
+    const since = typeof e?.since === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(e.since) ? Date.parse(e.since) / 1000 : NaN
+    if (!Number.isFinite(since)) throw new Error(`${at}.since must be an RFC 3339 time in whole seconds`)
+    if (e.locations !== 'all' && !(Array.isArray(e.locations) && e.locations.length && e.locations.every((l) => known.includes(l)))) {
+      throw new Error(`${at}.locations must be "all" or a list of the places the k6 zone map names`)
+    }
+    if (typeof e.reason !== 'string' || !e.reason.trim()) throw new Error(`${at}.reason must say why`)
+    return { since, locations: e.locations }
+  })
+}
+
+// Where a location's windows start at `now`: the latest window start in force
+// for it that falls inside the longest window, or null when none does.
+export function windowStart(location, now, config = CONFIG) {
+  const from = now - windows(config).longest
+  const starts = windowStarts(config)
+    .filter((e) => (e.locations === 'all' || e.locations.includes(location)) && e.since > from && e.since <= now)
+    .map((e) => e.since)
+  return starts.length ? Math.max(...starts) : null
+}
+
+// Whether the snapshot in `out` read k6, is under FRESH_S old at `now` and
+// falls in the same UTC hour, so that taking another adds nothing. The hour
+// test keeps a :45 snapshot from standing in for the next hour's :25.
+export function fresh(out, now) {
+  const file = join(out, 'latest.json')
+  if (!existsSync(file)) return false
+  const last = read(file)
+  const generated = Date.parse(last.generated) / 1000
+  const age = now - generated
+  const sameHour = Math.floor(generated / 3600) === Math.floor(now / 3600)
+  return age >= 0 && age < FRESH_S && sameHour && Array.isArray(last.not_read) && !last.not_read.length
+}
 
 const K6_API = 'https://api.k6.io'
 // k6 cloud answers aggregates of a run, not its samples, and counts no trend.
@@ -176,10 +221,13 @@ function figure(list, now, window, q, requests) {
 }
 
 // A row's figures come from one script and one table, those of its newest
-// run: a changed script or table is a changed figure, never mixed in.
-function row(keys, list, now, win, shape) {
-  const recent = list.filter((r) => r.t > now - win.longest && r.t <= now)
-  if (!recent.length) return { ...keys, empty: true }
+// run: a changed script or table is a changed figure, never mixed in. With a
+// window start, every figure counts only the runs after it.
+function row(keys, list, now, win, start, shape) {
+  const from = Math.max(now - win.longest, start ?? -Infinity)
+  const recent = list.filter((r) => r.t > from && r.t <= now)
+  const started = start === null ? {} : { window_start: stamp(start) }
+  if (!recent.length) return { ...keys, empty: true, ...started }
   const { script, table } = recent.reduce((a, r) => (r.t > a.t ? r : a)).labels
   const runs = recent.filter((r) => r.labels.script === script && r.labels.table === table)
   const requests = shape !== 'sequence'
@@ -187,7 +235,7 @@ function row(keys, list, now, win, shape) {
     shape === 'pooled'
       ? { p95_24h: figure(runs, now, win.p95_24h, 0.95, requests) }
       : { p50_24h: figure(runs, now, win.p50_24h, 0.5, requests), p95_7d: figure(runs, now, win.p95_7d, 0.95, requests) }
-  return { ...keys, empty: false, ...figures, script, table }
+  return { ...keys, empty: false, ...started, ...figures, script, table }
 }
 
 // `k6` is true when the k6 test was read, otherwise why it was not.
@@ -210,17 +258,18 @@ export function build(samples, { now, config = CONFIG, k6 = 'the snapshot ran wi
   const pooled = []
   const sequences = []
   for (const location of locations) {
+    const start = windowStart(location, now, config)
     for (const connection of CONNECTIONS) {
       for (const endpoint of REQUESTS.endpoints) {
-        rows.push(row({ location, scenario: 'endpoints', endpoint, connection }, get('request', location, 'endpoints', '', endpoint, connection), now, win))
+        rows.push(row({ location, scenario: 'endpoints', endpoint, connection }, get('request', location, 'endpoints', '', endpoint, connection), now, win, start))
       }
       REQUESTS.wallet.forEach((endpoint, i) => {
-        rows.push(row({ location, scenario: 'wallet', step: i + 1, endpoint, connection }, get('request', location, 'wallet', String(i + 1), endpoint, connection), now, win))
+        rows.push(row({ location, scenario: 'wallet', step: i + 1, endpoint, connection }, get('request', location, 'wallet', String(i + 1), endpoint, connection), now, win, start))
       })
       for (const scenario of ['endpoints', 'wallet']) {
-        pooled.push(row({ location, scenario, connection }, get('pooled', location, scenario, connection), now, win, 'pooled'))
+        pooled.push(row({ location, scenario, connection }, get('pooled', location, scenario, connection), now, win, start, 'pooled'))
       }
-      sequences.push(row({ location, connection }, get('sequence', location, connection), now, win, 'sequence'))
+      sequences.push(row({ location, connection }, get('sequence', location, connection), now, win, start, 'sequence'))
     }
   }
   return {
@@ -274,6 +323,10 @@ async function main() {
   if (!Number.isFinite(now)) throw new Error(`--now ${opts.now} is not a time`)
   const token = process.env.K6_READ_TOKEN
   if (!opts.recorded && !token) throw new Error('K6_READ_TOKEN is not set: the k6 test that measures every figure was not read, so no snapshot was written')
+  if (fresh(opts.out, now)) {
+    console.log(`latest.json is from this hour and under ${FRESH_S / 60} minutes old: no snapshot taken`)
+    return
+  }
   const k6 = opts.recorded ? recorded(opts.recorded) : await readK6({ token, now })
   if (k6.why) console.error(`snapshot: ${k6.why}`)
   const snapshot = validate(build(k6.samples || [], { now, k6: k6.why ?? true }))
