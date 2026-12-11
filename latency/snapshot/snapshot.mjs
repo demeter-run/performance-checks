@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Reads the Grafana Cloud k6 test's runs and writes the snapshot the page
 // reads: latest.json and one file per hour, YYYY/MM/DD/HH.json. Figures and
-// fields: ../README.md and schema.v1.json. When latest.json is under 40
-// minutes old and read k6, nothing is taken. The token is read from the
+// fields: ../README.md and schema.v1.json. When latest.json read k6 in the
+// same UTC hour, under 40 minutes ago, nothing is taken. The token is read from the
 // environment and only ever sent as the Authorization header. Without
 // K6_READ_TOKEN nothing is written; when the k6 read still fails after its
 // retries, every row is empty and the snapshot's not_read says why.
@@ -74,14 +74,17 @@ export function windowStart(location, now, config = CONFIG) {
   return starts.length ? Math.max(...starts) : null
 }
 
-// Whether the snapshot in `out` is under FRESH_S old at `now` and read k6, so
-// that taking another adds nothing.
+// Whether the snapshot in `out` read k6, is under FRESH_S old at `now` and
+// falls in the same UTC hour, so that taking another adds nothing. The hour
+// test keeps a :45 snapshot from standing in for the next hour's :25.
 export function fresh(out, now) {
   const file = join(out, 'latest.json')
   if (!existsSync(file)) return false
   const last = read(file)
-  const age = now - Date.parse(last.generated) / 1000
-  return age >= 0 && age < FRESH_S && Array.isArray(last.not_read) && !last.not_read.length
+  const generated = Date.parse(last.generated) / 1000
+  const age = now - generated
+  const sameHour = Math.floor(generated / 3600) === Math.floor(now / 3600)
+  return age >= 0 && age < FRESH_S && sameHour && Array.isArray(last.not_read) && !last.not_read.length
 }
 
 const K6_API = 'https://api.k6.io'
@@ -321,7 +324,7 @@ async function main() {
   const token = process.env.K6_READ_TOKEN
   if (!opts.recorded && !token) throw new Error('K6_READ_TOKEN is not set: the k6 test that measures every figure was not read, so no snapshot was written')
   if (fresh(opts.out, now)) {
-    console.log(`latest.json is under ${FRESH_S / 60} minutes old: no snapshot taken`)
+    console.log(`latest.json is from this hour and under ${FRESH_S / 60} minutes old: no snapshot taken`)
     return
   }
   const k6 = opts.recorded ? recorded(opts.recorded) : await readK6({ token, now })
