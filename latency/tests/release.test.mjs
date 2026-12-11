@@ -44,9 +44,12 @@ test('publish commits the snapshot to the data branch only, once per change', ()
     assert.deepEqual(files.sort(), ['data/latency/2026/12/08/13.json', 'data/latency/latest.json'])
     assert.equal(s.git(s.remote, 'rev-list', '--count', 'main'), '1')
 
-    const again = s.run('latency/snapshot/publish.sh', '--recorded', s.recorded, '--now', '2026-12-08T13:00:00Z')
+    // Under 40 minutes after the last snapshot, the second run takes none.
+    const again = s.run('latency/snapshot/publish.sh', '--recorded', s.recorded, '--now', '2026-12-08T13:39:00Z')
     assert.equal(again.status, 0, again.stderr)
+    assert.match(again.stdout, /under 40 minutes old: no snapshot taken/)
     assert.match(again.stdout, /nothing changed/)
+    assert.equal(s.git(s.remote, 'rev-list', '--count', 'data'), '1')
 
     const next = s.run('latency/snapshot/publish.sh', '--recorded', s.recorded, '--now', '2026-12-08T14:00:00Z')
     assert.equal(next.status, 0, next.stderr)

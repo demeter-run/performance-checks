@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Takes the hourly latency snapshot and commits it to the data branch, which
-# holds only data/: main takes reviewed changes only. Run from a clone whose
+# holds only data/: main takes reviewed changes only. When the branch's
+# latest.json is under 40 minutes old and read k6, it commits nothing. Run from a clone whose
 # origin it may push to, with K6_READ_TOKEN set: without it nothing is read
 # and nothing is published.
 #

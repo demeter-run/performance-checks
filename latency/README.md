@@ -287,6 +287,38 @@ still fails (those errors persisting, or a refused query), every row of that
 hour's snapshot is empty and its `not_read` says why, naming both
 connection kinds.
 
+The workflow is scheduled twice an hour, at 25 and 45 minutes past, after
+the test's runs have ended, because a scheduled workflow can be dropped. A
+run takes no snapshot when the newest `latest.json` is under 40 minutes old
+and read the k6 test, so the second only stands in for a first that did not
+run or could not read k6. A snapshot taken by hand follows the same rule.
+
+### When the windows start later
+
+With windows this long, a change in the service measured takes a week to
+show in a p50 and a month in a p95: the runs from before it dominate. When
+a change makes the earlier runs of some places describe a different
+service, `window_starts` in `snapshot/config.json` starts their windows at
+the change:
+
+```json
+"window_starts": [
+  { "since": "2026-01-31T12:00:00Z", "locations": ["Frankfurt"], "reason": "origin added" }
+]
+```
+
+`locations` is a list of the places the k6 zone map names, or `"all"`.
+While `since` falls inside the longest window, every figure of those places
+counts only the runs after it, and their rows carry it as `window_start`.
+The run counts say how many runs are left: a figure with fewer runs than it
+wants still publishes, with its count, and a place with none yet is empty.
+A later entry for the same place replaces an earlier one, and an entry older
+than the longest window no longer changes anything.
+
+It is for a change in what is measured, never to leave out a bad day. Each
+entry gives a short, generic reason and arrives as a reviewed change, so the
+repository's history keeps every one, removed ones included.
+
 ## Versions
 
 `check.js` states its `VERSION`. When a change to the script, the requests

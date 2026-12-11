@@ -1,6 +1,7 @@
 {
   "target": "demeter",
   "windows_d": { "p50_24h": 7, "p95_7d": 30, "p95_24h": 7 },
+  "window_starts": [],
   "k6": {
     "stack_id": 1265911,
     "load_test": 1483514,
