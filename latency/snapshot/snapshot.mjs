@@ -2,8 +2,8 @@
 // Reads the Grafana Cloud k6 test's runs and writes the snapshot the page
 // reads: latest.json and one file per hour, YYYY/MM/DD/HH.json. Figures and
 // fields: ../README.md and schema.v1.json. When latest.json read k6 in the
-// same UTC hour, under 40 minutes ago, nothing is taken. The token is read from the
-// environment and only ever sent as the Authorization header. Without
+// same UTC hour, under 40 minutes ago, nothing is taken. The token is read
+// from the environment and only ever sent as the Authorization header. Without
 // K6_READ_TOKEN nothing is written; when the k6 read still fails after its
 // retries, every row is empty and the snapshot's not_read says why.
 //

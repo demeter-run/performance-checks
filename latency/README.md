@@ -291,7 +291,8 @@ The workflow is scheduled twice an hour, at 25 and 45 minutes past, after
 the test's runs have ended, because a scheduled workflow can be dropped. A
 run takes no snapshot when the newest `latest.json` is from the same UTC
 hour, under 40 minutes old, and read the k6 test, so the second only stands
-in for a first that did not run or could not read k6. A snapshot taken by hand follows the same rule.
+in for a first that did not run or could not read k6. A snapshot taken by
+hand follows the same rule.
 
 ### When the windows start later
 
