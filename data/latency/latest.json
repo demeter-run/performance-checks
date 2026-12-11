@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-10T07:33:36Z",
+ "generated": "2026-12-11T01:27:17Z",
  "target": "demeter",
  "source": "Grafana Synthetic Monitoring scripted checks (new connections) and a Grafana Cloud k6 test (warm connections), both running latency/check.js",
  "not_read": [],
@@ -12,14 +12,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 58.5,
-    "runs": 100,
+    "value_ms": 62.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 95.1,
-    "runs": 131,
+    "value_ms": 100.6,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -33,14 +33,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 59.2,
-    "runs": 100,
+    "value_ms": 58.3,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.1,
-    "runs": 131,
+    "value_ms": 88.8,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -54,14 +54,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 57.3,
-    "runs": 100,
+    "value_ms": 59.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 99.3,
-    "runs": 131,
+    "value_ms": 100.6,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -75,14 +75,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 88.3,
-    "runs": 100,
+    "value_ms": 85.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 473.5,
-    "runs": 131,
+    "value_ms": 341.2,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -96,14 +96,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 102,
-    "runs": 100,
+    "value_ms": 105.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 197.9,
-    "runs": 131,
+    "value_ms": 176.2,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -117,14 +117,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 73.5,
-    "runs": 100,
+    "value_ms": 76.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 152.8,
-    "runs": 131,
+    "value_ms": 155.4,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -138,14 +138,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 57.7,
-    "runs": 100,
+    "value_ms": 56.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 87,
-    "runs": 131,
+    "value_ms": 87.5,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -159,14 +159,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 79.8,
-    "runs": 100,
+    "value_ms": 74.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 139,
-    "runs": 131,
+    "value_ms": 141,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -180,14 +180,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 376.4,
-    "runs": 100,
+    "value_ms": 401.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1400.9,
-    "runs": 131,
+    "value_ms": 1105.8,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -201,14 +201,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 61.1,
-    "runs": 100,
+    "value_ms": 63.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.9,
-    "runs": 131,
+    "value_ms": 102,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -222,14 +222,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 56.9,
-    "runs": 100,
+    "value_ms": 55.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 293.1,
-    "runs": 131,
+    "value_ms": 214.1,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -243,14 +243,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 55.6,
-    "runs": 100,
+    "value_ms": 56.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 93.2,
-    "runs": 131,
+    "value_ms": 98.1,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -264,14 +264,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54,
-    "runs": 100,
+    "value_ms": 53.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 85.8,
-    "runs": 131,
+    "value_ms": 82.3,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -285,14 +285,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 84.4,
-    "runs": 100,
+    "value_ms": 82.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 181,
-    "runs": 131,
+    "value_ms": 174.5,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -307,14 +307,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 59.1,
-    "runs": 100,
+    "value_ms": 58.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.1,
-    "runs": 131,
+    "value_ms": 85.5,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -329,14 +329,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 96.4,
-    "runs": 100,
+    "value_ms": 98.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 124.8,
-    "runs": 131,
+    "value_ms": 125.2,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -351,14 +351,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 74.2,
-    "runs": 100,
+    "value_ms": 73.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 138.1,
-    "runs": 131,
+    "value_ms": 124.9,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -373,14 +373,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 62.8,
-    "runs": 100,
+    "value_ms": 58.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 119.1,
-    "runs": 131,
+    "value_ms": 122.3,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -395,14 +395,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 56.9,
-    "runs": 100,
+    "value_ms": 55.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 88.1,
-    "runs": 131,
+    "value_ms": 88.2,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -417,14 +417,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 55.4,
-    "runs": 100,
+    "value_ms": 52.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 92.7,
-    "runs": 131,
+    "value_ms": 87.5,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -439,14 +439,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.9,
-    "runs": 100,
+    "value_ms": 52.3,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 192.8,
-    "runs": 131,
+    "value_ms": 105.5,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -461,14 +461,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 57.9,
-    "runs": 100,
+    "value_ms": 56.2,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 104.9,
-    "runs": 131,
+    "value_ms": 96.5,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -483,14 +483,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 68.8,
-    "runs": 100,
+    "value_ms": 62.2,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 109.9,
-    "runs": 131,
+    "value_ms": 109.2,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -505,14 +505,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 77.2,
-    "runs": 100,
+    "value_ms": 81.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 125.6,
-    "runs": 131,
+    "value_ms": 124.6,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -527,14 +527,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.2,
-    "runs": 100,
+    "value_ms": 51.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 92.6,
-    "runs": 131,
+    "value_ms": 89.7,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -549,14 +549,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 59.1,
-    "runs": 100,
+    "value_ms": 55.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 105,
-    "runs": 131,
+    "value_ms": 104.2,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -571,14 +571,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.5,
-    "runs": 100,
+    "value_ms": 51.3,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 87.3,
-    "runs": 131,
+    "value_ms": 91.6,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -593,14 +593,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.3,
-    "runs": 100,
+    "value_ms": 53.2,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 87.5,
-    "runs": 131,
+    "value_ms": 89.6,
+    "runs": 202,
     "failures": 0,
     "not_sent": 0
    },
@@ -614,14 +614,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 37,
-    "runs": 21,
+    "value_ms": 43.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 77,
-    "runs": 21,
+    "value_ms": 78.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -635,14 +635,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41.1,
-    "runs": 21,
+    "value_ms": 44.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 75.8,
-    "runs": 21,
+    "value_ms": 80,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -656,14 +656,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41,
-    "runs": 21,
+    "value_ms": 40.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 64.9,
-    "runs": 21,
+    "value_ms": 66.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -677,14 +677,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 67.7,
-    "runs": 21,
+    "value_ms": 66.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 109.4,
-    "runs": 21,
+    "value_ms": 186.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -698,14 +698,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 64.7,
-    "runs": 21,
+    "value_ms": 59.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 99.5,
-    "runs": 21,
+    "value_ms": 111,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -719,14 +719,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47.7,
-    "runs": 21,
+    "value_ms": 47.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 91.5,
-    "runs": 21,
+    "value_ms": 95.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -740,14 +740,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 36.3,
-    "runs": 21,
+    "value_ms": 35.5,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.1,
-    "runs": 21,
+    "value_ms": 60.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -761,14 +761,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.1,
-    "runs": 21,
+    "value_ms": 52.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 81.1,
-    "runs": 21,
+    "value_ms": 78,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -782,14 +782,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 428.4,
-    "runs": 21,
+    "value_ms": 378.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1096.1,
-    "runs": 21,
+    "value_ms": 690.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -803,14 +803,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 42.1,
-    "runs": 21,
+    "value_ms": 42.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 70.5,
-    "runs": 21,
+    "value_ms": 74.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -824,14 +824,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 36.7,
-    "runs": 21,
+    "value_ms": 33.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 113.3,
-    "runs": 21,
+    "value_ms": 68.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -845,14 +845,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 34.8,
-    "runs": 21,
+    "value_ms": 33,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 47.6,
-    "runs": 21,
+    "value_ms": 63.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -866,14 +866,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 36.6,
-    "runs": 21,
+    "value_ms": 33.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 56.5,
-    "runs": 21,
+    "value_ms": 61.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -887,14 +887,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 53.6,
-    "runs": 21,
+    "value_ms": 41.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 117.8,
-    "runs": 21,
+    "value_ms": 116.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -917,14 +917,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 84.5,
-    "runs": 21,
+    "value_ms": 73.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 104.2,
-    "runs": 21,
+    "value_ms": 108.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -939,14 +939,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 60.9,
-    "runs": 21,
+    "value_ms": 59.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 116.7,
-    "runs": 21,
+    "value_ms": 99.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -961,14 +961,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41.5,
-    "runs": 21,
+    "value_ms": 48.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.4,
-    "runs": 21,
+    "value_ms": 83.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -983,14 +983,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 43.5,
-    "runs": 21,
+    "value_ms": 37,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 75.3,
-    "runs": 21,
+    "value_ms": 76.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1005,14 +1005,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 37.1,
-    "runs": 21,
+    "value_ms": 37.5,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 53.9,
-    "runs": 21,
+    "value_ms": 58.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1027,14 +1027,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 35.1,
-    "runs": 21,
+    "value_ms": 34.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 58.6,
-    "runs": 21,
+    "value_ms": 60,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1049,14 +1049,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 43.3,
-    "runs": 21,
+    "value_ms": 36.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.2,
-    "runs": 21,
+    "value_ms": 59.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1071,14 +1071,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 39.6,
-    "runs": 21,
+    "value_ms": 49.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.4,
-    "runs": 21,
+    "value_ms": 103.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1093,14 +1093,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.2,
-    "runs": 21,
+    "value_ms": 41.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 118.6,
-    "runs": 21,
+    "value_ms": 101.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1115,14 +1115,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 34.8,
-    "runs": 21,
+    "value_ms": 32,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 76.8,
-    "runs": 21,
+    "value_ms": 58.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1137,14 +1137,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 35.5,
-    "runs": 21,
+    "value_ms": 34.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.1,
-    "runs": 21,
+    "value_ms": 73.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1159,14 +1159,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 35.2,
-    "runs": 21,
+    "value_ms": 32.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 80,
-    "runs": 21,
+    "value_ms": 62.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1181,14 +1181,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 34.6,
-    "runs": 21,
+    "value_ms": 34.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 60.7,
-    "runs": 21,
+    "value_ms": 62,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1199,521 +1199,6 @@
    "location": "NorthVirginia",
    "scenario": "endpoints",
    "endpoint": "/epochs/latest",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.6,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 89.8,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/accounts/{stake_address}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.2,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 97.5,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/accounts/{stake_address}/addresses/assets",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 67.8,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 89.7,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/accounts/{stake_address}/rewards",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 94.1,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 362.8,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/accounts/{stake_address}/transactions",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 110.5,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 230.5,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/accounts/{stake_address}/withdrawals",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 77.3,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 192.7,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/addresses/{address}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 70.7,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 107.9,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/assets/{asset}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 99.1,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 163,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/epochs/{number}/blocks/{pool_id}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 412.3,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 2169,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/pools/{pool_id}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 71.3,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 121.5,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/pools/{pool_id}/metadata",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.2,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 323.6,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/txs/{hash}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.6,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 97.6,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/txs/{hash}/metadata",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 63.3,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 84.6,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "endpoint": "/txs/{hash}/utxos",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 97.6,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 212.9,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 1,
-   "endpoint": "/blocks/latest",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 66.9,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 93.6,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 2,
-   "endpoint": "/epochs/latest/parameters",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 116.8,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 140.9,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 3,
-   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 87.5,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 158.4,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 4,
-   "endpoint": "/addresses/{address}/utxos",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 69,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 132.8,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 5,
-   "endpoint": "/addresses/{address}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.8,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 89.3,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 6,
-   "endpoint": "/accounts/{stake_address}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.3,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 82.7,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 7,
-   "endpoint": "/pools/{pool_id}/metadata",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 65.2,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 223.7,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 8,
-   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 68.1,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 107.7,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 9,
-   "endpoint": "/assets/{asset}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 73.6,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 134.2,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 10,
-   "endpoint": "/assets/{asset}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 93.7,
-    "runs": 96,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 140.8,
-    "runs": 127,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "step": 11,
-   "endpoint": "/txs/{hash}",
    "connection": "new",
    "empty": false,
    "p50_24h": {
@@ -1723,8 +1208,523 @@
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 85.4,
-    "runs": 127,
+    "value_ms": 88.9,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 68,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 95,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 66.4,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 88.9,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 95.2,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 316.3,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 114.5,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 217.9,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 85.9,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 153.8,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 70.2,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 98,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 97.5,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 140.4,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 423.7,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 1728.1,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 71,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 107.5,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 66.1,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 99.5,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 68.1,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 96.4,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 65.9,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 85.6,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 86.1,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 214.6,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 67.6,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 94.2,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 116.5,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 141.5,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 90.3,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 159.1,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 71.7,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 139,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 67.2,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 97.6,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 64.9,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 83.1,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 68.1,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 163.8,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 69.4,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 107.1,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 80.2,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 129.2,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 102.4,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 141,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 64.8,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 88.8,
+    "runs": 200,
     "failures": 0,
     "not_sent": 0
    },
@@ -1739,14 +1739,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 70.6,
-    "runs": 96,
+    "value_ms": 69.1,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 108.8,
-    "runs": 127,
+    "value_ms": 106.5,
+    "runs": 200,
     "failures": 0,
     "not_sent": 0
    },
@@ -1761,14 +1761,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 64.1,
-    "runs": 96,
+    "value_ms": 65.8,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 92.2,
-    "runs": 127,
+    "value_ms": 93.8,
+    "runs": 200,
     "failures": 0,
     "not_sent": 0
    },
@@ -1783,14 +1783,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 62.9,
-    "runs": 96,
+    "value_ms": 65,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 85,
-    "runs": 127,
+    "value_ms": 84.6,
+    "runs": 200,
     "failures": 0,
     "not_sent": 0
    },
@@ -1804,14 +1804,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.7,
-    "runs": 21,
+    "value_ms": 51.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 76.8,
-    "runs": 21,
+    "value_ms": 78.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1825,14 +1825,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 49.2,
-    "runs": 21,
+    "value_ms": 52.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 60.7,
-    "runs": 21,
+    "value_ms": 69.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1846,14 +1846,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 56.7,
-    "runs": 21,
+    "value_ms": 51.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 68.2,
-    "runs": 21,
+    "value_ms": 66.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1867,14 +1867,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 73.9,
-    "runs": 21,
+    "value_ms": 76.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 260.1,
-    "runs": 21,
+    "value_ms": 157.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1888,14 +1888,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 78.5,
-    "runs": 21,
+    "value_ms": 83.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 131,
-    "runs": 21,
+    "value_ms": 131.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1909,14 +1909,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 58.9,
-    "runs": 21,
+    "value_ms": 57,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 103.3,
-    "runs": 21,
+    "value_ms": 103.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1930,14 +1930,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47,
-    "runs": 21,
+    "value_ms": 47.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 64.6,
-    "runs": 21,
+    "value_ms": 83.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1951,14 +1951,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.3,
-    "runs": 21,
+    "value_ms": 48.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 75.6,
-    "runs": 21,
+    "value_ms": 89.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1972,14 +1972,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 415.4,
-    "runs": 21,
+    "value_ms": 385.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 638,
-    "runs": 21,
+    "value_ms": 713,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -1993,14 +1993,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.3,
-    "runs": 21,
+    "value_ms": 50.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 66,
-    "runs": 21,
+    "value_ms": 66.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2014,14 +2014,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 42.2,
-    "runs": 21,
+    "value_ms": 38.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 58.8,
-    "runs": 21,
+    "value_ms": 79.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2035,14 +2035,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 48.2,
-    "runs": 21,
+    "value_ms": 39.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 60.5,
-    "runs": 21,
+    "value_ms": 72.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2056,14 +2056,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 46.8,
-    "runs": 21,
+    "value_ms": 42.5,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 67.9,
-    "runs": 21,
+    "value_ms": 70.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2077,14 +2077,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 53.4,
-    "runs": 21,
+    "value_ms": 59.5,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 112.8,
-    "runs": 21,
+    "value_ms": 118.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2107,14 +2107,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 96,
-    "runs": 21,
+    "value_ms": 102.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 117.5,
-    "runs": 21,
+    "value_ms": 119.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2129,14 +2129,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 67.1,
-    "runs": 21,
+    "value_ms": 70.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 82.8,
-    "runs": 21,
+    "value_ms": 102.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2151,14 +2151,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 57.6,
-    "runs": 21,
+    "value_ms": 56.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.6,
-    "runs": 21,
+    "value_ms": 85.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2173,14 +2173,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51.3,
-    "runs": 21,
+    "value_ms": 53.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 71.3,
-    "runs": 21,
+    "value_ms": 71.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2195,14 +2195,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47.4,
-    "runs": 21,
+    "value_ms": 45.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.3,
-    "runs": 21,
+    "value_ms": 71.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2217,14 +2217,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 48.9,
-    "runs": 21,
+    "value_ms": 43.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.7,
-    "runs": 21,
+    "value_ms": 70.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2239,14 +2239,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 44.1,
-    "runs": 21,
+    "value_ms": 44.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 61.4,
-    "runs": 21,
+    "value_ms": 68.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2261,14 +2261,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 42.8,
-    "runs": 21,
+    "value_ms": 44.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 101.6,
-    "runs": 21,
+    "value_ms": 88,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2283,14 +2283,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 45.4,
-    "runs": 21,
+    "value_ms": 52.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 60.7,
-    "runs": 21,
+    "value_ms": 72.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2305,14 +2305,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 48,
-    "runs": 21,
+    "value_ms": 40.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 81.4,
-    "runs": 21,
+    "value_ms": 86,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2327,14 +2327,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 44.6,
-    "runs": 21,
+    "value_ms": 44.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.7,
-    "runs": 21,
+    "value_ms": 68.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2349,14 +2349,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 38.8,
-    "runs": 21,
+    "value_ms": 44.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.8,
-    "runs": 21,
+    "value_ms": 61,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2371,14 +2371,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41.6,
-    "runs": 21,
+    "value_ms": 41.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 58.2,
-    "runs": 21,
+    "value_ms": 58.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -2392,14 +2392,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51.7,
-    "runs": 102,
+    "value_ms": 44.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 97.9,
-    "runs": 133,
+    "value_ms": 92.9,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2413,14 +2413,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.7,
-    "runs": 102,
+    "value_ms": 44.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 93.1,
-    "runs": 133,
+    "value_ms": 86.9,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2434,14 +2434,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.4,
-    "runs": 102,
+    "value_ms": 46,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 101.5,
-    "runs": 133,
+    "value_ms": 92.4,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2455,14 +2455,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 53.1,
-    "runs": 102,
+    "value_ms": 45.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 122.9,
-    "runs": 133,
+    "value_ms": 112.4,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2476,14 +2476,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 74.9,
-    "runs": 102,
+    "value_ms": 64.3,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 130.9,
-    "runs": 133,
+    "value_ms": 128.2,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2497,14 +2497,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 67.3,
-    "runs": 102,
+    "value_ms": 53.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 127.9,
-    "runs": 133,
+    "value_ms": 112.9,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2518,14 +2518,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.4,
-    "runs": 102,
+    "value_ms": 42.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 94,
-    "runs": 133,
+    "value_ms": 92.6,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2539,14 +2539,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.9,
-    "runs": 102,
+    "value_ms": 43.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 108.3,
-    "runs": 133,
+    "value_ms": 99.6,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2560,14 +2560,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 374.6,
-    "runs": 102,
+    "value_ms": 358.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 628.6,
-    "runs": 133,
+    "value_ms": 624.9,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2581,14 +2581,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51,
-    "runs": 102,
+    "value_ms": 43.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 85.5,
-    "runs": 133,
+    "value_ms": 81.1,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2602,14 +2602,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 48.4,
-    "runs": 102,
+    "value_ms": 42.7,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 116.2,
-    "runs": 133,
+    "value_ms": 98.3,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2623,14 +2623,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52,
-    "runs": 102,
+    "value_ms": 41.2,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 84.3,
-    "runs": 133,
+    "value_ms": 83.7,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2644,14 +2644,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47.2,
-    "runs": 102,
+    "value_ms": 43.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 101.8,
-    "runs": 133,
+    "value_ms": 92.3,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2665,14 +2665,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 53.8,
-    "runs": 102,
+    "value_ms": 52.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.1,
-    "runs": 133,
+    "value_ms": 103.2,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2687,14 +2687,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.6,
-    "runs": 102,
+    "value_ms": 46,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 103,
-    "runs": 133,
+    "value_ms": 89.5,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2709,14 +2709,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 57,
-    "runs": 102,
+    "value_ms": 48.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 104.2,
-    "runs": 133,
+    "value_ms": 97.4,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2731,14 +2731,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 62.7,
-    "runs": 102,
+    "value_ms": 60.7,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 157.3,
-    "runs": 133,
+    "value_ms": 144.1,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2753,14 +2753,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.7,
-    "runs": 102,
+    "value_ms": 45.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 91.6,
-    "runs": 133,
+    "value_ms": 90.1,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2775,14 +2775,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 48.5,
-    "runs": 102,
+    "value_ms": 44.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 92.8,
-    "runs": 133,
+    "value_ms": 87.1,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2797,14 +2797,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.3,
-    "runs": 102,
+    "value_ms": 43.7,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.6,
-    "runs": 133,
+    "value_ms": 94.7,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2819,14 +2819,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47.6,
-    "runs": 102,
+    "value_ms": 42.2,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 197.2,
-    "runs": 133,
+    "value_ms": 130.6,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2841,14 +2841,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50,
-    "runs": 102,
+    "value_ms": 45.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 88.7,
-    "runs": 133,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2863,14 +2863,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 53.4,
-    "runs": 102,
+    "value_ms": 47.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 95.7,
-    "runs": 133,
+    "value_ms": 94.6,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2885,14 +2885,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.8,
-    "runs": 102,
+    "value_ms": 45.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 128.3,
-    "runs": 133,
+    "value_ms": 106.9,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2907,14 +2907,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 46.5,
-    "runs": 102,
+    "value_ms": 41.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 92.3,
-    "runs": 133,
+    "value_ms": 90.4,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2929,14 +2929,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51,
-    "runs": 102,
+    "value_ms": 48.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 105.3,
-    "runs": 133,
+    "value_ms": 99.7,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2951,14 +2951,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 46.2,
-    "runs": 102,
+    "value_ms": 43,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 87,
-    "runs": 133,
+    "value_ms": 83.8,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2973,14 +2973,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 49.3,
-    "runs": 102,
+    "value_ms": 44,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 88.6,
-    "runs": 133,
+    "value_ms": 88.4,
+    "runs": 205,
     "failures": 0,
     "not_sent": 0
    },
@@ -2994,14 +2994,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 30.7,
-    "runs": 21,
+    "value_ms": 22.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.9,
-    "runs": 21,
+    "value_ms": 63.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3015,14 +3015,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 21.5,
-    "runs": 21,
+    "value_ms": 24.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.8,
-    "runs": 21,
+    "value_ms": 63.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3036,14 +3036,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 30.9,
-    "runs": 21,
+    "value_ms": 29.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 53.8,
-    "runs": 21,
+    "value_ms": 49.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3058,13 +3058,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 28.6,
-    "runs": 21,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 87.3,
-    "runs": 21,
+    "value_ms": 65.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3078,14 +3078,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 49.8,
-    "runs": 21,
+    "value_ms": 40.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 71,
-    "runs": 21,
+    "value_ms": 72.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3099,14 +3099,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 40.5,
-    "runs": 21,
+    "value_ms": 33.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 85.1,
-    "runs": 21,
+    "value_ms": 84.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3120,14 +3120,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 30.2,
-    "runs": 21,
+    "value_ms": 22.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 98.3,
-    "runs": 21,
+    "value_ms": 72.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3141,14 +3141,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 25.8,
-    "runs": 21,
+    "value_ms": 18.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 83.4,
-    "runs": 21,
+    "value_ms": 56.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3162,14 +3162,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 319.6,
-    "runs": 21,
+    "value_ms": 319.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 565,
-    "runs": 21,
+    "value_ms": 566.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3183,14 +3183,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 25.3,
-    "runs": 21,
+    "value_ms": 19.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 57.9,
-    "runs": 21,
+    "value_ms": 48.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3204,14 +3204,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 23.3,
-    "runs": 21,
+    "value_ms": 16.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 46.5,
-    "runs": 21,
+    "value_ms": 50.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3225,14 +3225,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 22.9,
-    "runs": 21,
+    "value_ms": 17.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 61,
-    "runs": 21,
+    "value_ms": 60.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3246,14 +3246,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 16.1,
-    "runs": 21,
+    "value_ms": 14.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 25.8,
-    "runs": 21,
+    "value_ms": 35.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3267,14 +3267,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 21.3,
-    "runs": 21,
+    "value_ms": 23.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 57.7,
-    "runs": 21,
+    "value_ms": 58.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3297,14 +3297,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 39,
-    "runs": 21,
+    "value_ms": 30.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.9,
-    "runs": 21,
+    "value_ms": 80.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3319,14 +3319,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 38.4,
-    "runs": 21,
+    "value_ms": 33.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 90.3,
-    "runs": 21,
+    "value_ms": 83.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3341,14 +3341,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 34.8,
-    "runs": 21,
+    "value_ms": 30.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 103.5,
-    "runs": 21,
+    "value_ms": 88.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3363,14 +3363,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 24.8,
-    "runs": 21,
+    "value_ms": 24.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 68.7,
-    "runs": 21,
+    "value_ms": 61.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3385,14 +3385,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 26.6,
-    "runs": 21,
+    "value_ms": 26.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.4,
-    "runs": 21,
+    "value_ms": 61.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3407,14 +3407,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 20,
-    "runs": 21,
+    "value_ms": 17.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 65.3,
-    "runs": 21,
+    "value_ms": 58.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3429,14 +3429,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 29.1,
-    "runs": 21,
+    "value_ms": 24,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 63.9,
-    "runs": 21,
+    "value_ms": 65.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3451,14 +3451,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 20.1,
-    "runs": 21,
+    "value_ms": 17.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 46.2,
-    "runs": 21,
+    "value_ms": 52.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3473,14 +3473,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 24.6,
-    "runs": 21,
+    "value_ms": 20.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 43.3,
-    "runs": 21,
+    "value_ms": 54.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3495,14 +3495,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 18.6,
-    "runs": 21,
+    "value_ms": 18.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 47,
-    "runs": 21,
+    "value_ms": 47.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3517,14 +3517,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 24.2,
-    "runs": 21,
+    "value_ms": 17.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 74.8,
-    "runs": 21,
+    "value_ms": 58,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3539,14 +3539,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 18,
-    "runs": 21,
+    "value_ms": 13.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.7,
-    "runs": 21,
+    "value_ms": 40.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3561,14 +3561,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 16,
-    "runs": 21,
+    "value_ms": 15.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 83,
-    "runs": 21,
+    "value_ms": 60.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -3582,14 +3582,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 182.7,
-    "runs": 97,
+    "value_ms": 179.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 599.4,
-    "runs": 128,
+    "value_ms": 599.3,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3603,14 +3603,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 185.6,
-    "runs": 97,
+    "value_ms": 181.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 588,
-    "runs": 128,
+    "value_ms": 587.7,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3624,14 +3624,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 187,
-    "runs": 97,
+    "value_ms": 183.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 312.7,
-    "runs": 128,
+    "value_ms": 594,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3645,14 +3645,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 195.9,
-    "runs": 97,
+    "value_ms": 198.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 678,
-    "runs": 128,
+    "value_ms": 713.7,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3666,14 +3666,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 217.2,
-    "runs": 97,
+    "value_ms": 225.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 598.1,
-    "runs": 128,
+    "value_ms": 725.8,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3687,14 +3687,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 204,
-    "runs": 97,
+    "value_ms": 202.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 727.4,
-    "runs": 128,
+    "value_ms": 730.6,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3708,14 +3708,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 183.3,
-    "runs": 97,
+    "value_ms": 183.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 590.4,
-    "runs": 128,
+    "value_ms": 592.9,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3729,14 +3729,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 211,
-    "runs": 97,
+    "value_ms": 210.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 733.3,
-    "runs": 128,
+    "value_ms": 723.5,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3750,14 +3750,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 506.1,
-    "runs": 97,
+    "value_ms": 497.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1145.7,
-    "runs": 128,
+    "value_ms": 1136.5,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3771,14 +3771,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 186.8,
-    "runs": 97,
+    "value_ms": 186.7,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 310.3,
-    "runs": 128,
+    "value_ms": 579.5,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3792,14 +3792,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 179,
-    "runs": 97,
+    "value_ms": 177,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 584.4,
-    "runs": 128,
+    "value_ms": 587.3,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3813,14 +3813,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 182.8,
-    "runs": 97,
+    "value_ms": 184.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 270,
-    "runs": 128,
+    "value_ms": 587.7,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3834,14 +3834,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 180.8,
-    "runs": 97,
+    "value_ms": 177.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 514.2,
-    "runs": 128,
+    "value_ms": 575.7,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3855,14 +3855,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 205.3,
-    "runs": 97,
+    "value_ms": 197,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 732.2,
-    "runs": 128,
+    "value_ms": 717.4,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -3877,14 +3877,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 193.8,
+    "value_ms": 188.8,
     "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 591.2,
-    "runs": 128,
+    "value_ms": 591.7,
+    "runs": 200,
     "failures": 0,
     "not_sent": 0
    },
@@ -3899,14 +3899,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 218.4,
+    "value_ms": 219.3,
     "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 466.9,
-    "runs": 128,
+    "value_ms": 857.1,
+    "runs": 200,
     "failures": 0,
     "not_sent": 0
    },
@@ -3921,256 +3921,256 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 206.6,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 561.9,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 4,
-   "endpoint": "/addresses/{address}/utxos",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 197.8,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 554.1,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 5,
-   "endpoint": "/addresses/{address}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 188.5,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 592.1,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 6,
-   "endpoint": "/accounts/{stake_address}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 183.6,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 367.6,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 7,
-   "endpoint": "/pools/{pool_id}/metadata",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 184.7,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 594.5,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 8,
-   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 185.3,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 590.6,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 9,
-   "endpoint": "/assets/{asset}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 198.6,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 687.3,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 10,
-   "endpoint": "/assets/{asset}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 220.3,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 669.6,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 11,
-   "endpoint": "/txs/{hash}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 185.8,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 578.9,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 12,
-   "endpoint": "/txs/{hash}/utxos",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 189.3,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 681.5,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 13,
-   "endpoint": "/txs/{hash}/metadata",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 183,
-    "runs": 97,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "p95_7d": {
-    "value_ms": 480.9,
-    "runs": 128,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "step": 14,
-   "endpoint": "/blocks/{hash_or_number}",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 185.2,
+    "value_ms": 199.6,
     "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 591.8,
-    "runs": 128,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 198.7,
+    "runs": 97,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 635.2,
+    "runs": 200,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 194.3,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 594.3,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 180.2,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 578.8,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 184.9,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 598.2,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 187.7,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 601.1,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 194.5,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 723.3,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 214.6,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 725.4,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 186.9,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 580.1,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 188.9,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 718.6,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 180.8,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 573.2,
+    "runs": 199,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 182.4,
+    "runs": 96,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 592.3,
+    "runs": 199,
     "failures": 0,
     "not_sent": 0
    },
@@ -4184,14 +4184,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 174.2,
-    "runs": 21,
+    "value_ms": 168.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 577.7,
-    "runs": 21,
+    "value_ms": 372.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4205,14 +4205,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 169.2,
-    "runs": 21,
+    "value_ms": 166.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 211.3,
-    "runs": 21,
+    "value_ms": 343.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4226,14 +4226,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 169.4,
-    "runs": 21,
+    "value_ms": 166.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 213.8,
-    "runs": 21,
+    "value_ms": 215.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4247,14 +4247,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 188.3,
-    "runs": 21,
+    "value_ms": 194.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 317.3,
-    "runs": 21,
+    "value_ms": 385.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4268,14 +4268,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 207.3,
-    "runs": 21,
+    "value_ms": 190.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 342.1,
-    "runs": 21,
+    "value_ms": 379.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4289,14 +4289,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 202.7,
-    "runs": 21,
+    "value_ms": 177.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 733.6,
-    "runs": 21,
+    "value_ms": 725.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4310,14 +4310,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 165.7,
-    "runs": 21,
+    "value_ms": 164.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 584.5,
-    "runs": 21,
+    "value_ms": 581.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4331,14 +4331,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 181.8,
-    "runs": 21,
+    "value_ms": 181.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 214.8,
-    "runs": 21,
+    "value_ms": 314.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4352,14 +4352,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 496.5,
-    "runs": 21,
+    "value_ms": 426.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 711.4,
-    "runs": 21,
+    "value_ms": 719.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4373,14 +4373,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 160.8,
-    "runs": 21,
+    "value_ms": 172.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 209.7,
-    "runs": 21,
+    "value_ms": 578.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4394,14 +4394,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 164.9,
-    "runs": 21,
+    "value_ms": 167.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 196.8,
-    "runs": 21,
+    "value_ms": 460.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4415,14 +4415,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 162.2,
-    "runs": 21,
+    "value_ms": 162.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 200.4,
-    "runs": 21,
+    "value_ms": 198.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4436,14 +4436,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 165.7,
-    "runs": 21,
+    "value_ms": 162.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 213.8,
-    "runs": 21,
+    "value_ms": 583.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4457,14 +4457,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 178.7,
-    "runs": 21,
+    "value_ms": 180.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 233.6,
-    "runs": 21,
+    "value_ms": 495.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4487,14 +4487,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 205.1,
-    "runs": 21,
+    "value_ms": 206.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 456,
-    "runs": 21,
+    "value_ms": 523.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4509,14 +4509,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 190.2,
-    "runs": 21,
+    "value_ms": 188.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 208.8,
-    "runs": 21,
+    "value_ms": 342.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4531,14 +4531,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 173.6,
-    "runs": 21,
+    "value_ms": 168.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 193.7,
-    "runs": 21,
+    "value_ms": 210,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4553,14 +4553,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 174.9,
-    "runs": 21,
+    "value_ms": 175.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 206.8,
-    "runs": 21,
+    "value_ms": 218,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4575,14 +4575,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 162.4,
-    "runs": 21,
+    "value_ms": 166.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 206,
-    "runs": 21,
+    "value_ms": 202,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4597,14 +4597,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 161.5,
-    "runs": 21,
+    "value_ms": 169,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 208.7,
-    "runs": 21,
+    "value_ms": 379.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4619,14 +4619,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 157.9,
-    "runs": 21,
+    "value_ms": 170.3,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 204.7,
-    "runs": 21,
+    "value_ms": 214,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4641,14 +4641,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 169.6,
-    "runs": 21,
+    "value_ms": 169.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 322.4,
-    "runs": 21,
+    "value_ms": 313.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4663,14 +4663,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 193.6,
-    "runs": 21,
+    "value_ms": 195.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 284.6,
-    "runs": 21,
+    "value_ms": 591.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4685,14 +4685,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 162.7,
-    "runs": 21,
+    "value_ms": 167.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 198,
-    "runs": 21,
+    "value_ms": 205.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4707,14 +4707,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 165.7,
-    "runs": 21,
+    "value_ms": 168.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 584.9,
-    "runs": 21,
+    "value_ms": 585.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4729,14 +4729,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 159.7,
-    "runs": 21,
+    "value_ms": 165,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 181.4,
-    "runs": 21,
+    "value_ms": 569.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4751,14 +4751,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 158.7,
-    "runs": 21,
+    "value_ms": 172.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 183.8,
-    "runs": 21,
+    "value_ms": 191,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -4772,14 +4772,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 218.9,
-    "runs": 98,
+    "value_ms": 219.1,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 718.2,
-    "runs": 129,
+    "value_ms": 713.8,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4793,14 +4793,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 217.4,
-    "runs": 98,
+    "value_ms": 222.2,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 715.8,
-    "runs": 129,
+    "value_ms": 715.7,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4814,14 +4814,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 221.3,
-    "runs": 98,
+    "value_ms": 220.2,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 758.5,
-    "runs": 129,
+    "value_ms": 736.3,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4835,14 +4835,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 236.6,
-    "runs": 98,
+    "value_ms": 234.3,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 878.1,
-    "runs": 129,
+    "value_ms": 862.8,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4856,14 +4856,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 254.7,
-    "runs": 98,
+    "value_ms": 249.4,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 917.3,
-    "runs": 129,
+    "value_ms": 888.4,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4877,14 +4877,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 245.9,
-    "runs": 98,
+    "value_ms": 237.8,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 835,
-    "runs": 129,
+    "value_ms": 741.2,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4898,14 +4898,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 218.1,
-    "runs": 98,
+    "value_ms": 216.9,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 708.4,
-    "runs": 129,
+    "value_ms": 691.9,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4919,14 +4919,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 239.4,
-    "runs": 98,
+    "value_ms": 231.7,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 861.2,
-    "runs": 129,
+    "value_ms": 857.7,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4940,14 +4940,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 610.1,
-    "runs": 98,
+    "value_ms": 541.4,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 2187.3,
-    "runs": 129,
+    "value_ms": 1967,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4961,14 +4961,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 222.2,
-    "runs": 98,
+    "value_ms": 216.9,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 706.2,
-    "runs": 129,
+    "value_ms": 706.9,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -4982,14 +4982,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 212.3,
-    "runs": 98,
+    "value_ms": 219.8,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 715.2,
-    "runs": 129,
+    "value_ms": 734.8,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5003,14 +5003,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 213.2,
-    "runs": 98,
+    "value_ms": 210.6,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 718.7,
-    "runs": 129,
+    "value_ms": 712.4,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5024,14 +5024,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 213.1,
-    "runs": 98,
+    "value_ms": 208,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 684.3,
-    "runs": 129,
+    "value_ms": 692.8,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5045,14 +5045,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 226.7,
-    "runs": 98,
+    "value_ms": 225.7,
+    "runs": 97,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 823.2,
-    "runs": 129,
+    "value_ms": 828.3,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5067,14 +5067,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 219.2,
-    "runs": 98,
+    "value_ms": 212.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 712,
-    "runs": 129,
+    "value_ms": 709.7,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5089,14 +5089,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 243.5,
-    "runs": 98,
+    "value_ms": 243.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 868.8,
-    "runs": 129,
+    "value_ms": 967.5,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5111,14 +5111,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 232.8,
-    "runs": 98,
+    "value_ms": 228.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 729.4,
-    "runs": 129,
+    "value_ms": 720.5,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5133,14 +5133,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 224.2,
-    "runs": 98,
+    "value_ms": 216.6,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 732.6,
-    "runs": 129,
+    "value_ms": 693.8,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5155,14 +5155,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 211.8,
-    "runs": 98,
+    "value_ms": 214.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 694.8,
-    "runs": 129,
+    "value_ms": 695.5,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5177,14 +5177,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 215.2,
-    "runs": 98,
+    "value_ms": 212.1,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 473.5,
-    "runs": 129,
+    "value_ms": 385,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5199,14 +5199,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 212.7,
-    "runs": 98,
+    "value_ms": 216.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 690.6,
-    "runs": 129,
+    "value_ms": 691.6,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5221,14 +5221,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 227,
-    "runs": 98,
+    "value_ms": 210.4,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 729,
-    "runs": 129,
+    "value_ms": 704.3,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5243,14 +5243,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 223.9,
-    "runs": 98,
+    "value_ms": 221.5,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 780.6,
-    "runs": 129,
+    "value_ms": 698.6,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5265,14 +5265,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 243.5,
-    "runs": 98,
+    "value_ms": 225.8,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 993.8,
-    "runs": 129,
+    "value_ms": 873.3,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5288,13 +5288,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 212.4,
-    "runs": 98,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 708.6,
-    "runs": 129,
+    "value_ms": 705.1,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5309,14 +5309,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 216.6,
-    "runs": 98,
+    "value_ms": 213.3,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 810.7,
-    "runs": 129,
+    "value_ms": 791.5,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5331,14 +5331,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 212.1,
-    "runs": 98,
+    "value_ms": 207.7,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 697,
-    "runs": 129,
+    "value_ms": 676.4,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5353,14 +5353,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 209.7,
-    "runs": 98,
+    "value_ms": 207.9,
+    "runs": 96,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 698.6,
-    "runs": 129,
+    "value_ms": 685.9,
+    "runs": 201,
     "failures": 0,
     "not_sent": 0
    },
@@ -5374,14 +5374,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 191,
-    "runs": 21,
+    "value_ms": 189.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 630.7,
-    "runs": 21,
+    "value_ms": 661.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5395,14 +5395,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 193,
-    "runs": 21,
+    "value_ms": 182.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 478.6,
-    "runs": 21,
+    "value_ms": 267.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5416,14 +5416,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 200.3,
-    "runs": 21,
+    "value_ms": 196.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 654.7,
-    "runs": 21,
+    "value_ms": 654.8,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5437,14 +5437,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 192.9,
-    "runs": 21,
+    "value_ms": 190.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 901.1,
-    "runs": 21,
+    "value_ms": 693,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5458,14 +5458,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 229.2,
-    "runs": 21,
+    "value_ms": 224.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 345.6,
-    "runs": 21,
+    "value_ms": 850.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5479,14 +5479,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 226,
-    "runs": 21,
+    "value_ms": 203.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 671.9,
-    "runs": 21,
+    "value_ms": 523.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5500,14 +5500,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 187.9,
-    "runs": 21,
+    "value_ms": 182.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 674.1,
-    "runs": 21,
+    "value_ms": 271.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5521,14 +5521,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 202,
-    "runs": 21,
+    "value_ms": 199.5,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 502.7,
-    "runs": 21,
+    "value_ms": 412.6,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5542,14 +5542,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 585,
-    "runs": 21,
+    "value_ms": 413.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1745.1,
-    "runs": 21,
+    "value_ms": 1708.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5563,14 +5563,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 190.8,
-    "runs": 21,
+    "value_ms": 182.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 656.3,
-    "runs": 21,
+    "value_ms": 656.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5584,14 +5584,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 187,
-    "runs": 21,
+    "value_ms": 179.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 241.1,
-    "runs": 21,
+    "value_ms": 542.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5605,14 +5605,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 179.8,
-    "runs": 21,
+    "value_ms": 180,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 722.4,
-    "runs": 21,
+    "value_ms": 672.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5626,14 +5626,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 180.4,
-    "runs": 21,
+    "value_ms": 174,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 217.8,
-    "runs": 21,
+    "value_ms": 217.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5647,14 +5647,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 211.5,
-    "runs": 21,
+    "value_ms": 192.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 412.5,
-    "runs": 21,
+    "value_ms": 402.3,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5677,14 +5677,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 236,
-    "runs": 21,
+    "value_ms": 228.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 530.7,
-    "runs": 21,
+    "value_ms": 959.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5699,14 +5699,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 227.7,
-    "runs": 21,
+    "value_ms": 205.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 690.3,
-    "runs": 21,
+    "value_ms": 692,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5721,14 +5721,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 193.5,
-    "runs": 21,
+    "value_ms": 189,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 220.8,
-    "runs": 21,
+    "value_ms": 278.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5743,14 +5743,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 191.4,
-    "runs": 21,
+    "value_ms": 190.6,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 267.1,
-    "runs": 21,
+    "value_ms": 306.9,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5765,14 +5765,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 189.4,
-    "runs": 21,
+    "value_ms": 180.8,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 258.3,
-    "runs": 21,
+    "value_ms": 260.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5787,14 +5787,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 186.3,
-    "runs": 21,
+    "value_ms": 192.1,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 321.2,
-    "runs": 21,
+    "value_ms": 390,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5809,14 +5809,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 194.7,
-    "runs": 21,
+    "value_ms": 185.2,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 702.6,
-    "runs": 21,
+    "value_ms": 667.5,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5831,14 +5831,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 203.7,
-    "runs": 21,
+    "value_ms": 196.5,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 332.7,
-    "runs": 21,
+    "value_ms": 366.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5853,14 +5853,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 218.2,
-    "runs": 21,
+    "value_ms": 220.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 518,
-    "runs": 21,
+    "value_ms": 569.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5875,14 +5875,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 183.6,
-    "runs": 21,
+    "value_ms": 179.4,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 214.7,
-    "runs": 21,
+    "value_ms": 244.4,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5897,14 +5897,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 198.4,
-    "runs": 21,
+    "value_ms": 188.9,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 685.9,
-    "runs": 21,
+    "value_ms": 687.2,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5919,14 +5919,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 182.8,
-    "runs": 21,
+    "value_ms": 187,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 205.6,
-    "runs": 21,
+    "value_ms": 287.1,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5941,14 +5941,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 185.6,
-    "runs": 21,
+    "value_ms": 182.7,
+    "runs": 24,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 230.7,
-    "runs": 21,
+    "value_ms": 226.7,
+    "runs": 39,
     "failures": 0,
     "not_sent": 0
    },
@@ -5963,8 +5963,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 311,
-    "runs": 1400,
+    "value_ms": 305,
+    "runs": 1344,
     "failures": 0,
     "not_sent": 0
    },
@@ -5977,8 +5977,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 109.5,
-    "runs": 1400,
+    "value_ms": 107.6,
+    "runs": 1344,
     "failures": 0,
     "not_sent": 0
    },
@@ -5991,8 +5991,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 377.1,
-    "runs": 294,
+    "value_ms": 355.7,
+    "runs": 336,
     "failures": 0,
     "not_sent": 0
    },
@@ -6005,8 +6005,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 101.8,
-    "runs": 273,
+    "value_ms": 89.4,
+    "runs": 312,
     "failures": 0,
     "not_sent": 0
    },
@@ -6019,7 +6019,7 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 304.1,
+    "value_ms": 311.3,
     "runs": 1344,
     "failures": 0,
     "not_sent": 0
@@ -6033,7 +6033,49 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 124.4,
+    "value_ms": 123.8,
+    "runs": 1358,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 292.9,
+    "runs": 336,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 104.6,
+    "runs": 312,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 252.7,
     "runs": 1344,
     "failures": 0,
     "not_sent": 0
@@ -6042,55 +6084,13 @@
    "table": "cardano-mainnet/1"
   },
   {
-   "location": "NorthVirginia",
-   "scenario": "endpoints",
-   "connection": "warm",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 382.5,
-    "runs": 294,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "scenario": "wallet",
-   "connection": "warm",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 96.2,
-    "runs": 273,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "Frankfurt",
-   "scenario": "endpoints",
-   "connection": "new",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 334.3,
-    "runs": 1428,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
    "location": "Frankfurt",
    "scenario": "wallet",
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 104.3,
-    "runs": 1428,
+    "value_ms": 81.3,
+    "runs": 1344,
     "failures": 0,
     "not_sent": 0
    },
@@ -6103,8 +6103,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 230,
-    "runs": 294,
+    "value_ms": 224.1,
+    "runs": 336,
     "failures": 0,
     "not_sent": 0
    },
@@ -6117,8 +6117,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 77.3,
-    "runs": 273,
+    "value_ms": 49.6,
+    "runs": 312,
     "failures": 0,
     "not_sent": 0
    },
@@ -6131,7 +6131,63 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 604.1,
+    "value_ms": 623.4,
+    "runs": 1344,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 602.9,
+    "runs": 1348,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 583.4,
+    "runs": 336,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 469.6,
+    "runs": 312,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 759.2,
     "runs": 1358,
     "failures": 0,
     "not_sent": 0
@@ -6140,69 +6196,13 @@
    "table": "cardano-mainnet/1"
   },
   {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "connection": "new",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 595.1,
-    "runs": 1358,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "endpoints",
-   "connection": "warm",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 585.9,
-    "runs": 294,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "scenario": "wallet",
-   "connection": "warm",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 316.8,
-    "runs": 273,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "Singapore",
-   "scenario": "endpoints",
-   "connection": "new",
-   "empty": false,
-   "p95_24h": {
-    "value_ms": 844.7,
-    "runs": 1372,
-    "failures": 0,
-    "not_sent": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
    "location": "Singapore",
    "scenario": "wallet",
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 718.6,
-    "runs": 1372,
+    "value_ms": 698.2,
+    "runs": 1344,
     "failures": 0,
     "not_sent": 0
    },
@@ -6215,8 +6215,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 694.3,
-    "runs": 294,
+    "value_ms": 658.2,
+    "runs": 336,
     "failures": 0,
     "not_sent": 0
    },
@@ -6229,8 +6229,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 660.8,
-    "runs": 273,
+    "value_ms": 660.6,
+    "runs": 312,
     "failures": 0,
     "not_sent": 0
    },
@@ -6244,13 +6244,13 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 938.7,
-    "runs": 100,
+    "value_ms": 906.6,
+    "runs": 96,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 1371.1,
-    "runs": 131,
+    "value_ms": 1295.3,
+    "runs": 202,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -6261,13 +6261,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 677.4,
-    "runs": 21,
+    "value_ms": 644.5,
+    "runs": 24,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 1324.2,
-    "runs": 21,
+    "value_ms": 1759.9,
+    "runs": 39,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -6278,81 +6278,81 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 1079.4,
-    "runs": 96,
-    "failures": 0
-   },
-   "p95_7d": {
-    "value_ms": 1458.3,
-    "runs": 127,
-    "failures": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "NorthVirginia",
-   "connection": "warm",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 770.2,
-    "runs": 21,
-    "failures": 0
-   },
-   "p95_7d": {
-    "value_ms": 878.9,
-    "runs": 21,
-    "failures": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "Frankfurt",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 797.6,
-    "runs": 102,
-    "failures": 0
-   },
-   "p95_7d": {
-    "value_ms": 1190.4,
-    "runs": 133,
-    "failures": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "Frankfurt",
-   "connection": "warm",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 343.8,
-    "runs": 21,
-    "failures": 0
-   },
-   "p95_7d": {
-    "value_ms": 831.6,
-    "runs": 21,
-    "failures": 0
-   },
-   "script": "latency-v1.0.0",
-   "table": "cardano-mainnet/1"
-  },
-  {
-   "location": "SaoPaulo",
-   "connection": "new",
-   "empty": false,
-   "p50_24h": {
-    "value_ms": 3243.7,
+    "value_ms": 1090,
     "runs": 97,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 4093.6,
-    "runs": 128,
+    "value_ms": 1432.9,
+    "runs": 200,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 778.3,
+    "runs": 24,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 961.6,
+    "runs": 39,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 677.9,
+    "runs": 96,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 1132.8,
+    "runs": 205,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 337.7,
+    "runs": 24,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 840.7,
+    "runs": 39,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 3296.5,
+    "runs": 96,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 4514.2,
+    "runs": 199,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -6363,13 +6363,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 2794.6,
-    "runs": 21,
+    "value_ms": 2862.7,
+    "runs": 24,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 3237.3,
-    "runs": 21,
+    "value_ms": 3481.1,
+    "runs": 39,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -6380,13 +6380,13 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 3902.1,
-    "runs": 98,
+    "value_ms": 3650.1,
+    "runs": 96,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 5322.4,
-    "runs": 129,
+    "value_ms": 5227.7,
+    "runs": 201,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -6397,13 +6397,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 3592.9,
-    "runs": 21,
+    "value_ms": 3402,
+    "runs": 24,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 4342.7,
-    "runs": 21,
+    "value_ms": 4308.6,
+    "runs": 39,
     "failures": 0
    },
    "script": "latency-v1.0.0",
