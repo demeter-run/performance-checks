@@ -3,13 +3,17 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs'
+import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
-const FIXTURE = join(ROOT, 'latency', 'tests', 'fixtures', 'series.json')
+// A recorded k6 read: one run's request, at 2026-12-08T12:10:00Z.
+const RECORDED = {
+  runs: 1,
+  samples: [{ labels: { __name__: 'latency_request_ms', location: 'Ohio', scenario: 'endpoints', name: '/txs/{hash}', connection: 'new', status: '200', script: 'latency-v1.0.0', table: 'cardano-mainnet/1', target: 'demeter' }, t: 1796731800, v: 70.2 }],
+}
 
 function sandbox() {
   const dir = mkdtempSync(join(tmpdir(), 'latency-release-'))
@@ -25,24 +29,26 @@ function sandbox() {
   git(clone, 'remote', 'add', 'origin', remote)
   git(clone, 'push', '--quiet', 'origin', 'main')
   const run = (script, ...args) => spawnSync(join(clone, script), args, { cwd: clone, encoding: 'utf8', env: { ...process.env, TMPDIR: dir } })
-  return { dir, remote, clone, git, run, done: () => rmSync(dir, { recursive: true, force: true }) }
+  const recorded = join(dir, 'k6.json')
+  writeFileSync(recorded, JSON.stringify(RECORDED))
+  return { dir, remote, clone, git, run, recorded, done: () => rmSync(dir, { recursive: true, force: true }) }
 }
 
 test('publish commits the snapshot to the data branch only, once per change', () => {
   const s = sandbox()
   try {
-    const first = s.run('latency/snapshot/publish.sh', '--recorded', FIXTURE, '--now', '2026-12-08T13:00:00Z')
+    const first = s.run('latency/snapshot/publish.sh', '--recorded', s.recorded, '--now', '2026-12-08T13:00:00Z')
     assert.equal(first.status, 0, first.stderr)
     assert.match(first.stdout, /committed the snapshot of 2026-12-08T13:00:00Z to data/)
     const files = s.git(s.remote, 'ls-tree', '-r', '--name-only', 'data').split('\n')
     assert.deepEqual(files.sort(), ['data/latency/2026/12/08/13.json', 'data/latency/latest.json'])
     assert.equal(s.git(s.remote, 'rev-list', '--count', 'main'), '1')
 
-    const again = s.run('latency/snapshot/publish.sh', '--recorded', FIXTURE, '--now', '2026-12-08T13:00:00Z')
+    const again = s.run('latency/snapshot/publish.sh', '--recorded', s.recorded, '--now', '2026-12-08T13:00:00Z')
     assert.equal(again.status, 0, again.stderr)
     assert.match(again.stdout, /nothing changed/)
 
-    const next = s.run('latency/snapshot/publish.sh', '--recorded', FIXTURE, '--now', '2026-12-08T14:00:00Z')
+    const next = s.run('latency/snapshot/publish.sh', '--recorded', s.recorded, '--now', '2026-12-08T14:00:00Z')
     assert.equal(next.status, 0, next.stderr)
     assert.equal(s.git(s.remote, 'rev-list', '--count', 'data'), '2')
     assert.match(s.git(s.remote, 'ls-tree', '-r', '--name-only', 'data'), /2026\/12\/08\/14\.json/)
@@ -55,9 +61,9 @@ test('publish commits the snapshot to the data branch only, once per change', ()
 test('publish fails without writing when the snapshot cannot be taken', () => {
   const s = sandbox()
   try {
-    const r = spawnSync(join(s.clone, 'latency/snapshot/publish.sh'), [], { cwd: s.clone, encoding: 'utf8', env: { ...process.env, TMPDIR: s.dir, GRAFANA_URL: '', GRAFANA_READ_TOKEN: '' } })
+    const r = spawnSync(join(s.clone, 'latency/snapshot/publish.sh'), [], { cwd: s.clone, encoding: 'utf8', env: { ...process.env, TMPDIR: s.dir, K6_READ_TOKEN: '' } })
     assert.notEqual(r.status, 0)
-    assert.match(r.stderr, /GRAFANA_URL must be https/)
+    assert.match(r.stderr, /K6_READ_TOKEN is not set: .* no snapshot was written/)
     assert.equal(spawnSync('git', ['-C', s.remote, 'rev-parse', '--verify', 'data']).status, 128)
   } finally {
     s.done()

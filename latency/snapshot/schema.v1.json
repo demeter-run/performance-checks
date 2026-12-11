@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/demeter-run/performance-checks/blob/main/latency/snapshot/schema.v1.json",
   "title": "Latency snapshot, version 1",
-  "description": "What latency/snapshot/snapshot.mjs writes to data/latency/: figures per measuring location, scenario, endpoint and connection kind. A row with no run in the last 7 days is marked empty and carries no figure. A row's figures come from the runs of one script and one table, those of its newest run.",
+  "description": "What latency/snapshot/snapshot.mjs writes to data/latency/: figures per measuring location, scenario, endpoint and connection kind, from the runs of a Grafana Cloud k6 test. Each figure is taken over the window latency/snapshot/config.json names for it (windows_d); the figures keep the names of this version, which no longer give their window. A row with no run in the longest of those windows is marked empty and carries no figure. A row's figures come from the runs of one script and one table, those of its newest run.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -31,11 +31,11 @@
     "source": {
       "type": "string",
       "minLength": 1,
-      "description": "The runners whose runs were read."
+      "description": "The runner the figures come from."
     },
     "not_read": {
       "type": "array",
-      "description": "Figures the method defines that this snapshot could not read, and why; empty when it read them all.",
+      "description": "Figures the method defines that this snapshot could not read, and why: written when the k6 test could not be read after its retries, and then every row is empty and `figures` names both connection kinds, new and warm. Empty when it was read.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -84,14 +84,14 @@
     "location": {
       "type": "string",
       "minLength": 1,
-      "description": "The measuring location: the Synthetic Monitoring probe's name, or the k6 load zone's as config.json maps it (an unmapped zone keeps its own name)."
+      "description": "The measuring location: the k6 load zone's name as config.json maps it (an unmapped zone keeps its own name)."
     },
     "connection": {
       "enum": [
         "new",
         "warm"
       ],
-      "description": "new: the request opened its own connection (it measured connect or TLS time). warm: it rode an open one. For a sequence, warm means all calls rode the connection its first call opened."
+      "description": "new: the request opened its own connection (it measured connect or TLS time). warm: it rode an open one. For a sequence, warm means all calls rode the connection its first call opened; no run measures the sequence on new connections, so that row is always empty."
     },
     "figure": {
       "type": "object",
@@ -129,7 +129,7 @@
       }
     },
     "row": {
-      "description": "One endpoint (or one wallet call) at one location on one connection kind. Empty: no run in the last 7 days, and no figure.",
+      "description": "One endpoint (or one wallet call) at one location on one connection kind. Empty: no run in the longest window, and no figure. p50_24h is the p50 over its window in config.json, p95_7d the p95 over its own.",
       "oneOf": [
         {
           "type": "object",
@@ -230,7 +230,7 @@
       ]
     },
     "pooled": {
-      "description": "Every endpoint of a scenario together, for a p95 that a day of runs holds.",
+      "description": "Every endpoint of a scenario together, for a p95 over a shorter window than one endpoint's: p95_24h is taken over its window in config.json.",
       "oneOf": [
         {
           "type": "object",
@@ -305,7 +305,7 @@
       ]
     },
     "sequence": {
-      "description": "The wallet sequence's total, all of its calls, when every call was sent.",
+      "description": "The wallet sequence's total, all of its calls, when every call was sent. Only the sequence on one connection (warm) is measured; the new row is always empty. p50_24h and p95_7d are taken over the windows config.json names for them.",
       "oneOf": [
         {
           "type": "object",
