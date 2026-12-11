@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-11T15:29:39Z",
+ "generated": "2026-12-11T18:00:25Z",
  "target": "demeter",
  "source": "a Grafana Cloud k6 test running latency/check.js through latency/cloud.js (new and warm connections)",
  "not_read": [],
@@ -13,13 +13,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 110,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 156.9,
-    "runs": 53,
+    "value_ms": 156.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -33,14 +33,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 54.5,
-    "runs": 53,
+    "value_ms": 55,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 94.3,
-    "runs": 53,
+    "value_ms": 95.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -54,14 +54,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.8,
-    "runs": 53,
+    "value_ms": 54.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.1,
-    "runs": 53,
+    "value_ms": 100.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -75,14 +75,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 79.2,
-    "runs": 53,
+    "value_ms": 79.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 244.6,
-    "runs": 53,
+    "value_ms": 274.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -96,14 +96,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 89.4,
-    "runs": 53,
+    "value_ms": 94.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 206.4,
-    "runs": 53,
+    "value_ms": 198.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -118,13 +118,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 72,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 139.6,
-    "runs": 53,
+    "value_ms": 139.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -139,13 +139,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 52.2,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 84.5,
-    "runs": 53,
+    "value_ms": 84.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -159,14 +159,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 73.7,
-    "runs": 53,
+    "value_ms": 76.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 121.7,
-    "runs": 53,
+    "value_ms": 121.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -181,13 +181,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 441.5,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 635,
-    "runs": 53,
+    "value_ms": 774.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -202,13 +202,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 58.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 110.7,
-    "runs": 53,
+    "value_ms": 110.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -222,14 +222,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.8,
-    "runs": 53,
+    "value_ms": 53.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 88.5,
-    "runs": 53,
+    "value_ms": 87.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -243,14 +243,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 53.8,
-    "runs": 53,
+    "value_ms": 54.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.6,
-    "runs": 53,
+    "value_ms": 84.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -264,14 +264,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 49.4,
-    "runs": 53,
+    "value_ms": 49.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 94.8,
-    "runs": 53,
+    "value_ms": 94.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -286,13 +286,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 76.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 198.1,
-    "runs": 53,
+    "value_ms": 197.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -307,14 +307,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.6,
-    "runs": 53,
+    "value_ms": 53.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 78.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -432,14 +432,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 39.7,
-    "runs": 53,
+    "value_ms": 40.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 72.3,
-    "runs": 53,
+    "value_ms": 71.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -454,13 +454,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 41.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 87.1,
-    "runs": 53,
+    "value_ms": 87,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -474,14 +474,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 39.8,
-    "runs": 53,
+    "value_ms": 40.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 64.5,
-    "runs": 53,
+    "value_ms": 64.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -495,14 +495,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 64.9,
-    "runs": 53,
+    "value_ms": 66.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 289.9,
-    "runs": 53,
+    "value_ms": 278.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -516,14 +516,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 64.7,
-    "runs": 53,
+    "value_ms": 64.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 110,
-    "runs": 53,
+    "value_ms": 109.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -537,14 +537,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50,
-    "runs": 53,
+    "value_ms": 50.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 138,
-    "runs": 53,
+    "value_ms": 137.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -558,14 +558,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 35.3,
-    "runs": 53,
+    "value_ms": 35.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 60.5,
-    "runs": 53,
+    "value_ms": 60.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -579,14 +579,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.9,
-    "runs": 53,
+    "value_ms": 52,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 79.6,
-    "runs": 53,
+    "value_ms": 85.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -600,14 +600,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 428.4,
-    "runs": 53,
+    "value_ms": 404.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 763.5,
-    "runs": 53,
+    "value_ms": 741.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -621,14 +621,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41.8,
-    "runs": 53,
+    "value_ms": 41.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 65.9,
-    "runs": 53,
+    "value_ms": 65.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -643,13 +643,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 33.2,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 63.3,
-    "runs": 53,
+    "value_ms": 63.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -663,14 +663,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 33.8,
-    "runs": 53,
+    "value_ms": 32.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 56.9,
-    "runs": 53,
+    "value_ms": 56.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -684,14 +684,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 33.7,
-    "runs": 53,
+    "value_ms": 33.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 58.5,
-    "runs": 53,
+    "value_ms": 58,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -705,14 +705,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47.5,
-    "runs": 53,
+    "value_ms": 47.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 116.7,
-    "runs": 53,
+    "value_ms": 116.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -736,13 +736,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 77.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 104.6,
-    "runs": 53,
+    "value_ms": 104.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -757,14 +757,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 58.6,
-    "runs": 53,
+    "value_ms": 59.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 104.9,
-    "runs": 53,
+    "value_ms": 103,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -779,14 +779,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 43.5,
-    "runs": 53,
+    "value_ms": 43.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 74.6,
-    "runs": 53,
+    "value_ms": 77.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -802,13 +802,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 39.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 79.7,
-    "runs": 53,
+    "value_ms": 78.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -824,13 +824,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 37.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.7,
-    "runs": 53,
+    "value_ms": 59.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -845,14 +845,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 35.1,
-    "runs": 53,
+    "value_ms": 35.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 57.9,
-    "runs": 53,
+    "value_ms": 57.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -867,14 +867,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 37,
-    "runs": 53,
+    "value_ms": 37.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.7,
-    "runs": 53,
+    "value_ms": 60.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -890,13 +890,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 45.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 100,
-    "runs": 53,
+    "value_ms": 99.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -911,14 +911,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 42,
-    "runs": 53,
+    "value_ms": 42.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 89.7,
-    "runs": 53,
+    "value_ms": 88,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -934,13 +934,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 34,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.8,
-    "runs": 53,
+    "value_ms": 59.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -956,13 +956,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 36.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 66.1,
-    "runs": 53,
+    "value_ms": 65,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -978,13 +978,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 32.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 53.2,
-    "runs": 53,
+    "value_ms": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -999,14 +999,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 34.6,
-    "runs": 53,
+    "value_ms": 34.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 60.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1020,14 +1020,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 84.1,
-    "runs": 53,
+    "value_ms": 86.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 118.9,
-    "runs": 53,
+    "value_ms": 119,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1041,14 +1041,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 65.6,
-    "runs": 53,
+    "value_ms": 65.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.2,
-    "runs": 53,
+    "value_ms": 89.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1063,13 +1063,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 66.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 95.1,
-    "runs": 53,
+    "value_ms": 94.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1083,14 +1083,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 96.9,
-    "runs": 53,
+    "value_ms": 97.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 181.7,
-    "runs": 53,
+    "value_ms": 169.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1105,13 +1105,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 122.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 186.9,
-    "runs": 53,
+    "value_ms": 185.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1126,13 +1126,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 85.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 139.7,
-    "runs": 53,
+    "value_ms": 139.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1146,14 +1146,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 70.5,
-    "runs": 53,
+    "value_ms": 70.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 110.7,
-    "runs": 53,
+    "value_ms": 108.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1167,14 +1167,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 101.8,
-    "runs": 53,
+    "value_ms": 102.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 150,
-    "runs": 53,
+    "value_ms": 149,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1189,13 +1189,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 418.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1612.7,
-    "runs": 53,
+    "value_ms": 1598.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1209,14 +1209,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 73.6,
-    "runs": 53,
+    "value_ms": 74.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 103.8,
-    "runs": 53,
+    "value_ms": 108.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1230,14 +1230,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 63.4,
-    "runs": 53,
+    "value_ms": 63.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.4,
-    "runs": 53,
+    "value_ms": 86.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1251,14 +1251,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 64.1,
-    "runs": 53,
+    "value_ms": 64.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 91.9,
-    "runs": 53,
+    "value_ms": 94,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1272,14 +1272,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 63.8,
-    "runs": 53,
+    "value_ms": 64.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.7,
-    "runs": 53,
+    "value_ms": 86,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1294,13 +1294,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 113.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 203.9,
-    "runs": 53,
+    "value_ms": 200.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1315,14 +1315,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 63,
-    "runs": 53,
+    "value_ms": 63.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 83.9,
-    "runs": 53,
+    "value_ms": 84.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1441,13 +1441,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 52.5,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 84.1,
-    "runs": 53,
+    "value_ms": 82.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1461,14 +1461,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51.7,
-    "runs": 53,
+    "value_ms": 50.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 70.1,
-    "runs": 53,
+    "value_ms": 70,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1483,13 +1483,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 53.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 69.7,
-    "runs": 53,
+    "value_ms": 69.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1504,13 +1504,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 79.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 200.7,
-    "runs": 53,
+    "value_ms": 190.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1525,13 +1525,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 86.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 132.5,
-    "runs": 53,
+    "value_ms": 132.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1546,13 +1546,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 58,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.3,
-    "runs": 53,
+    "value_ms": 104,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1567,13 +1567,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 50.5,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 80.7,
-    "runs": 53,
+    "value_ms": 80.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1588,13 +1588,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 51.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 89,
-    "runs": 53,
+    "value_ms": 88.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1608,14 +1608,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 388,
-    "runs": 53,
+    "value_ms": 388.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1180.5,
-    "runs": 53,
+    "value_ms": 1151.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1629,14 +1629,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51.4,
-    "runs": 53,
+    "value_ms": 51.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 66.3,
-    "runs": 53,
+    "value_ms": 70.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1650,14 +1650,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 40.5,
-    "runs": 53,
+    "value_ms": 40.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 66.8,
-    "runs": 53,
+    "value_ms": 64.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1672,13 +1672,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 43.5,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 68.5,
-    "runs": 53,
+    "value_ms": 68.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1693,13 +1693,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 44.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 68.6,
-    "runs": 53,
+    "value_ms": 68.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1714,13 +1714,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 53.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 125.8,
-    "runs": 53,
+    "value_ms": 136.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1744,13 +1744,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 100.2,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 118.6,
-    "runs": 53,
+    "value_ms": 120.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1765,14 +1765,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 71.5,
-    "runs": 53,
+    "value_ms": 70.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 102.3,
-    "runs": 53,
+    "value_ms": 102,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1788,13 +1788,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 56.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 90.3,
-    "runs": 53,
+    "value_ms": 95.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1809,14 +1809,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 51.9,
-    "runs": 53,
+    "value_ms": 51.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 71.8,
-    "runs": 53,
+    "value_ms": 71.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1832,13 +1832,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 48,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 75.3,
-    "runs": 53,
+    "value_ms": 73.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1853,14 +1853,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 45.4,
-    "runs": 53,
+    "value_ms": 46.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 67.3,
-    "runs": 53,
+    "value_ms": 68.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1876,13 +1876,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 44.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 65.7,
-    "runs": 53,
+    "value_ms": 71.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1897,14 +1897,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 52.8,
-    "runs": 53,
+    "value_ms": 53.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 84.6,
-    "runs": 53,
+    "value_ms": 87.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1919,14 +1919,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 50.3,
-    "runs": 53,
+    "value_ms": 51.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 89,
-    "runs": 53,
+    "value_ms": 101.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1942,13 +1942,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 43.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 76.6,
-    "runs": 53,
+    "value_ms": 89.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1963,14 +1963,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 47.2,
-    "runs": 53,
+    "value_ms": 48,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 68.8,
-    "runs": 53,
+    "value_ms": 69.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -1986,13 +1986,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 42.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62,
-    "runs": 53,
+    "value_ms": 66.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2007,14 +2007,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41.6,
-    "runs": 53,
+    "value_ms": 41.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62,
-    "runs": 53,
+    "value_ms": 61.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2029,13 +2029,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 58.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 89.8,
-    "runs": 53,
+    "value_ms": 89.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2049,14 +2049,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 39.9,
-    "runs": 53,
+    "value_ms": 38.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 91.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2071,13 +2071,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 43.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 68.7,
-    "runs": 53,
+    "value_ms": 68.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2092,13 +2092,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 45.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 140.8,
-    "runs": 53,
+    "value_ms": 135.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2112,14 +2112,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 66,
-    "runs": 53,
+    "value_ms": 66.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 136.9,
-    "runs": 53,
+    "value_ms": 135.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2133,14 +2133,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 57.4,
-    "runs": 53,
+    "value_ms": 58.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 103.3,
-    "runs": 53,
+    "value_ms": 103.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2154,14 +2154,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 41.5,
-    "runs": 53,
+    "value_ms": 41.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 93.7,
-    "runs": 53,
+    "value_ms": 93.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2175,14 +2175,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 43.6,
-    "runs": 53,
+    "value_ms": 45.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 84.6,
-    "runs": 53,
+    "value_ms": 92.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2196,14 +2196,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 342.6,
-    "runs": 53,
+    "value_ms": 340.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 582.9,
-    "runs": 53,
+    "value_ms": 582,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2218,13 +2218,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 40.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 89.5,
-    "runs": 53,
+    "value_ms": 88.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2239,13 +2239,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 43.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 82.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2260,13 +2260,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 41,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 83.1,
-    "runs": 53,
+    "value_ms": 82.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2280,14 +2280,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 42,
-    "runs": 53,
+    "value_ms": 40.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 66.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2302,13 +2302,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 48.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 86.5,
-    "runs": 53,
+    "value_ms": 85.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2324,13 +2324,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 39.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 72,
-    "runs": 53,
+    "value_ms": 70.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2448,14 +2448,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 24.9,
-    "runs": 53,
+    "value_ms": 24.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 62.2,
-    "runs": 53,
+    "value_ms": 62,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2469,14 +2469,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 23.6,
-    "runs": 53,
+    "value_ms": 23.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 61.9,
-    "runs": 53,
+    "value_ms": 61.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2490,14 +2490,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 26.5,
-    "runs": 53,
+    "value_ms": 27.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 51.1,
-    "runs": 53,
+    "value_ms": 50.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2511,14 +2511,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 28,
-    "runs": 53,
+    "value_ms": 27.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.1,
-    "runs": 53,
+    "value_ms": 58.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2533,13 +2533,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 45.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 71.5,
-    "runs": 53,
+    "value_ms": 73,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2553,14 +2553,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 35.8,
-    "runs": 53,
+    "value_ms": 35.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 80,
-    "runs": 53,
+    "value_ms": 79.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2575,13 +2575,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 24.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 66.6,
-    "runs": 53,
+    "value_ms": 66,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2596,13 +2596,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 20.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 52.8,
-    "runs": 53,
+    "value_ms": 52.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2617,13 +2617,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 320,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 579.9,
-    "runs": 53,
+    "value_ms": 579.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2638,13 +2638,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 20,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 47.6,
-    "runs": 53,
+    "value_ms": 47.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2658,14 +2658,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 20.1,
-    "runs": 53,
+    "value_ms": 19,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.2,
-    "runs": 53,
+    "value_ms": 52.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2679,14 +2679,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 17.8,
-    "runs": 53,
+    "value_ms": 17.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 59.7,
-    "runs": 53,
+    "value_ms": 59.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2701,13 +2701,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 15.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 36.3,
-    "runs": 53,
+    "value_ms": 36.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2722,13 +2722,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 19.5,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.4,
-    "runs": 53,
+    "value_ms": 53.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2751,14 +2751,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 32.1,
-    "runs": 53,
+    "value_ms": 31.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 71,
-    "runs": 53,
+    "value_ms": 69.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2773,14 +2773,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 38.4,
-    "runs": 53,
+    "value_ms": 38,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 79.4,
-    "runs": 53,
+    "value_ms": 78.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2796,13 +2796,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 30.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 81.2,
-    "runs": 53,
+    "value_ms": 80.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2818,13 +2818,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 23.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 58.9,
-    "runs": 53,
+    "value_ms": 58.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2839,14 +2839,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 26.6,
-    "runs": 53,
+    "value_ms": 26.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 57.4,
-    "runs": 53,
+    "value_ms": 56.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2862,13 +2862,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 19,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 56.1,
-    "runs": 53,
+    "value_ms": 55.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2883,14 +2883,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 26.3,
-    "runs": 53,
+    "value_ms": 25.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 58.6,
-    "runs": 53,
+    "value_ms": 57.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2905,14 +2905,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 21.3,
-    "runs": 53,
+    "value_ms": 21.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 52.7,
-    "runs": 53,
+    "value_ms": 52.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2928,13 +2928,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 24.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 47.6,
-    "runs": 53,
+    "value_ms": 46.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2949,14 +2949,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 19.9,
-    "runs": 53,
+    "value_ms": 19.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 46.6,
-    "runs": 53,
+    "value_ms": 46.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2971,14 +2971,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 20.3,
-    "runs": 53,
+    "value_ms": 20.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54.4,
-    "runs": 53,
+    "value_ms": 54.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -2994,13 +2994,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 15.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 54,
-    "runs": 53,
+    "value_ms": 53.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3015,14 +3015,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 16,
-    "runs": 53,
+    "value_ms": 16.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 51.4,
-    "runs": 53,
+    "value_ms": 50.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3037,13 +3037,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 214.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 612.2,
-    "runs": 53,
+    "value_ms": 611.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3058,13 +3058,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 189.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 607.3,
-    "runs": 53,
+    "value_ms": 606.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3078,14 +3078,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 188.2,
-    "runs": 53,
+    "value_ms": 188.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 594.4,
-    "runs": 53,
+    "value_ms": 592.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3099,14 +3099,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 224.9,
-    "runs": 53,
+    "value_ms": 212.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 520.5,
-    "runs": 53,
+    "value_ms": 485.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3121,13 +3121,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 223.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 658.9,
-    "runs": 53,
+    "value_ms": 648.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3141,14 +3141,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 203.1,
-    "runs": 53,
+    "value_ms": 199.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 747.6,
-    "runs": 53,
+    "value_ms": 745.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3162,14 +3162,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 187.5,
-    "runs": 53,
+    "value_ms": 187.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 664.8,
-    "runs": 53,
+    "value_ms": 654.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3184,13 +3184,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 209.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 558.9,
-    "runs": 53,
+    "value_ms": 530.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3205,13 +3205,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 510.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 944.5,
-    "runs": 53,
+    "value_ms": 928.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3225,14 +3225,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 188.4,
-    "runs": 53,
+    "value_ms": 187.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 587,
-    "runs": 53,
+    "value_ms": 586,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3246,14 +3246,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 187.2,
-    "runs": 53,
+    "value_ms": 189.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 410.3,
-    "runs": 53,
+    "value_ms": 403.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3267,14 +3267,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 180.8,
-    "runs": 53,
+    "value_ms": 185.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 624.3,
-    "runs": 53,
+    "value_ms": 624,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3288,14 +3288,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 186.2,
-    "runs": 53,
+    "value_ms": 184.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 589.2,
-    "runs": 53,
+    "value_ms": 588.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3310,13 +3310,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 206.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 471.5,
-    "runs": 53,
+    "value_ms": 453.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3331,14 +3331,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 180.8,
-    "runs": 53,
+    "value_ms": 180.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 301.7,
-    "runs": 53,
+    "value_ms": 295.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3457,13 +3457,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 168.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 570.6,
-    "runs": 53,
+    "value_ms": 569.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3477,14 +3477,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 168.8,
-    "runs": 53,
+    "value_ms": 169.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 356,
-    "runs": 53,
+    "value_ms": 351.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3498,14 +3498,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 169,
-    "runs": 53,
+    "value_ms": 169.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 217.3,
-    "runs": 53,
+    "value_ms": 216.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3520,13 +3520,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 193.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 354.4,
-    "runs": 53,
+    "value_ms": 349.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3540,14 +3540,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 187.1,
-    "runs": 53,
+    "value_ms": 187.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 371.3,
-    "runs": 53,
+    "value_ms": 370.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3562,13 +3562,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 180.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 718.5,
-    "runs": 53,
+    "value_ms": 717.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3583,13 +3583,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 165.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 574.2,
-    "runs": 53,
+    "value_ms": 573.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3604,13 +3604,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 181.8,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 296.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3625,13 +3625,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 477.2,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 722.8,
-    "runs": 53,
+    "value_ms": 721.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3645,14 +3645,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 163.4,
-    "runs": 53,
+    "value_ms": 163.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 413.4,
-    "runs": 53,
+    "value_ms": 385.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3667,13 +3667,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 166.1,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 339.8,
-    "runs": 53,
+    "value_ms": 321.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3688,13 +3688,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 161.2,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 199,
-    "runs": 53,
+    "value_ms": 198.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3708,14 +3708,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 159,
-    "runs": 53,
+    "value_ms": 159.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 576.6,
-    "runs": 53,
+    "value_ms": 575.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3730,13 +3730,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 178.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 519.8,
-    "runs": 53,
+    "value_ms": 511.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3760,13 +3760,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 202.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 468.1,
-    "runs": 53,
+    "value_ms": 465.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3781,14 +3781,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 189.2,
-    "runs": 53,
+    "value_ms": 189.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 422.6,
-    "runs": 53,
+    "value_ms": 396,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3804,13 +3804,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 172.9,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 222,
-    "runs": 53,
+    "value_ms": 218,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3826,13 +3826,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 169,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 207.7,
-    "runs": 53,
+    "value_ms": 207.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3847,14 +3847,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 167,
-    "runs": 53,
+    "value_ms": 166.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 349.3,
-    "runs": 53,
+    "value_ms": 313.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3870,13 +3870,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 167.5,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 567.9,
-    "runs": 53,
+    "value_ms": 565.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3892,13 +3892,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 166.6,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 377.2,
-    "runs": 53,
+    "value_ms": 342.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3913,14 +3913,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 172.3,
-    "runs": 53,
+    "value_ms": 174.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 415.3,
-    "runs": 53,
+    "value_ms": 392,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3935,14 +3935,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 185.6,
-    "runs": 53,
+    "value_ms": 185.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 403.9,
-    "runs": 53,
+    "value_ms": 394.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3958,13 +3958,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 162.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 209.9,
-    "runs": 53,
+    "value_ms": 208.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -3980,13 +3980,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 165.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 588.4,
-    "runs": 53,
+    "value_ms": 587.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4002,13 +4002,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 160.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 346.1,
-    "runs": 53,
+    "value_ms": 309.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4024,13 +4024,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 158.7,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 188.1,
-    "runs": 53,
+    "value_ms": 187.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4044,14 +4044,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 228.2,
-    "runs": 53,
+    "value_ms": 221.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
     "value_ms": 765.4,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4065,14 +4065,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 211.4,
-    "runs": 53,
+    "value_ms": 209.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 684.8,
-    "runs": 53,
+    "value_ms": 680.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4086,14 +4086,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 204.2,
-    "runs": 53,
+    "value_ms": 203.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 330,
-    "runs": 53,
+    "value_ms": 326.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4107,14 +4107,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 218.3,
-    "runs": 53,
+    "value_ms": 217.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 837.6,
-    "runs": 53,
+    "value_ms": 834.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4128,14 +4128,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 230.7,
-    "runs": 53,
+    "value_ms": 229.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 756.3,
-    "runs": 53,
+    "value_ms": 737.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4149,14 +4149,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 219,
-    "runs": 53,
+    "value_ms": 218.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 469.3,
-    "runs": 53,
+    "value_ms": 435.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4170,14 +4170,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 212.3,
-    "runs": 53,
+    "value_ms": 211.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 688.9,
-    "runs": 53,
+    "value_ms": 687.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4191,14 +4191,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 219,
-    "runs": 53,
+    "value_ms": 210.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 496.4,
-    "runs": 53,
+    "value_ms": 470.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4212,14 +4212,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 473.1,
-    "runs": 53,
+    "value_ms": 445.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1100.1,
-    "runs": 53,
+    "value_ms": 1080.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4233,14 +4233,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 208.2,
-    "runs": 53,
+    "value_ms": 206,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 684.6,
-    "runs": 53,
+    "value_ms": 683.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4254,14 +4254,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 207,
-    "runs": 53,
+    "value_ms": 204,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 638.6,
-    "runs": 53,
+    "value_ms": 630.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4275,14 +4275,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 212.6,
-    "runs": 53,
+    "value_ms": 212.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 680.4,
-    "runs": 53,
+    "value_ms": 679.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4296,14 +4296,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 199,
-    "runs": 53,
+    "value_ms": 197.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 592.5,
-    "runs": 53,
+    "value_ms": 577.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4317,14 +4317,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 204.8,
-    "runs": 53,
+    "value_ms": 201.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 341.7,
-    "runs": 53,
+    "value_ms": 335.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4339,14 +4339,14 @@
    "connection": "new",
    "empty": false,
    "p50_24h": {
-    "value_ms": 202.1,
-    "runs": 53,
+    "value_ms": 199.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 695.3,
-    "runs": 53,
+    "value_ms": 695.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4464,14 +4464,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 181.8,
-    "runs": 53,
+    "value_ms": 179.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 642.3,
-    "runs": 53,
+    "value_ms": 639.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4485,14 +4485,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 181.8,
-    "runs": 53,
+    "value_ms": 181.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 235.2,
-    "runs": 53,
+    "value_ms": 233.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4506,14 +4506,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 191.5,
-    "runs": 53,
+    "value_ms": 190,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 442.2,
-    "runs": 53,
+    "value_ms": 406.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4527,14 +4527,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 186.5,
-    "runs": 53,
+    "value_ms": 184.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 553.7,
-    "runs": 53,
+    "value_ms": 534.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4548,14 +4548,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 209.8,
-    "runs": 53,
+    "value_ms": 208.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 669.9,
-    "runs": 53,
+    "value_ms": 639.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4569,14 +4569,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 191,
-    "runs": 53,
+    "value_ms": 184.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 480.4,
-    "runs": 53,
+    "value_ms": 476,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4590,14 +4590,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 178.8,
-    "runs": 53,
+    "value_ms": 177.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 217.8,
-    "runs": 53,
+    "value_ms": 216.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4611,14 +4611,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 192.3,
-    "runs": 53,
+    "value_ms": 190.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 362.9,
-    "runs": 53,
+    "value_ms": 356.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4632,14 +4632,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 435.8,
-    "runs": 53,
+    "value_ms": 458.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 1581.5,
-    "runs": 53,
+    "value_ms": 1561,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4653,14 +4653,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 176.4,
-    "runs": 53,
+    "value_ms": 176.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 528.2,
-    "runs": 53,
+    "value_ms": 506.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4674,14 +4674,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 176.6,
-    "runs": 53,
+    "value_ms": 175.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 424.8,
-    "runs": 53,
+    "value_ms": 407.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4695,14 +4695,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 174.6,
-    "runs": 53,
+    "value_ms": 172.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 451.3,
-    "runs": 53,
+    "value_ms": 415.3,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4717,13 +4717,13 @@
    "empty": false,
    "p50_24h": {
     "value_ms": 171.2,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 212.7,
-    "runs": 53,
+    "value_ms": 211.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4737,14 +4737,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 184.6,
-    "runs": 53,
+    "value_ms": 183.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 384.4,
-    "runs": 53,
+    "value_ms": 381.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4767,14 +4767,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 212.7,
-    "runs": 53,
+    "value_ms": 212.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 702,
-    "runs": 53,
+    "value_ms": 659.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4789,14 +4789,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 196.4,
-    "runs": 53,
+    "value_ms": 195.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 684,
-    "runs": 53,
+    "value_ms": 682.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4811,14 +4811,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 185.4,
-    "runs": 53,
+    "value_ms": 182.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 264.6,
-    "runs": 53,
+    "value_ms": 264.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4833,14 +4833,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 182.3,
-    "runs": 53,
+    "value_ms": 181.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 240.2,
-    "runs": 53,
+    "value_ms": 235.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4855,14 +4855,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 176.5,
-    "runs": 53,
+    "value_ms": 173.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 242.6,
-    "runs": 53,
+    "value_ms": 240,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4877,14 +4877,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 179.2,
-    "runs": 53,
+    "value_ms": 176.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 343,
-    "runs": 53,
+    "value_ms": 340.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4899,14 +4899,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 181.6,
-    "runs": 53,
+    "value_ms": 180.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 535.1,
-    "runs": 53,
+    "value_ms": 513.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4921,14 +4921,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 191,
-    "runs": 53,
+    "value_ms": 189.4,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 324.3,
-    "runs": 53,
+    "value_ms": 322.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4943,14 +4943,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 190.7,
-    "runs": 53,
+    "value_ms": 189.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 525.7,
-    "runs": 53,
+    "value_ms": 523.8,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4965,14 +4965,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 172.3,
-    "runs": 53,
+    "value_ms": 172.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 226.5,
-    "runs": 53,
+    "value_ms": 223.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -4987,14 +4987,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 184,
-    "runs": 53,
+    "value_ms": 183.6,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 514.3,
-    "runs": 53,
+    "value_ms": 485.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5009,14 +5009,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 174.9,
-    "runs": 53,
+    "value_ms": 174.2,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 221.8,
-    "runs": 53,
+    "value_ms": 217.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5031,14 +5031,14 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 173.9,
-    "runs": 53,
+    "value_ms": 173.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
    "p95_7d": {
-    "value_ms": 222.4,
-    "runs": 53,
+    "value_ms": 221.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5053,8 +5053,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 368.3,
-    "runs": 742,
+    "value_ms": 375.4,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5068,7 +5068,7 @@
    "empty": false,
    "p95_24h": {
     "value_ms": 78.3,
-    "runs": 53,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5081,8 +5081,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 374,
-    "runs": 742,
+    "value_ms": 367.6,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5095,8 +5095,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 90.7,
-    "runs": 689,
+    "value_ms": 92.7,
+    "runs": 715,
     "failures": 0,
     "not_sent": 0
    },
@@ -5109,8 +5109,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 351.3,
-    "runs": 742,
+    "value_ms": 360.4,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5123,8 +5123,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 83.9,
-    "runs": 53,
+    "value_ms": 84.9,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5137,8 +5137,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 300.2,
-    "runs": 742,
+    "value_ms": 329.6,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5151,8 +5151,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 102.3,
-    "runs": 689,
+    "value_ms": 104,
+    "runs": 715,
     "failures": 0,
     "not_sent": 0
    },
@@ -5165,8 +5165,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 251.4,
-    "runs": 742,
+    "value_ms": 250.3,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5179,8 +5179,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 72,
-    "runs": 53,
+    "value_ms": 70.7,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5193,8 +5193,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 226.1,
-    "runs": 742,
+    "value_ms": 226.5,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5207,8 +5207,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 60.9,
-    "runs": 689,
+    "value_ms": 60.3,
+    "runs": 715,
     "failures": 0,
     "not_sent": 0
    },
@@ -5221,8 +5221,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 632.4,
-    "runs": 742,
+    "value_ms": 630.2,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5235,8 +5235,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 301.7,
-    "runs": 53,
+    "value_ms": 295.5,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5249,8 +5249,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 581,
-    "runs": 742,
+    "value_ms": 579.8,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5263,8 +5263,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 452.9,
-    "runs": 689,
+    "value_ms": 448.9,
+    "runs": 715,
     "failures": 0,
     "not_sent": 0
    },
@@ -5277,8 +5277,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 696.8,
-    "runs": 742,
+    "value_ms": 694.8,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5291,8 +5291,8 @@
    "connection": "new",
    "empty": false,
    "p95_24h": {
-    "value_ms": 695.3,
-    "runs": 53,
+    "value_ms": 695.1,
+    "runs": 55,
     "failures": 0,
     "not_sent": 0
    },
@@ -5305,8 +5305,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 636.7,
-    "runs": 742,
+    "value_ms": 633.1,
+    "runs": 770,
     "failures": 0,
     "not_sent": 0
    },
@@ -5319,8 +5319,8 @@
    "connection": "warm",
    "empty": false,
    "p95_24h": {
-    "value_ms": 407.1,
-    "runs": 689,
+    "value_ms": 400.6,
+    "runs": 715,
     "failures": 0,
     "not_sent": 0
    },
@@ -5339,13 +5339,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 659.5,
-    "runs": 53,
+    "value_ms": 673.5,
+    "runs": 55,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 1125.7,
-    "runs": 53,
+    "value_ms": 1092.6,
+    "runs": 55,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -5361,13 +5361,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 779.5,
-    "runs": 53,
+    "value_ms": 783.9,
+    "runs": 55,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 1021.4,
-    "runs": 53,
+    "value_ms": 1047.9,
+    "runs": 55,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -5383,13 +5383,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 360.1,
-    "runs": 53,
+    "value_ms": 361.7,
+    "runs": 55,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 798.1,
-    "runs": 53,
+    "value_ms": 792.5,
+    "runs": 55,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -5405,13 +5405,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 2801,
-    "runs": 53,
+    "value_ms": 2798.2,
+    "runs": 55,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 3370.3,
-    "runs": 53,
+    "value_ms": 3354.9,
+    "runs": 55,
     "failures": 0
    },
    "script": "latency-v1.0.0",
@@ -5427,13 +5427,13 @@
    "connection": "warm",
    "empty": false,
    "p50_24h": {
-    "value_ms": 2934.5,
-    "runs": 53,
+    "value_ms": 2866.4,
+    "runs": 55,
     "failures": 0
    },
    "p95_7d": {
-    "value_ms": 4276.8,
-    "runs": 53,
+    "value_ms": 4272.1,
+    "runs": 55,
     "failures": 0
    },
    "script": "latency-v1.0.0",
