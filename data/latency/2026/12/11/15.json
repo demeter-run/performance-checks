@@ -1,0 +1,5443 @@
+{
+ "schema": 1,
+ "generated": "2026-12-11T15:00:33Z",
+ "target": "demeter",
+ "source": "a Grafana Cloud k6 test running latency/check.js through latency/cloud.js (new and warm connections)",
+ "not_read": [],
+ "rows": [
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 110,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 157,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 54.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 95.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 52.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 102.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 79.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 246.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 92.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 210.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 72.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 139.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 52.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 84.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 72.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 121.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 448.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 635,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 58.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 110.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 52.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 89.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 53.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 87.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 49.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 94.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 76.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 194.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 50.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 78.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 39.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 72.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 41,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 87.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 40,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 64.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 64.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 209.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 64.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 110.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 49.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 135.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 35.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 60.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 50.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 79.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 432.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 774.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 41.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 66.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 33,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 63.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 34,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 57.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 33.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 58.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 46.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 116.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "warm",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 78.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 104.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 59,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 105.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 43.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 75.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 39.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 80.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 37.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 56.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 35.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 58,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 37,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 59.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 45.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 100.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 42.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 90.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 33.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 55,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 35.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 66.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 32.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 53.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 34.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 60.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 83.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 119.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 65.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 86.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 66.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 90.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 97.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 187.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 122.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 187.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 85.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 137.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 70.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 111.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 101.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 150.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 417.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 1619.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 73.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 102.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 63.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 84.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 64,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 92,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 63.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 82.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 114.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 205.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 63.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 84,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 52.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 85,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 51.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 70.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 53.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 69.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 79.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 205.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 87,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 132.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 58.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 102.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 50.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 81,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 51.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 89,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 387.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 1195.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 51.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 66.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 40.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 67.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 44.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 68.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 45.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 68.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 52.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 126.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "warm",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 100.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 118.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 71,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 102.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 56.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 90.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 51.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 71.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 48.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 75.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 45.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 67.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 44.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 65.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 53.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 84.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 49.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 89.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 44.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 77,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 47.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 68.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 42.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 62.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 41.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 62.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 60.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 89.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 40.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 91.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 43.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 68.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 45.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 143.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 63.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 137.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 57.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 103.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 41.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 94,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 44.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 84.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 341.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 583.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 40.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 90.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 43.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 82.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 40.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 83.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 42.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 66.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 48.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 86.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 39.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 65.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 24.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 62.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 22.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 62,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 26.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 48.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 28.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 59.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 44.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 71.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 35.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 80.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 25.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 66.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 21.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 52.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 321.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 580.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 19.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 47.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 19.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 55.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 17.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 59.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 15.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 36.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 19.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 54.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "warm",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 31.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 71.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 38.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 79.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 30.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 81.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 23.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 59.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 26.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 57.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 18.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 56.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 25.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 56.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 21.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 52.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 24.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 48.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 20.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 46.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 20.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 54.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 15,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 45.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 15.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 51,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 214.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 517.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 189.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 607.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 187.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 595.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 218.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 537.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 223.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 665.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 201.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 748.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 187.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 669.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 210.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 573.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 517.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 952.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 187.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 587.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 186.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 260.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 183.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 624.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 185.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 589.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 206.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 480.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 180.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 304.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 167.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 447.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 168,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 358.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 168.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 217.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 194.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 356.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 185.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 371.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 180.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 719,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 165.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 574.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 179.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 297,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 476.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 718.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 165,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 427.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 166.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 348.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 159.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 198.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 158.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 577,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 178.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 523.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "warm",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 202.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 469.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 189.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 436,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 171.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 224,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 170,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 207.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 167,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 367.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 166.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 569,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 165.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 394.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 171.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 316.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 185.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 418.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 162.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 210.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 165.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 588.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 160.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 364.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 158.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 188.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 228.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 765.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 212.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 687.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 205.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 331.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 218.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 839.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 230.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 765.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 219.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 486.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 212.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 689.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 221.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 509.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 486.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 1109.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 210.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 685.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 207.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 642.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 214,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 680.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 199,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 599.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 205.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 344.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "new",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 202.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 695.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/latest",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 182.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 643.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 182,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 235.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/addresses/assets",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 191.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 459.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/rewards",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 186.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 563.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/transactions",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 210.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 684.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/accounts/{stake_address}/withdrawals",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 192.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 482.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 179.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 218.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 194.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 366.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/epochs/{number}/blocks/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 431.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 1591.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 176.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 538.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 176.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 433.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 175.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 469.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 171.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 213.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 184.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 385.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 1,
+   "endpoint": "/blocks/latest",
+   "connection": "warm",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 2,
+   "endpoint": "/epochs/latest/parameters",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 213.1,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 723.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 3,
+   "endpoint": "/addresses/{address}/transactions?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 197.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 684.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 4,
+   "endpoint": "/addresses/{address}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 185.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 264.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 5,
+   "endpoint": "/addresses/{address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 182.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 242.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 6,
+   "endpoint": "/accounts/{stake_address}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 176.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 243.9,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 7,
+   "endpoint": "/pools/{pool_id}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 179.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 344.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 8,
+   "endpoint": "/accounts/{stake_address}/rewards?order=desc&count=10",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 182.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 545.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 9,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 191.5,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 325,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 10,
+   "endpoint": "/assets/{asset}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 191.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 526.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 11,
+   "endpoint": "/txs/{hash}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 172.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 228,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 12,
+   "endpoint": "/txs/{hash}/utxos",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 185.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 528.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 13,
+   "endpoint": "/txs/{hash}/metadata",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 175.3,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 223.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "step": 14,
+   "endpoint": "/blocks/{hash_or_number}",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 174.2,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "p95_7d": {
+    "value_ms": 222.7,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  }
+ ],
+ "pooled": [
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 376.7,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 78.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 372.7,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Ohio",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 91.5,
+    "runs": 676,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 344.9,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 84,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 295.3,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 102.8,
+    "runs": 676,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 250.6,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 65.6,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 226.6,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 60.7,
+    "runs": 676,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 642.5,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 304.8,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 579.8,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 450.2,
+    "runs": 676,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 702.8,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "connection": "new",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 695.4,
+    "runs": 52,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "endpoints",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 640.4,
+    "runs": 728,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "scenario": "wallet",
+   "connection": "warm",
+   "empty": false,
+   "p95_24h": {
+    "value_ms": 420,
+    "runs": 676,
+    "failures": 0,
+    "not_sent": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  }
+ ],
+ "sequences": [
+  {
+   "location": "Ohio",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Ohio",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 666.5,
+    "runs": 52,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 1142.2,
+    "runs": 52,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "NorthVirginia",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "NorthVirginia",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 781.7,
+    "runs": 52,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 1022.7,
+    "runs": 52,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Frankfurt",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Frankfurt",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 356.5,
+    "runs": 52,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 800.8,
+    "runs": 52,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "SaoPaulo",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "SaoPaulo",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 2798.1,
+    "runs": 52,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 3378.1,
+    "runs": 52,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  },
+  {
+   "location": "Singapore",
+   "connection": "new",
+   "empty": true
+  },
+  {
+   "location": "Singapore",
+   "connection": "warm",
+   "empty": false,
+   "p50_24h": {
+    "value_ms": 2977.8,
+    "runs": 52,
+    "failures": 0
+   },
+   "p95_7d": {
+    "value_ms": 4279.1,
+    "runs": 52,
+    "failures": 0
+   },
+   "script": "latency-v1.0.0",
+   "table": "cardano-mainnet/1"
+  }
+ ]
+}
