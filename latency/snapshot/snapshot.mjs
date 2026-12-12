@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 // Reads the Grafana Cloud k6 test's runs and writes the snapshot the page
-// reads: latest.json and one file per hour, YYYY/MM/DD/HH.json. Figures and
-// fields: ../README.md and schema.v1.json. When latest.json read k6 in the
+// reads: latest.json and one file per hour, YYYY/MM/DD/HH.json, beside the
+// lookup table it measured with. Figures and fields: ../README.md and
+// schema.v1.json. When latest.json read k6 in the
 // same UTC hour, under 40 minutes ago, nothing is taken. The token is read
 // from the environment and only ever sent as the Authorization header. Without
 // K6_READ_TOKEN nothing is written; when the k6 read still fails after its
 // retries, every row is empty and the snapshot's not_read says why.
 //
-//   K6_READ_TOKEN=… node latency/snapshot/snapshot.mjs --out data/latency
+//   K6_READ_TOKEN=… node latency/snapshot/snapshot.mjs --out snapshot
 //   node latency/snapshot/snapshot.mjs --recorded k6.json --now 2026-12-08T13:00:00Z --out DIR
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+//
+// --api URL reads a stand-in for the k6 API instead, as the tests do.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv from 'ajv/dist/2020.js'
@@ -19,6 +22,7 @@ const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 export const CONFIG = read(join(HERE, 'config.json'))
 export const SCHEMA = read(join(HERE, 'schema.v1.json'))
 const REQUESTS = read(join(HERE, '..', 'requests.json'))
+export const TABLE = join(HERE, '..', 'lookup-table.mainnet.json')
 
 const DAY = 24 * 3600
 const REQUEST = 'latency_request_ms'
@@ -290,6 +294,13 @@ export function validate(snapshot) {
   return snapshot
 }
 
+// The lookup table the figures were measured with, copied into `out` as
+// this checkout holds it, so the snapshot can be read with its ids.
+export function writeTable(out) {
+  mkdirSync(out, { recursive: true })
+  copyFileSync(TABLE, join(out, 'lookup-table.mainnet.json'))
+}
+
 export function write(snapshot, out) {
   const [date, time] = snapshot.generated.split('T')
   const dated = join(out, ...date.split('-'), `${time.slice(0, 2)}.json`)
@@ -303,10 +314,11 @@ export function write(snapshot, out) {
 function args(argv) {
   const opts = {}
   for (let i = 0; i < argv.length; i += 2) {
-    if (!['--out', '--now', '--recorded'].includes(argv[i]) || argv[i + 1] === undefined) throw new Error(`usage: snapshot.mjs --out DIR [--now TIME] [--recorded FILE]; got ${argv[i]}`)
+    if (!['--out', '--now', '--recorded', '--api'].includes(argv[i]) || argv[i + 1] === undefined) throw new Error(`usage: snapshot.mjs --out DIR [--now TIME] [--recorded FILE] [--api URL]; got ${argv[i]}`)
     opts[argv[i].slice(2)] = argv[i + 1]
   }
   if (!opts.out) throw new Error('--out DIR is required')
+  if (opts.api !== undefined && !URL.canParse(opts.api)) throw new Error(`--api ${opts.api} is not a URL`)
   return opts
 }
 
@@ -323,11 +335,12 @@ async function main() {
   if (!Number.isFinite(now)) throw new Error(`--now ${opts.now} is not a time`)
   const token = process.env.K6_READ_TOKEN
   if (!opts.recorded && !token) throw new Error('K6_READ_TOKEN is not set: the k6 test that measures every figure was not read, so no snapshot was written')
+  writeTable(opts.out)
   if (fresh(opts.out, now)) {
     console.log(`latest.json is from this hour and under ${FRESH_S / 60} minutes old: no snapshot taken`)
     return
   }
-  const k6 = opts.recorded ? recorded(opts.recorded) : await readK6({ token, now })
+  const k6 = opts.recorded ? recorded(opts.recorded) : await readK6({ token, now, ...(opts.api && { api: opts.api }) })
   if (k6.why) console.error(`snapshot: ${k6.why}`)
   const snapshot = validate(build(k6.samples || [], { now, k6: k6.why ?? true }))
   const dated = write(snapshot, opts.out)
