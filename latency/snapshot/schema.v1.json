@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/demeter-run/performance-checks/blob/main/latency/snapshot/schema.v1.json",
   "title": "Latency snapshot, version 1",
-  "description": "What latency/snapshot/snapshot.mjs writes to data/latency/: figures per measuring location, scenario, endpoint and connection kind, from the runs of a Grafana Cloud k6 test. Each figure is taken over the window latency/snapshot/config.json names for it (windows_d); the figures keep the names of this version, which no longer give their window. A row with no run in the longest of those windows is marked empty and carries no figure. A row's figures come from the runs of one script and one table, those of its newest run, and, where config.json's window_starts starts the location's windows later, from the runs after that start only.",
+  "description": "What latency/snapshot/snapshot.mjs writes to --out as latest.json and YYYY/MM/DD/HH.json: figures per measuring location, scenario, endpoint and connection kind, from the runs of a Grafana Cloud k6 test. Each figure is taken over the window latency/snapshot/config.json names for it (windows_d); the figures keep the names of this version, which no longer give their window. A row with no run in the longest of those windows is marked empty and carries no figure. A row's figures come from the runs of one script and one table, those of its newest run, and, where config.json's window_starts starts the location's windows later, from the runs after that start only.",
   "type": "object",
   "additionalProperties": false,
   "required": [

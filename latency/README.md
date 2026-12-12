@@ -3,7 +3,7 @@
 How long a Cardano API answers, measured so that anyone can read how the
 figure was made and rerun it. This folder is the method: the script
 (`check.js`), the ids it asks for (`lookup-table.mainnet.json`), the requests
-(`requests.json`) and the job that publishes the figures (`snapshot/`).
+(`requests.json`) and the code that takes the published figures (`snapshot/`).
 
 ## What is measured
 
@@ -263,15 +263,19 @@ URL.
 
 ## The published snapshot
 
-Every hour, the `latency snapshot` workflow runs `snapshot/publish.sh`: it
-reads the k6 test's completed runs of the longest window from the Grafana
-Cloud k6 API with a read-only token (`k6` in `snapshot/config.json`: the
-stack, the load test, its schedule and the place each load zone stands
-for). It computes the figures above over the windows `windows_d` names and
-commits them to the `data` branch as `data/latency/latest.json` and
-`data/latency/YYYY/MM/DD/HH.json`. `snapshot/schema.v1.json` describes the
-file; its figure names (`p50_24h`, `p95_7d`, `p95_24h`) are kept from its
-first version and no longer give their window.
+Every 2 hours, after the k6 test's runs have ended, Demeter takes a snapshot
+with `snapshot/snapshot.mjs`, run from this repository's image, and
+publishes it on [demeter.run/performance](https://demeter.run/performance),
+which is the record. The snapshot reads the k6 test's completed runs of the
+longest window from the Grafana Cloud k6 API with a read-only token (`k6` in
+`snapshot/config.json`: the stack, the load test, its schedule and the place
+each load zone stands for). It computes the figures above over the windows
+`windows_d` names and writes them to `--out` as `latest.json` and
+`YYYY/MM/DD/HH.json`, beside `lookup-table.mainnet.json`, the table the
+figures were measured with, as the image's commit holds it.
+`snapshot/schema.v1.json` describes the file; its figure names (`p50_24h`,
+`p95_7d`, `p95_24h`) are kept from its first version and no longer give
+their window.
 
 k6 keeps a run's aggregates, not its samples, so the snapshot asks each run
 for the mean (k6's `histogram_avg`), grouped by every tag. Each group then
@@ -279,20 +283,40 @@ holds one request, because each zone runs each pass once, and the row's
 percentiles are taken over those. A run counts at its creation time. Runs
 that k6 refused or that have not finished are left out, and so is a
 sequence the test had to run on more than one connection: it is not the
-sequence on new connections. Without the `K6_READ_TOKEN` secret the
-snapshot reads nothing, publishes nothing new and says why. A request the
-API refuses for load (429), fails on its side (5xx), drops or lets time out
-is asked again, twice, after 2 and then 8 seconds. When reading the k6 test
-still fails (those errors persisting, or a refused query), every row of that
-hour's snapshot is empty and its `not_read` says why, naming both
-connection kinds.
+sequence on new connections. Without `K6_READ_TOKEN` the snapshot reads
+nothing, writes nothing and says why. A request the API refuses for load
+(429), fails on its side (5xx), drops or lets time out is asked again,
+twice, after 2 and then 8 seconds. When reading the k6 test still fails
+(those errors persisting, or a refused query), every row of that snapshot
+is empty and its `not_read` says why, naming both connection kinds.
 
-The workflow is scheduled twice an hour, at 25 and 45 minutes past, after
-the test's runs have ended, because a scheduled workflow can be dropped. A
-run takes no snapshot when the newest `latest.json` is from the same UTC
-hour, under 40 minutes old, and read the k6 test, so the second only stands
-in for a first that did not run or could not read k6. A snapshot taken by
-hand follows the same rule.
+A run takes no snapshot when the `latest.json` already in `--out` is from
+the same UTC hour, under 40 minutes old, and read the k6 test, so a run
+repeated soon after a good one adds nothing.
+
+### Take your own
+
+Anyone can take the same snapshot of their own Grafana Cloud k6 test: point
+`k6` in `snapshot/config.json` at it, then, with a read-only token,
+
+```sh
+npm ci
+K6_READ_TOKEN=<token> node latency/snapshot/snapshot.mjs --out snapshot
+```
+
+`--now TIME` takes the snapshot as of an earlier time, and `--recorded FILE`
+computes it from a saved k6 read instead of the API.
+
+The image takes the same arguments. Each `sha-<commit>` tag is built from
+that commit of `main` and holds its `snapshot/config.json`, so it reads the
+test that commit names; to read your own, build the image from your
+checkout (`docker build -t performance-checks .`) and run that:
+
+```sh
+mkdir -p snapshot
+docker run --rm --user "$(id -u):$(id -g)" -e K6_READ_TOKEN -v "$PWD/snapshot:/out" \
+  performance-checks --out /out
+```
 
 ### When the windows start later
 
