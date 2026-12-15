@@ -347,16 +347,40 @@ test('without the k6 token every row is empty and not_read says why', async () =
   for (const r of [...s.rows, ...s.pooled, ...s.sequences]) assert.equal(r.empty, true)
 })
 
-test('the k6 reader refuses a missing token, a failed answer and a link outside the API', async () => {
+test('the k6 reader refuses a missing token, a failed answer and a link to anything but the test runs', async () => {
   await assert.rejects(k6Read('https://api.k6.io', { token: '' }), /K6_READ_TOKEN is not set/)
   await assert.rejects(k6Read('https://api.k6.io', { config: { target: 'demeter', k6: { stack_id: '1265911', load_test: 1 } } }), /whole numbers/)
   await k6Stub(async (api) => {
     await assert.rejects(k6Read(api), /^Error: k6 \/cloud\/v5\/test_runs\(9166700\)\/query_aggregate_k6\(metric='latency_wallet_total_ms'.* answered HTTP 500$/)
   }, (url) => (url.pathname.includes('9166700') && url.pathname.includes('wallet') ? 500 : null))
-  await k6Stub(
-    async (api) => assert.rejects(k6Read(api), /links outside the API/),
-    (url) => (url.pathname.endsWith('/test_runs') ? { value: K6.pages[0].value, '@nextLink': 'https://elsewhere.example/cloud/v6/x' } : null),
-  )
+  // Another path, on another origin and on the API's own: refused, naming the
+  // link's origin and path but never its query.
+  const links = [
+    [() => 'https://elsewhere.example/cloud/v6/x?q=1', () => 'https://elsewhere.example/cloud/v6/x'],
+    [(base) => `${base}/cloud/v6/load_tests/1/test_runs?q=1`, (base) => `${base}/cloud/v6/load_tests/1/test_runs`],
+    [() => '/cloud/v5/test_runs?q=1', (base) => `${base}/cloud/v5/test_runs`],
+  ]
+  for (const [link, named] of links) {
+    await k6Stub(async (api, asked) => {
+      const err = await k6Read(api).then(() => null, (e) => e)
+      assert.equal(err?.message, `the k6 test runs answer links to ${named(api)}, not the test runs`)
+      assert.equal(asks(asked, '/cloud/v6/'), 1)
+    }, (url, base) => (url.pathname.endsWith('/test_runs') ? { value: K6.pages[0].value, '@nextLink': link(base) } : null))
+  }
+})
+
+test("the next-page link is followed by its path and query on the configured API, whatever origin it names, or none", async () => {
+  const whole = await k6Stub((api) => k6Read(api))
+  const first = K6.pages[0]
+  for (const origin of ['https://other.example', 'http://127.0.0.1:1', '']) {
+    await k6Stub(async (api, asked) => {
+      assert.deepEqual(await k6Read(api), whole, `a link on ${origin || 'no origin'}`)
+      // Both pages are read, and every request, with its token, reached the stub.
+      const pages = asked.filter((a) => a.url.startsWith('/cloud/v6/'))
+      assert.deepEqual(pages.map((a) => new URL(a.url, 'http://stub').searchParams.get('$skip')), [null, '2'])
+      assert.ok(asked.every((a) => a.auth === 'Bearer k6-token'))
+    }, (url) => (url.pathname.endsWith('/test_runs') && !url.searchParams.has('$skip') ? { ...first, '@nextLink': origin + first['@nextLink'] } : null))
+  }
 })
 
 // Fails the first `times` asks of each path matching `match` with `how`.
