@@ -144,7 +144,8 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
 
   const since = now - windows(config).longest
   const runs = []
-  let page = `/cloud/v6/load_tests/${test}/test_runs?$orderby=created%20desc&$top=100`
+  const runsPath = `/cloud/v6/load_tests/${test}/test_runs`
+  let page = `${runsPath}?$orderby=created%20desc&$top=100`
   for (let pages = 0; page; pages++) {
     if (pages === 50) throw new Error('the k6 test runs answer pages on past 50 pages')
     const body = await get(page)
@@ -157,8 +158,10 @@ export async function fetchK6({ token, now, config = CONFIG, api = K6_API, concu
       runs.push({ id: r.id, t: Math.floor(t), start: stamp(Math.floor(t)), end: stamp(Math.ceil(ended)) })
     }
     const oldest = Math.min(...body.value.map((r) => Date.parse(r.created) / 1000))
-    const next = body['@nextLink'] && oldest > since ? new URL(body['@nextLink']) : null
-    if (next && next.origin !== origin) throw new Error('the k6 test runs answer links outside the API')
+    // The next-page link may be relative or name another host: only its path
+    // and query are followed, on the configured API, so the token stays there.
+    const next = body['@nextLink'] && oldest > since ? new URL(body['@nextLink'], api) : null
+    if (next && next.pathname !== runsPath) throw new Error(`the k6 test runs answer links to ${next.origin}${next.pathname}, not the test runs`)
     page = next ? next.pathname + next.search : null
   }
 
